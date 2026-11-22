@@ -5,3 +5,11 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Big local files - all kept on D: inside this project, never committed
+.venv/
+venv/
+library/
+cache/
+proxies/
+renders/
