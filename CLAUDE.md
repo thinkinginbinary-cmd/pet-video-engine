@@ -1,0 +1,75 @@
+# dog-video-engine
+
+## Project summary
+
+A Script-to-Video Engine that turns a human-written script and a human voiceover into a finished 15-minute talking-dog YouTube video (1920x1080, 30 fps), edited in a fast, comic, high-retention style. The channel is faceless: footage is other creators' dog clips found online (YouTube, Instagram, TikTok, Pinterest), plus archives and stock, each credited to its creator and removable on request.
+
+Pipeline: ingest → align (faster-whisper) → plan (Claude, JSON validated by Zod) → match clips → fetch b-roll and sound → validate → render (Remotion) → report (beat report, credits, judgement calls, suggested changes).
+
+The first pack is **talking-dog** (`src/packs/talking-dog/`). The full spec is in `docs/BUILD_GUIDE.md`. Read the relevant section before building anything.
+
+The owner is not a developer. Build only what the current prompt asks, explain results in plain language, give a recommendation first when a decision is needed, and commit after every working step.
+
+## Hard rules
+
+- **The model plans, code draws.** The planner outputs JSON that matches Zod schemas. It never writes rendering code. The same project file always renders the same video.
+- **Words come from the script.** Every caption, thought bubble and on-screen word must appear in the script. The planner may choose which words get emphasis only if the script marks none in that line. Test content is labelled "Test fixture" on screen.
+- **A clip shows what its tags say.** In single-dog mode every clip of the main dog must be the same dog (checked by appearance clustering); never mix look-alike dogs as one character. POV cutaways must match the line (no full bowl when the dog complains it is empty).
+- **The engine knows nothing about dogs.** Niche look, components, prompts, tags and rules live in `src/packs/talking-dog/`. Engine folders (core, render, lib, planner, align) never mention a niche.
+- **Components are props-only.** No network or file reads during render. Tracking data, masks and clip metadata are precomputed into JSON and image files before rendering. Each beat animates from its own duration and frame.
+- **Every file has a source record:** platform, URL, creator handle, date found, permission status (none, asked, granted) and license if any. Export is blocked if any clip lacks a creator credit.
+- **Takedown on request.** A creator or URL in takedowns.json is never used again, and "remove source" re-renders affected projects without it.
+- **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
+- **Never bypass bot checks or log in with the owner's accounts to download.** Public posts only, honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, stop that source, and report it.
+- **Animal welfare and safety:** never use or plan anything that shows a dog hurt, scared, sick, in danger or eating something toxic, even as a joke. "Villain arc" jokes are fine; real harm is not.
+- No likenesses of real people drawn by code, no third-party logos or brand names added on screen, no copyrighted characters in overlays.
+- Build only what the current prompt asks. Use the installed Remotion skills whenever they apply.
+- **Commit after every working step.**
+- **All big files go on D:, never C:.** The C: drive is nearly full. Clips, footage caches, proxies, models, renders and Python virtual environments stay inside `D:\YT-Channel` (in this project: `library/`, `cache/`, `out/`, `align/.venv`, `tools/.venv`, all gitignored). Download caches use `D:\dev-cache` through user environment variables: `HF_HOME`, `TORCH_HOME`, `PIP_CACHE_DIR`, `npm_config_cache`, plus the pnpm store at `D:\dev-cache\pnpm-store`. Remotion temp files go to `cache/tmp` (set in `remotion.config.ts`). Before using any new tool, check where it downloads or caches files and point it at D:. Never default to `%TEMP%`, `%USERPROFILE%` or AppData for large outputs.
+
+## Script format
+
+The owner writes scripts in a light markup so comic timing is his, not the planner's. Everything is optional except speaker tags; a line with no tag belongs to the dog.
+
+| Markup | Meaning | Example |
+|---|---|---|
+| `# CHAPTER: title` | Chapter break; gets a 1-second chapter card and a re-hook | `# CHAPTER: The Great Treat Heist` |
+| `DOG:` | Dog's monologue: white captions, yellow or green emphasis | `DOG: Excuse me?!` |
+| `HUMAN:` (or a name, e.g. `MOM:`) | Off-camera human: light blue or soft pink captions | `MOM: You already ate, buddy.` |
+| `THINK:` | Silent thought: thought bubble, dog holds still | `THINK: She thinks I forgot.` |
+| `*word*` | Emphasis word: yellow highlight, pop tick | `Where is my *dinner*?` |
+| `**word**` | Big emphasis: neon green, punch-in | `**EXCUSE ME?!**` |
+| `[PUNCH]` | Hard cut to 130% close-up on the next word | `[PUNCH] Seriously?` |
+| `[FREEZE]` | 0.5 s reaction freeze-frame after the line | `...I deserve this. [FREEZE]` |
+| `[POV: thing]` | Cutaway to what the dog sees | `[POV: empty food bowl]` |
+| `[CIRCLE]` | Red circling graphic on the POV object | `[POV: treat jar] [CIRCLE]` |
+| `[ANGRY]` `[CONFUSED]` `[SHOCK]` | Emotion accent: vein pop, rotating ?, burst ! | `[CONFUSED] A bath? Why?` |
+| `[VILLAIN] ... [/VILLAIN]` | Villain-arc look for the lines between | `[VILLAIN] The counter is unguarded.` |
+| `[TILT]` | Sarcastic line: caption tilted -3 to +3 degrees | `[TILT] Oh, great. Another walk.` |
+| `[SFX: name]` | Force a specific sound at that point | `[SFX: record_scratch]` |
+| `[HOLD 2s]` | Owner overrides beat length | `[HOLD 2s]` |
+
+Bracketed cues are visual or sound instructions and are never spoken. The parser warns, it does not fail, on unknown brackets, and lists them under "Suggested changes". If the voiceover is one file containing both voices, speaker tags in the script decide who is speaking; no voice detection is needed.
+
+## Stack
+
+| Job | Tool | Notes |
+|---|---|---|
+| Renderer | Remotion, TypeScript, pnpm | Official Remotion agent skills installed for Claude Code |
+| Schemas | Zod | Each component's schema is its prop schema and the planner's output contract |
+| Alignment | Python 3.10+, faster-whisper | small.en for timing; medium.en if captions drift. Captions depend on this, so check sync carefully |
+| YouTube search | Official YouTube Data API v3 (free key) | Supports a Creative Commons filter |
+| Downloads | yt-dlp | Public YouTube, Instagram, TikTok and Pinterest posts; segment-only where possible; no login, no cookies from the owner's accounts |
+| Clip tagging | OpenCLIP or SigLIP on CPU | Tags each shot by action (yawn, head tilt, side-eye, lying down, running) and filters thumbnails |
+| Same-dog matching | CLIP image embeddings, clustered | Groups shots by individual dog for single-dog mode; also removes duplicate clips |
+| Dog detection and masks | torchvision Mask R-CNN (BSD license, has a "dog" class) | Dog box per frame for tracking pins and caption avoidance; one mask per freeze-frame. Avoid Ultralytics YOLO models: AGPL license |
+| Head and nose point | Estimated from the dog box, with manual override in a review file | Optional upgrade: an animal-keypoint model, only after checking its model license allows commercial use |
+| Mouth-movement score | OpenCV optical flow in the lower half of the head box | Marks licks, yawns and chews for lip-sync-style cuts |
+| Text and watermark check | EasyOCR | Skips shots with watermarks, handles or burned-in captions |
+| Footage tools | ffmpeg, PySceneDetect | Splits clips into shots; makes draft proxies |
+| Stock and archives | Pexels API, Pixabay API, Wikimedia Commons, Internet Archive | POV cutaways and filler |
+| SFX | Freesound API (filter to CC0), Pixabay sound effects | License recorded per sound |
+| Music | YouTube Audio Library (manual download into the inbox), Pixabay music | Never commercial chart music |
+| Instagram, TikTok, Pinterest search | Serper API (Google search results) | site: queries per tag and per creator; cached; per-video query budget |
+
+Keys live in `.env` (SERPER_API_KEY, YOUTUBE_API_KEY, PEXELS_API_KEY, PIXABAY_API_KEY, FREESOUND_API_KEY), which is always gitignored. Restrict the YouTube key in Google Cloud to the YouTube Data API only. Python environments live in `align/.venv` and `tools/.venv`, rebuilt from requirements files, never committed.
