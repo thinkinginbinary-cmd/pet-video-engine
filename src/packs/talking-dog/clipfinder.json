@@ -1,0 +1,89 @@
+{
+  "_about": "Talking-dog settings for the clip finder (tools/clipfinder). The engine reads everything niche-specific from here: what the subject is, the tag list, search words, CLIP prompts, stock cutaway objects and sound names.",
+
+  "subject": {
+    "word": "dog",
+    "detectorClass": "dog",
+    "presentPrompts": ["a real photo of a dog", "a video frame of a real dog"],
+    "rejectPrompts": [
+      "a cartoon or animation",
+      "an AI generated image",
+      "a slideshow of text",
+      "a screenshot with lots of text",
+      "a person talking to the camera",
+      "a TV news broadcast",
+      "a video game",
+      "a drawing or illustration"
+    ]
+  },
+
+  "tags": {
+    "stare":           { "query": "staring",              "prompts": ["a dog staring intensely straight ahead"] },
+    "side_eye":        { "query": "side eye",             "prompts": ["a dog giving side eye, looking sideways suspiciously"] },
+    "head_tilt":       { "query": "head tilt",            "prompts": ["a dog tilting its head to the side curiously"] },
+    "yawn":            { "query": "yawning",              "prompts": ["a dog yawning with its mouth wide open"] },
+    "lick_lips":       { "query": "licking lips",         "prompts": ["a dog licking its lips with its tongue out"] },
+    "chew":            { "query": "chewing",              "prompts": ["a dog chewing food or a toy"] },
+    "pant":            { "query": "panting",              "prompts": ["a dog panting happily with its tongue out"] },
+    "sigh_lie_down":   { "query": "sigh lying down",      "prompts": ["a dog lying down with its chin on the floor"] },
+    "ears_up":         { "query": "ears perked up",       "prompts": ["a dog with alert ears perked up listening"] },
+    "walk_away":       { "query": "walking away",         "prompts": ["a dog walking away from the camera"] },
+    "run":             { "query": "running",              "prompts": ["a dog running fast outdoors"] },
+    "zoomies":         { "query": "zoomies",              "prompts": ["a dog sprinting in circles playfully"] },
+    "sleep":           { "query": "sleeping",             "prompts": ["a dog sleeping with its eyes closed"] },
+    "beg":             { "query": "begging for food",     "prompts": ["a dog begging for food with puppy eyes"] },
+    "look_at_camera":  { "query": "looking at camera",    "prompts": ["a close-up of a dog looking directly at the camera"] },
+    "look_off_screen": { "query": "looking away",         "prompts": ["a dog looking off to the side at something"] },
+    "bark":            { "query": "barking",              "prompts": ["a dog barking with its mouth open"] }
+  },
+
+  "serper": {
+    "platforms": {
+      "tiktok":    "site:tiktok.com {subject} {query}",
+      "instagram": "site:instagram.com/reel {subject} {query}",
+      "pinterest": "site:pinterest.com {subject} {query} video"
+    },
+    "creatorQueries": {
+      "tiktok":    "site:tiktok.com/@{handle} {query}",
+      "instagram": "site:instagram.com/{handle} {query}"
+    }
+  },
+
+  "youtube": {
+    "query": "{subject} {query}",
+    "thumbKeepPrompts": ["a real photo of a dog"]
+  },
+
+  "vimeo": {
+    "query": "{subject} {query}"
+  },
+
+  "pov": {
+    "_about": "Stock cutaways: what the dog sees. 'state' prompts let the matcher tell an empty bowl from a full one.",
+    "food_bowl_empty": { "query": "empty dog bowl",   "prompts": ["an empty pet food bowl"], "against": ["a pet bowl full of food"] },
+    "food_bowl_full":  { "query": "dog food bowl",    "prompts": ["a pet bowl full of food"], "against": ["an empty pet food bowl"] },
+    "treat_jar":       { "query": "treat jar cookies","prompts": ["a jar full of treats or cookies"] },
+    "front_door":      { "query": "front door",       "prompts": ["a front door of a house"] },
+    "leash":           { "query": "dog leash",        "prompts": ["a dog leash hanging or held"] },
+    "couch":           { "query": "couch living room","prompts": ["a comfy couch in a living room"] },
+    "squirrel":        { "query": "squirrel",         "prompts": ["a squirrel"] },
+    "bathtub":         { "query": "bathtub",          "prompts": ["a bathtub in a bathroom"] },
+    "park":            { "query": "park grass",       "prompts": ["a sunny park with green grass"] },
+    "kitchen_counter": { "query": "kitchen counter food", "prompts": ["food on a kitchen counter"] },
+    "doorbell_mail":   { "query": "mailbox letters",  "prompts": ["a mailbox with letters"] }
+  },
+
+  "sfx": {
+    "_about": "Fixed sound names the planner uses. 'synth' is the engine's built-in recipe used when no licensed file is in the library yet. 'freesound' is the search used if a FREESOUND_API_KEY is added (CC0 only).",
+    "pop_tick":       { "synth": "pop",     "freesound": "pop click short" },
+    "whoosh_soft":    { "synth": "whoosh",  "freesound": "soft whoosh" },
+    "bass_drop":      { "synth": "drop",    "freesound": "bass drop" },
+    "record_scratch": { "synth": "scratch", "freesound": "record scratch" },
+    "vine_boom":      { "synth": "boom",    "freesound": "cinematic boom hit" },
+    "ding":           { "synth": "ding",    "freesound": "ding bell" },
+    "cartoon_boing":  { "synth": "boing",   "freesound": "cartoon boing" },
+    "heartbeat":      { "synth": "heartbeat", "freesound": "heartbeat" }
+  },
+
+  "musicMoods": ["sneaky", "dramatic", "happy", "sad"]
+}

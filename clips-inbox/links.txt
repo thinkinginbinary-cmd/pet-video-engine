@@ -1,0 +1,4 @@
+# Manual backup: paste one public post URL per line (YouTube, TikTok, Instagram, Pinterest, Vimeo).
+# Optional: add a tag after a space, for example:
+#   https://www.tiktok.com/@someone/video/123 head_tilt
+# Then run: tools/.venv/Scripts/python -m clipfinder import-links

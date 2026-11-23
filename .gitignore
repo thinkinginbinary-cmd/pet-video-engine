@@ -13,3 +13,12 @@ library/
 cache/
 proxies/
 renders/
+
+# Inbox media (the .txt lists and README are kept)
+assets-inbox/**/*.mp3
+assets-inbox/**/*.wav
+assets-inbox/**/*.m4a
+assets-inbox/**/*.ogg
+clips-inbox/**/*.mp4
+tools/clipfinder/**/__pycache__/
+__pycache__/

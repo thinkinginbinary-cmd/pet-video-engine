@@ -1,0 +1,18 @@
+{
+  "_about": "Never-use list (BUILD_GUIDE section 8). Any source whose creator, channel name, title or description matches is skipped. Creators and URLs in takedowns.json are added automatically.",
+  "blockedCreators": [
+    "viralhog", "jukin", "jukinmedia", "jukin media", "failarmy", "the pet collective", "thepetcollective",
+    "newsflare", "storyful", "caters", "caters news", "catersnews", "rumble", "rumble viral", "rumbleviral",
+    "viral hog", "lad bible", "ladbible", "unilad", "dodo", "the dodo", "thedodo", "bored panda"
+  ],
+  "broadcasterWords": [
+    "news", "cnn", "bbc", "nbc", "abc7", "abc news", "cbs", "fox 5", "fox news", "sky news", "itv", "inside edition",
+    "today show", "good morning america", "reuters", "associated press", "ap archive"
+  ],
+  "licensingPhrases": [
+    "for licensing", "to license", "license this video", "licensing inquiries", "licensing@", "licensing:",
+    "contact licensing", "for commercial use contact", "managed by", "viralhog.com", "jukinmedia.com",
+    "newsflare.com", "rumble.com", "to use this video in a commercial"
+  ],
+  "blockedUrls": []
+}

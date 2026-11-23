@@ -1,0 +1,4 @@
+{
+  "_about": "Every removal request. Add one with: tools/.venv/Scripts/python -m clipfinder remove-source <url or @handle>. Anything here is never used again.",
+  "entries": []
+}
