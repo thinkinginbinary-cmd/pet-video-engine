@@ -32,8 +32,9 @@ def process_file(rec: dict, path: Path, pack: dict, s: Settings, log, *, kind: s
     shots_dir = source_dir(rec["source_id"]) / "shots"
     kept: list[dict] = []
     for k, (a, b) in enumerate(spans):
-        if len(kept) >= s.max_segments_per_source:
-            log(f"    cap reached: {s.max_segments_per_source} shots per source")
+        cap = s.max_segments_per_source if kind == "subject" else 2
+        if len(kept) >= cap:
+            log(f"    cap reached: {cap} shots per source")
             break
         shot_id = f"{rec['source_id']}_{start_index + k:02d}"
         times = _sample_times(a, b, 2, 10)
@@ -49,11 +50,18 @@ def process_file(rec: dict, path: Path, pack: dict, s: Settings, log, *, kind: s
                 log(f"    {shot_id}: rejected (CLIP: not a real {sub['word']} shot, score {subj:.2f})")
                 continue
         else:
-            povs = pack["pov"]
+            povs = {k: v for k, v in pack["pov"].items() if not k.startswith("_")}
             classes = {key: vision.class_embedding(v["prompts"]) for key, v in povs.items()}
-            probs = vision.softmax_scores(emb, classes).mean(axis=0)
-            pov_scores = {key: round(float(p), 4) for key, p in zip(classes, probs)}
+            decoys = {f"other:{r}": vision.class_embedding([r]) for r in pack.get("povRejectPrompts", [])}
+            probs = vision.softmax_scores(emb, {**classes, **decoys}).mean(axis=0)
+            allp = {key: float(p) for key, p in zip(list(classes) + list(decoys), probs)}
+            pov_scores = {key: round(allp[key], 4) for key in classes}
             subj = pov_scores.get(pov_key, 0.0)
+            best = max(allp, key=allp.get)
+            if best != pov_key or subj < 0.35:
+                log(f"    {shot_id}: rejected (does not clearly show '{pov_key}': best match '{best.replace('other:', '')}' "
+                    f"{allp[best]:.2f}, wanted {subj:.2f})")
+                continue
             want = povs[pov_key]
             if want.get("against"):
                 vs = vision.softmax_scores(emb, {"want": vision.class_embedding(want["prompts"]),

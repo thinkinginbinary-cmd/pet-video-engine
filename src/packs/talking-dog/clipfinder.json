@@ -73,6 +73,12 @@
     "doorbell_mail":   { "query": "mailbox letters",  "prompts": ["a mailbox with letters"] }
   },
 
+  "povRejectPrompts": [
+    "the ocean or sea waves", "flowers in a garden", "a cat", "a dog", "a person sitting", "a person's face",
+    "a toy or teddy bear", "a city street with buildings", "food cooking in a pot", "a landscape with mountains",
+    "a person writing", "an empty room"
+  ],
+
   "sfx": {
     "_about": "Fixed sound names the planner uses. 'synth' is the engine's built-in recipe used when no licensed file is in the library yet. 'freesound' is the search used if a FREESOUND_API_KEY is added (CC0 only).",
     "pop_tick":       { "synth": "pop",     "freesound": "pop click short" },

@@ -50,7 +50,8 @@ class Run:
     def stop_platform(self, platform: str, reason: str) -> None:
         if platform not in self.stopped:
             self.stopped[platform] = reason
-            self.log(f"  !! STOPPED {platform} for this run: {reason}. Use clips-inbox/links.txt for this platform.")
+            hint = "" if platform == "vimeo" else " Use clips-inbox/links.txt for this platform."
+            self.log(f"  !! STOPPED {platform} for this run: {reason}.{hint}")
 
 
 def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subject", pov_key: str | None = None) -> list[dict]:
@@ -64,6 +65,12 @@ def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subj
     if old:
         if old.get("removed"):
             return []
+        raw = next((p for p in source_dir(source_id).glob("raw.*") if p.suffix in (".mp4", ".mkv", ".webm", ".mov")), None)
+        if not old.get("processed_ok") and raw:
+            run.log(f"  resume: processing saved file for {source_id}")
+            for f in (source_dir(source_id) / "shots").glob("*"):
+                f.unlink()
+            return _process(old, raw, run, pack, kind, pov_key, c)
         if source_id not in run.sources:
             run.sources.append(source_id)
         return _load_shots(source_id)
@@ -117,14 +124,22 @@ def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subj
                      license_url=c.get("license_url"), query=c.get("query", ""), tag_hint=c.get("tag") or pov_key,
                      extra={"why_found": c.get("why"), **{k: v for k, v in c.get("extra", {}).items() if k not in ("file_url",)}})
     save_source(rec)
+    return _process(rec, path, run, pack, kind, pov_key, c)
+
+
+def _process(rec, path, run, pack, kind, pov_key, c) -> list[dict]:
     try:
-        shots = process_file(rec, path, pack, s, run.log, kind=kind, pov_key=pov_key)
+        shots = process_file(rec, path, pack, run.settings, run.log, kind=kind, pov_key=pov_key)
     except Exception as e:
-        run.log(f"    processing error: {e}")
-        shots = []
+        import traceback
+        run.log(f"    processing error (will be retried next run from the saved file): {e}")
+        run.logfile.write(traceback.format_exc())
+        run.failures.append({"url": c["url"], "reason": f"processing error: {e}"})
+        return []
     rec["shots"] = [m["shot_id"] for m in shots]
+    rec["processed_ok"] = True
     save_source(rec)
-    run.sources.append(source_id)
+    run.sources.append(rec["source_id"])
     return shots
 
 
@@ -296,7 +311,7 @@ def lane_vimeo(pack, subject, env, run, never):
     except Exception as e:
         run.log(f"  vimeo API error: {e}")
         return
-    taken = 0
+    taken = no_links = 0
     for c in found:
         if taken >= s.vimeo_videos:
             break
@@ -305,9 +320,21 @@ def lane_vimeo(pack, subject, env, run, never):
             continue
         if (c["extra"].get("duration") or 0) > 900:
             continue
+        if not c["extra"].get("creator_allows_download"):
+            run.skipped.append({"url": c["url"], "reason": "Vimeo: creator has downloads switched off"})
+            continue
+        if not c["extra"].get("file_url"):
+            no_links += 1
+            run.skipped.append({"url": c["url"], "reason": "Vimeo: creator allows downloads, but the API gave no link "
+                                                         "(the token needs the 'Video Files' scope)"})
+            continue
         c["why"] = f"Vimeo Creative Commons search ({c['license']})"
         if acquire(c, run, pack, never):
             taken += 1
+    if no_links:
+        run.stop_platform("vimeo", f"{no_links} usable CC videos allow downloads, but the Vimeo token has no "
+                                   "'Video Files' scope, so the API gives no download links. Make a new token with "
+                                   "Public + Video Files at developer.vimeo.com and replace VIMEO_API_KEY")
 
 
 def lane_stock(pack, env, run, never):
@@ -322,13 +349,14 @@ def lane_stock(pack, env, run, never):
             except Exception as e:
                 run.log(f"  {lane_name} error: {e}")
                 continue
-            got = 0
+            got = tries = 0
             for c in found:
-                if got >= s.stock_per_pov:
+                if got >= s.stock_per_pov or tries >= 3:
                     break
                 if (c["extra"].get("duration") or 0) > 40:
                     continue
                 c["why"] = f"{lane_name} search '{pv['query']}' for POV '{key}'"
+                tries += 1
                 if acquire(c, run, pack, never, kind="pov", pov_key=key):
                     got += 1
 
@@ -368,4 +396,34 @@ def find(pack_name: str, subject: str, run_id: str, settings: Settings, lane_nam
         "main_dog_handles": run.main_dog_handles, "minutes": round((time.time() - run.started) / 60, 1),
     })
     run.log(f"Done searching and importing in {(time.time() - run.started) / 60:.1f} min")
+    return run
+
+
+def recheck(pack_name: str, lanes_sel: list[str], run_id: str) -> Run:
+    """Re-run the current checks on already-downloaded files (no new downloads)."""
+    from .config import PROXIES
+    from .records import all_sources
+
+    pack = load_pack(pack_name)
+    run = Run(run_id, Settings())
+    run.main_dog_handles = []
+    for rec in all_sources():
+        if rec.get("removed") or (lanes_sel and rec["lane"] not in lanes_sel):
+            continue
+        raw = next((p for p in source_dir(rec["source_id"]).glob("raw.*") if p.suffix in (".mp4", ".mkv", ".webm", ".mov")), None)
+        if not raw:
+            run.log(f"  {rec['source_id']}: no saved file (segment-only source), skipped")
+            continue
+        for f in (source_dir(rec["source_id"]) / "shots").glob("*"):
+            f.unlink()
+        for sid in rec.get("shots", []):
+            (PROXIES / f"{sid}.mp4").unlink(missing_ok=True)
+        kind = "pov" if rec["lane"] in ("pixabay", "coverr") else "subject"
+        run.log(f"  recheck {rec['source_id']}")
+        _process(rec, raw, run, pack, kind, rec.get("tag_hint") if kind == "pov" else None, {"url": rec["url"]})
+    write_json(run.dir / "run.json", {"run_id": run_id, "pack": pack_name, "subject": "(recheck)", "lanes": lanes_sel,
+                                      "paid_queries": {}, "cached_queries": {}, "youtube_units": 0,
+                                      "serper_budget": 0, "stopped_platforms": {}, "failures": run.failures,
+                                      "skipped": [], "sources": run.sources, "main_dog_handles": [],
+                                      "minutes": round((time.time() - run.started) / 60, 1)})
     return run

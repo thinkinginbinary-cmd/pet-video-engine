@@ -39,6 +39,10 @@ def main(argv=None):
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)
 
+    rc = sub.add_parser("recheck", help="re-run the current checks on saved downloads (after rules change)")
+    rc.add_argument("--lanes", nargs="*", default=[], help="e.g. pixabay coverr serper (default: all)")
+    rc.add_argument("--run", default="recheck")
+
     sub.add_parser("import-links", help="import the URLs in clips-inbox/links.txt")
 
     c = sub.add_parser("credits", help="credits.txt for given source ids")
@@ -65,6 +69,12 @@ def main(argv=None):
     elif a.cmd == "report":
         from .report import build_report
 
+        print("Report:", build_report(a.run, a.pack, Settings()))
+    elif a.cmd == "recheck":
+        from .report import build_report
+        from .run import recheck
+
+        recheck(a.pack, a.lanes, a.run)
         print("Report:", build_report(a.run, a.pack, Settings()))
     elif a.cmd == "import-links":
         from .report import build_report

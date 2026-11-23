@@ -171,9 +171,12 @@ VIMEO_OK = {"by": ("CC BY", "https://creativecommons.org/licenses/by/3.0/"),
             "cc0": ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/")}
 
 
-def vimeo_search(q: str, env: dict, run, n: int = 25) -> list[dict]:
+def vimeo_search(q: str, env: dict, run, n: int = 100) -> list[dict]:
+    """Downloads only through the API's own download links, which exist only when the creator
+    allows downloads AND the token has the 'Video Files' scope. Never through a login."""
     params = {"query": q, "filter": "CC", "per_page": n, "sort": "relevant",
-              "fields": "uri,name,description,link,duration,license,width,height,user.name,user.link,privacy.view"}
+              "fields": "uri,name,description,link,duration,license,width,height,user.name,user.link,"
+                        "privacy.view,privacy.download,download.link,download.width,download.height,download.quality"}
 
     def call():
         return web.get_json("https://api.vimeo.com/videos", params=params,
@@ -192,7 +195,12 @@ def vimeo_search(q: str, env: dict, run, n: int = 25) -> list[dict]:
                 "handle": handle, "creator_name": user.get("name"), "creator_url": user.get("link"),
                 "title": v.get("name") or "", "description": v.get("description") or "",
                 "license": None, "license_url": None, "lane": "vimeo", "query": q,
-                "extra": {"duration": v.get("duration"), "vimeo_license": lic}}
+                "extra": {"duration": v.get("duration"), "vimeo_license": lic,
+                          "creator_allows_download": bool((v.get("privacy") or {}).get("download"))}}
+        links = sorted([d for d in (v.get("download") or []) if d.get("link") and (d.get("height") or 0) <= 1080],
+                       key=lambda d: d.get("height") or 0, reverse=True)
+        if links:
+            item["extra"]["file_url"] = links[0]["link"]
         if lic in VIMEO_OK:
             item["license"], item["license_url"] = VIMEO_OK[lic]
         out.append(item)
@@ -241,10 +249,12 @@ def coverr_search(q: str, env: dict, run, n: int = 10) -> list[dict]:
             continue
         cid = h.get("contributor_id")
         out.append({"platform": "coverr", "platform_id": str(h["id"]), "url": f"https://coverr.co/videos/{h.get('slug')}",
-                    "handle": f"coverr-contributor-{cid}" if cid else "coverr", "creator_name": "Coverr contributor",
+                    "handle": f"coverr-contributor-{cid}" if cid else "Coverr",
+                    "creator_name": "Coverr" if not cid else f"Coverr contributor {cid}",
                     "creator_url": "https://coverr.co", "title": h.get("title", ""), "description": h.get("description", ""),
                     "license": "Coverr License", "license_url": "https://coverr.co/license", "lane": "coverr", "query": q,
-                    "extra": {"duration": h.get("duration"), "file_url": f, "coverr_id": h["id"]}})
+                    "extra": {"duration": float(h.get("duration") or 0), "file_url": f, "coverr_id": h["id"],
+                              "credit_note": "filmmaker not named by Coverr"}})
     return out
 
 
