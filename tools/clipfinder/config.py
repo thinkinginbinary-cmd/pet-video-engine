@@ -58,6 +58,8 @@ class Settings:
     youtube_tags: list[str] = field(default_factory=list)  # empty = all tags
     vimeo_videos: int = 4
     stock_per_pov: int = 1  # per stock lane (Pixabay and Coverr)
+    stock_tries_per_query: int = 3  # candidates checked per stock search
+    povs: list[str] = field(default_factory=list)  # empty = all POV cutaways
     preview_max_seconds: int = 240
     request_gap_seconds: float = 1.5  # pacing between calls to one host
     download_gap_seconds: float = 3.0  # pacing between downloads

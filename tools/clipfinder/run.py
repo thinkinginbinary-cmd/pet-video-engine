@@ -341,24 +341,29 @@ def lane_stock(pack, env, run, never):
     s = run.settings
     run.log("== Lane 3: stock POV cutaways (Pixabay and Coverr)")
     for key, pv in pack["pov"].items():
-        if key.startswith("_"):
+        if key.startswith("_") or (s.povs and key not in s.povs):
             continue
+        queries = [pv["query"]] + [q for q in pv.get("queries", []) if q != pv["query"]]
         for lane_name, fn in (("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
-            try:
-                found = fn(pv["query"], env, run)
-            except Exception as e:
-                run.log(f"  {lane_name} error: {e}")
-                continue
-            got = tries = 0
-            for c in found:
-                if got >= s.stock_per_pov or tries >= 3:
+            got = 0
+            for q in queries:
+                if got >= s.stock_per_pov:
                     break
-                if (c["extra"].get("duration") or 0) > 40:
+                try:
+                    found = fn(q, env, run)
+                except Exception as e:
+                    run.log(f"  {lane_name} error: {e}")
                     continue
-                c["why"] = f"{lane_name} search '{pv['query']}' for POV '{key}'"
-                tries += 1
-                if acquire(c, run, pack, never, kind="pov", pov_key=key):
-                    got += 1
+                tries = 0
+                for c in found:
+                    if got >= s.stock_per_pov or tries >= s.stock_tries_per_query:
+                        break
+                    if (c["extra"].get("duration") or 0) > 40:
+                        continue
+                    c["why"] = f"{lane_name} search '{q}' for POV '{key}'"
+                    tries += 1
+                    if acquire(c, run, pack, never, kind="pov", pov_key=key):
+                        got += 1
 
 
 def lane_links(pack, run, never):

@@ -60,17 +60,17 @@
 
   "pov": {
     "_about": "Stock cutaways: what the dog sees. 'state' prompts let the matcher tell an empty bowl from a full one.",
-    "food_bowl_empty": { "query": "empty dog bowl",   "prompts": ["an empty pet food bowl"], "against": ["a pet bowl full of food"] },
+    "food_bowl_empty": { "query": "empty dog bowl",   "queries": ["empty bowl", "pet bowl floor", "empty food bowl"], "prompts": ["an empty pet food bowl", "an empty bowl on the floor"], "against": ["a pet bowl full of food"] },
     "food_bowl_full":  { "query": "dog food bowl",    "prompts": ["a pet bowl full of food"], "against": ["an empty pet food bowl"] },
     "treat_jar":       { "query": "treat jar cookies","prompts": ["a jar full of treats or cookies"] },
     "front_door":      { "query": "front door",       "prompts": ["a front door of a house"] },
-    "leash":           { "query": "dog leash",        "prompts": ["a dog leash hanging or held"] },
-    "couch":           { "query": "couch living room","prompts": ["a comfy couch in a living room"] },
+    "leash":           { "query": "dog leash",        "queries": ["leash hanging", "dog lead", "leash hook wall"], "prompts": ["a dog leash hanging or held", "a pet leash close-up"] },
+    "couch":           { "query": "couch living room","queries": ["empty sofa", "sofa cushions", "living room interior"], "prompts": ["a comfy couch in a living room", "an empty sofa with cushions"] },
     "squirrel":        { "query": "squirrel",         "prompts": ["a squirrel"] },
     "bathtub":         { "query": "bathtub",          "prompts": ["a bathtub in a bathroom"] },
-    "park":            { "query": "park grass",       "prompts": ["a sunny park with green grass"] },
-    "kitchen_counter": { "query": "kitchen counter food", "prompts": ["food on a kitchen counter"] },
-    "doorbell_mail":   { "query": "mailbox letters",  "prompts": ["a mailbox with letters"] }
+    "park":            { "query": "park grass",       "queries": ["green lawn park", "park trees sunny", "grass field"], "prompts": ["a sunny park with green grass", "a green lawn with trees"] },
+    "kitchen_counter": { "query": "kitchen counter food", "queries": ["kitchen countertop", "sandwich on table", "food on table"], "prompts": ["food on a kitchen counter", "food left on a table"] },
+    "doorbell_mail":   { "query": "mailbox letters",  "queries": ["mailbox", "mail slot door", "letters envelopes"], "prompts": ["a mailbox with letters", "letters coming through a mail slot"] }
   },
 
   "povRejectPrompts": [

@@ -35,6 +35,9 @@ def main(argv=None):
     f.add_argument("--youtube-tags", nargs="*", default=[])
     f.add_argument("--youtube-per-tag", type=int, default=Settings.youtube_videos_per_tag)
     f.add_argument("--vimeo-videos", type=int, default=Settings.vimeo_videos)
+    f.add_argument("--povs", nargs="*", default=[], help="only these POV cutaways (default: all)")
+    f.add_argument("--stock-per-pov", type=int, default=Settings.stock_per_pov)
+    f.add_argument("--stock-tries", type=int, default=Settings.stock_tries_per_query)
 
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)
@@ -63,7 +66,8 @@ def main(argv=None):
 
         s = Settings(serper_queries_per_video=a.serper_budget, youtube_cc_first=not a.no_cc_first,
                      posts_per_tag_per_platform=a.posts_per_tag, main_dog_posts=a.main_dog_posts,
-                     youtube_tags=a.youtube_tags, youtube_videos_per_tag=a.youtube_per_tag, vimeo_videos=a.vimeo_videos)
+                     youtube_tags=a.youtube_tags, youtube_videos_per_tag=a.youtube_per_tag, vimeo_videos=a.vimeo_videos,
+                     povs=a.povs, stock_per_pov=a.stock_per_pov, stock_tries_per_query=a.stock_tries)
         find(a.pack, a.subject, a.run, s, a.lanes)
         print("Report:", build_report(a.run, a.pack, s))
     elif a.cmd == "report":
