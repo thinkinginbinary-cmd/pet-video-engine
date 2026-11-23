@@ -76,7 +76,8 @@
   "povRejectPrompts": [
     "the ocean or sea waves", "flowers in a garden", "a cat", "a dog", "a person sitting", "a person's face",
     "a toy or teddy bear", "a city street with buildings", "food cooking in a pot", "a landscape with mountains",
-    "a person writing", "an empty room"
+    "a person writing", "an empty room", "a metal fence", "metal bolts, screws or hardware",
+    "an egg frying in a pan", "food frying in a pan", "a green screen background", "a person walking"
   ],
 
   "sfx": {

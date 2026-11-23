@@ -1,19 +1,33 @@
-"""The `find` run: search every lane, download, split, check, tag, then group and report."""
+"""The `find` run, in memory-safe stages:
+
+  1. download   every lane fetches its posts (no AI, except CLIP thumbnail/preview picks for YouTube)
+  2. process    cut shots, then each AI check as its own pass, one model at a time (process.py)
+  3. report     contact sheets, picks, credits
+
+Progress is saved after every download and every checked shot. Running the same
+command again (same --run name) resumes where it stopped: searches come from the
+cache, downloaded files are reused, and finished checks are not repeated.
+
+Rules: public posts only, never log in, never use cookies. A post that needs a
+login is skipped and listed in the report. A bot check stops that platform.
+"""
 from __future__ import annotations
 
 import datetime as dt
 import shutil
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
-from . import download, lanes, media, vision, web
-from .config import LINKS_FILE, OUT, PREVIEWS, Settings, load_env, load_pack, write_json
-from .download import BotCheck, DownloadFailed
-from .process import process_file
+from . import download, lanes, media, memsafe, vision, web
+from .config import LINKS_FILE, OUT, PREVIEWS, Settings, load_env, load_pack, read_json, write_json
+from .download import BotCheck, DownloadFailed, LoginRequired
+from .process import mark_for_processing, process_pending
 from .records import NeverUse, load_source, new_source, save_source, source_dir
+
+VIDEO_EXT = (".mp4", ".mkv", ".webm", ".mov")
 
 
 class Run:
@@ -26,18 +40,33 @@ class Run:
         self.queries = Counter()  # paid calls per lane
         self.cached = Counter()  # free (cached) calls per lane
         self.youtube_units = 0
-        self.stopped: dict[str, str] = {}
-        self.failures: list[dict] = []
-        self.skipped: list[dict] = []
-        self.sources: list[str] = []
         self.consecutive_fail = Counter()
         self.started = time.time()
+        p = read_json(self.dir / "progress.json", {}) or {}
+        self.stopped: dict[str, str] = p.get("stopped", {})
+        self.failures: list[dict] = p.get("failures", [])
+        self.skipped: list[dict] = p.get("skipped", [])
+        self.sources: list[str] = p.get("sources", [])
+        self.main_dog_handles = p.get("main_dog_handles", [])
+        self.no_retry = {x["url"] for x in self.skipped}
+        if p:
+            self.log(f"Resuming run '{run_id}': {len(self.sources)} sources already downloaded")
 
     def log(self, msg: str) -> None:
         line = f"[{dt.datetime.now():%H:%M:%S}] {msg}"
         print(line, flush=True)
         self.logfile.write(line + "\n")
         self.logfile.flush()
+
+    def save_progress(self) -> None:
+        write_json(self.dir / "progress.json", {
+            "stopped": self.stopped, "failures": self.failures, "skipped": self.skipped,
+            "sources": list(dict.fromkeys(self.sources)), "main_dog_handles": self.main_dog_handles})
+
+    def add_source(self, sid: str) -> None:
+        if sid not in self.sources:
+            self.sources.append(sid)
+        self.save_progress()
 
     def count(self, lane: str, cached: bool, cost: int = 1) -> None:
         if cached:
@@ -52,36 +81,53 @@ class Run:
             self.stopped[platform] = reason
             hint = "" if platform == "vimeo" else " Use clips-inbox/links.txt for this platform."
             self.log(f"  !! STOPPED {platform} for this run: {reason}.{hint}")
+            self.save_progress()
 
 
-def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subject", pov_key: str | None = None) -> list[dict]:
-    """Download one candidate post, make its source record and process it into shots."""
+def _raw_file(source_id: str) -> Path | None:
+    return next((p for p in source_dir(source_id).glob("raw.*") if p.suffix in VIDEO_EXT), None)
+
+
+def _files_for(rec: dict) -> list[tuple[Path, float, int]]:
+    """The files a source was downloaded into: whole post (raw.*) or YouTube segments."""
+    raw = _raw_file(rec["source_id"])
+    if raw:
+        return [(raw, 0.0, 0)]
+    segs = (rec.get("extra") or {}).get("segments") or []
+    out = []
+    for i, (a, _b) in enumerate(segs):
+        f = next((p for p in (source_dir(rec["source_id"]) / "segments").glob(f"seg{i:02d}.*") if p.suffix in VIDEO_EXT), None)
+        if f:
+            out.append((f, float(a), i * 10))
+    return out
+
+
+def fetch(c: dict, run: Run, never: NeverUse, *, kind: str = "subject", pov_key: str | None = None) -> dict | None:
+    """Stage 1 for one candidate: download it and write its source record. No AI here."""
     s = run.settings
     platform = c["platform"]
     source_id = f"{platform}-{c['platform_id']}"
-    if platform in run.stopped:
-        return []
+    if platform in run.stopped or c["url"] in run.no_retry:
+        return None
     old = load_source(source_id)
     if old:
         if old.get("removed"):
-            return []
-        raw = next((p for p in source_dir(source_id).glob("raw.*") if p.suffix in (".mp4", ".mkv", ".webm", ".mov")), None)
-        if not old.get("processed_ok") and raw:
-            run.log(f"  resume: processing saved file for {source_id}")
-            for f in (source_dir(source_id) / "shots").glob("*"):
-                f.unlink()
-            return _process(old, raw, run, pack, kind, pov_key, c)
-        if source_id not in run.sources:
-            run.sources.append(source_id)
-        return _load_shots(source_id)
+            return None
+        if not old.get("processed_ok") and not old.get("process"):
+            files = _files_for(old)
+            if files:
+                mark_for_processing(old, files, kind, pov_key)
+        run.add_source(source_id)
+        return old
     why = never.check(url=c["url"], handle=c.get("handle"), creator_name=c.get("creator_name"),
                       title=c.get("title", ""), description=c.get("description", ""))
     if why:
         run.skipped.append({"url": c["url"], "reason": why})
         run.log(f"  skip {c['url']}: {why}")
-        return []
+        return None
+    memsafe.wait_for_memory(run.log)
     d = source_dir(source_id)
-    run.log(f"  download {platform} {c['url']}  (tag hint: {c.get('tag') or '-'})")
+    run.log(f"  download {platform} {c['url']}  (tag hint: {c.get('tag') or pov_key or '-'})")
     try:
         if c.get("extra", {}).get("file_url"):  # stock API gives a direct file
             web.download_file(c["extra"]["file_url"], d / "raw.mp4", gap=s.request_gap_seconds)
@@ -94,15 +140,23 @@ def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subj
         shutil.rmtree(d, ignore_errors=True)
         run.failures.append({"url": c["url"], "reason": f"bot check: {e}"})
         run.stop_platform(platform, f"bot check / block message ({e})")
-        return []
+        return None
+    except LoginRequired as e:
+        shutil.rmtree(d, ignore_errors=True)
+        run.skipped.append({"url": c["url"], "reason": f"needs a login, skipped (we never log in): {str(e)[:150]}"})
+        run.no_retry.add(c["url"])
+        run.log("    skipped: needs a login (we never log in)")
+        run.save_progress()
+        return None
     except (DownloadFailed, Exception) as e:
         shutil.rmtree(d, ignore_errors=True)
         run.failures.append({"url": c["url"], "reason": str(e)[:300]})
         run.log(f"    failed, skipped: {str(e)[:160]}")
         run.consecutive_fail[platform] += 1
         if run.consecutive_fail[platform] >= 5:
-            run.stop_platform(platform, "5 downloads in a row failed (usually means login is required)")
-        return []
+            run.stop_platform(platform, "5 downloads in a row failed")
+        run.save_progress()
+        return None
     time.sleep(s.download_gap_seconds)
 
     handle = c.get("handle") or info.get("uploader_id") or info.get("uploader") or info.get("channel")
@@ -115,7 +169,8 @@ def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subj
         reason = why or "no creator handle found, so it cannot be credited"
         run.skipped.append({"url": c["url"], "reason": reason})
         run.log(f"    dropped: {reason}")
-        return []
+        run.save_progress()
+        return None
     if c.get("lane") == "coverr":
         lanes.coverr_report_download(c["extra"]["coverr_id"], load_env())
     rec = new_source(source_id=source_id, lane=c["lane"], platform=platform, url=info.get("webpage_url") or c["url"],
@@ -123,33 +178,12 @@ def acquire(c: dict, run: Run, pack: dict, never: NeverUse, *, kind: str = "subj
                      title=info.get("title") or c.get("title", ""), license=c.get("license"),
                      license_url=c.get("license_url"), query=c.get("query", ""), tag_hint=c.get("tag") or pov_key,
                      extra={"why_found": c.get("why"), **{k: v for k, v in c.get("extra", {}).items() if k not in ("file_url",)}})
-    save_source(rec)
-    return _process(rec, path, run, pack, kind, pov_key, c)
+    mark_for_processing(rec, [(path, 0.0, 0)], kind, pov_key)
+    run.add_source(source_id)
+    return rec
 
 
-def _process(rec, path, run, pack, kind, pov_key, c) -> list[dict]:
-    try:
-        shots = process_file(rec, path, pack, run.settings, run.log, kind=kind, pov_key=pov_key)
-    except Exception as e:
-        import traceback
-        run.log(f"    processing error (will be retried next run from the saved file): {e}")
-        run.logfile.write(traceback.format_exc())
-        run.failures.append({"url": c["url"], "reason": f"processing error: {e}"})
-        return []
-    rec["shots"] = [m["shot_id"] for m in shots]
-    rec["processed_ok"] = True
-    save_source(rec)
-    run.sources.append(rec["source_id"])
-    return shots
-
-
-def _load_shots(source_id: str) -> list[dict]:
-    from .config import read_json
-
-    return [read_json(p) for p in sorted((source_dir(source_id) / "shots").glob("*.json"))]
-
-
-# ---------------------------------------------------------------- lanes
+# ---------------------------------------------------------------- lanes (download stage)
 def lane_serper(pack, subject, env, run, never):
     s = run.settings
     run.log("== Lane 2: Instagram / TikTok / Pinterest through Serper (Google results)")
@@ -188,12 +222,16 @@ def lane_serper(pack, subject, env, run, never):
             n += 1
             c["why"] = f"main-dog candidate @{handle}; Google result for '{c['query']}'"
             chosen.append(c)
+    run.save_progress()
     run.log(f"  downloading {len(chosen)} posts")
-    for c in chosen:
-        acquire(c, run, pack, never)
+    for i, c in enumerate(chosen, 1):
+        run.log(f"  [{i}/{len(chosen)}]")
+        fetch(c, run, never)
 
 
 def lane_youtube(pack, subject, env, run, never):
+    """Search, CLIP thumbnail filter, 144p preview, CLIP ranking of preview shots, then a
+    segment-only download of the best shots. CLIP is the only model loaded in this lane."""
     s = run.settings
     run.log("== Lane 1: YouTube (official API, Creative Commons first)")
     tags = s.youtube_tags or list(pack["tags"])
@@ -216,7 +254,10 @@ def lane_youtube(pack, subject, env, run, never):
             if taken >= s.youtube_videos_per_tag or "youtube" in run.stopped:
                 break
             source_id = f"youtube-{c['platform_id']}"
-            if load_source(source_id):
+            if source_id in run.sources:  # resumed run: already downloaded for this tag
+                taken += 1
+                continue
+            if load_source(source_id) or c["url"] in run.no_retry:
                 continue
             if c["extra"]["duration"] > 20 * 60 or c["extra"]["duration"] < 5:
                 continue
@@ -227,7 +268,7 @@ def lane_youtube(pack, subject, env, run, never):
                 continue
             if per_creator[c["handle"]] >= s.max_segments_per_creator:
                 continue
-            # CLIP thumbnail filter: drop animation, AI, slideshows, text-heavy, talking heads, news
+            memsafe.wait_for_memory(run.log)
             thumb_path = PREVIEWS / f"{c['platform_id']}_thumb.jpg"
             try:
                 web.download_file(c["extra"]["thumbnail"], thumb_path, gap=0.5)
@@ -239,9 +280,9 @@ def lane_youtube(pack, subject, env, run, never):
                 continue
             if ts < 0.5:
                 run.skipped.append({"url": c["url"], "reason": f"thumbnail filter: does not look like real footage ({ts:.2f})"})
+                run.no_retry.add(c["url"])
                 run.log(f"  thumbnail rejected ({ts:.2f}): {c['title'][:60]}")
                 continue
-            # 144p preview -> shots -> rank against the tag -> segment-only full-quality download
             pdir = PREVIEWS / c["platform_id"]
             run.log(f"  preview 144p: {c['title'][:70]}  [{c['license'] or 'standard YouTube license'}]")
             try:
@@ -249,6 +290,11 @@ def lane_youtube(pack, subject, env, run, never):
             except BotCheck as e:
                 run.stop_platform("youtube", str(e))
                 break
+            except LoginRequired as e:
+                run.skipped.append({"url": c["url"], "reason": f"needs a login, skipped (we never log in): {str(e)[:150]}"})
+                run.no_retry.add(c["url"])
+                run.log("    skipped: needs a login (we never log in)")
+                continue
             except Exception as e:
                 run.failures.append({"url": c["url"], "reason": str(e)[:300]})
                 run.log(f"    preview failed: {str(e)[:160]}")
@@ -270,13 +316,14 @@ def lane_youtube(pack, subject, env, run, never):
             best = ranked[:room]
             if not best:
                 run.log("    no shot in the preview matched; skipped")
+                run.no_retry.add(c["url"])
+                run.skipped.append({"url": c["url"], "reason": f"no preview shot matched '{tag}'"})
                 continue
             segs = [(a, b) for *_x, a, b in sorted(best, key=lambda r: r[3])]
             c["why"] = (f"YouTube search '{q}'; {'Creative Commons' if c['license'] else 'standard license (credited)'}; "
                         f"best {len(best)} of {len(ranked)} preview shots for '{tag}' "
                         f"(CLIP match {', '.join(f'{r[1]:.2f}' for r in best)})")
-            c["tag"] = tag
-            d = source_dir(f"youtube-{c['platform_id']}")
+            d = source_dir(source_id)
             try:
                 files = download.download_segments(c["url"], d / "segments", segs)
             except BotCheck as e:
@@ -288,19 +335,16 @@ def lane_youtube(pack, subject, env, run, never):
                 run.log(f"    segment download failed: {str(e)[:160]}")
                 shutil.rmtree(d, ignore_errors=True)
                 continue
-            rec = new_source(source_id=f"youtube-{c['platform_id']}", lane="youtube", platform="youtube", url=c["url"],
+            rec = new_source(source_id=source_id, lane="youtube", platform="youtube", url=c["url"],
                              creator_handle=c["handle"], creator_name=c["creator_name"], creator_url=c["creator_url"],
                              title=c["title"], license=c["license"], license_url=c["license_url"], query=q, tag_hint=tag,
                              extra={"why_found": c["why"], "segments": segs, "channel_id": c["extra"]["channel_id"]})
             save_source(rec)
-            shots = []
-            for i, (f, (a, b)) in enumerate(zip(files, segs)):
-                shots += process_file(rec, f, pack, s, run.log, start_index=i * 10, offset=a)
-            rec["shots"] = [m["shot_id"] for m in shots]
-            save_source(rec)
-            run.sources.append(rec["source_id"])
-            per_creator[c["handle"]] += len(shots)
+            mark_for_processing(rec, _files_for(rec), "subject", None)
+            run.add_source(source_id)
+            per_creator[c["handle"]] += len(segs)
             taken += 1
+    vision.unload_all()
 
 
 def lane_vimeo(pack, subject, env, run, never):
@@ -329,7 +373,7 @@ def lane_vimeo(pack, subject, env, run, never):
                                                          "(the token needs the 'Video Files' scope)"})
             continue
         c["why"] = f"Vimeo Creative Commons search ({c['license']})"
-        if acquire(c, run, pack, never):
+        if fetch(c, run, never):
             taken += 1
     if no_links:
         run.stop_platform("vimeo", f"{no_links} usable CC videos allow downloads, but the Vimeo token has no "
@@ -337,18 +381,32 @@ def lane_vimeo(pack, subject, env, run, never):
                                    "Public + Video Files at developer.vimeo.com and replace VIMEO_API_KEY")
 
 
+def _pov_got(run: Run, lane_name: str, key: str) -> int:
+    """Sources in this run, from this stock lane and for this POV, that produced at least one kept shot."""
+    n = 0
+    for sid in run.sources:
+        rec = load_source(sid)
+        if rec and rec["lane"] == lane_name and rec.get("tag_hint") == key and rec.get("shots") and not rec.get("removed"):
+            n += 1
+    return n
+
+
 def lane_stock(pack, env, run, never):
+    """In rounds: download a few candidates per POV with the next search phrase, check them,
+    and only search again for POVs that are still short."""
     s = run.settings
     run.log("== Lane 3: stock POV cutaways (Pixabay and Coverr)")
-    for key, pv in pack["pov"].items():
-        if key.startswith("_") or (s.povs and key not in s.povs):
-            continue
-        queries = [pv["query"]] + [q for q in pv.get("queries", []) if q != pv["query"]]
-        for lane_name, fn in (("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
-            got = 0
-            for q in queries:
-                if got >= s.stock_per_pov:
-                    break
+    povs = {k: v for k, v in pack["pov"].items() if not k.startswith("_") and (not s.povs or k in s.povs)}
+    qlists = {k: [v["query"]] + [q for q in v.get("queries", []) if q != v["query"]] for k, v in povs.items()}
+    for rnd in range(max(len(q) for q in qlists.values())):
+        fetched = False
+        for key, qs in qlists.items():
+            if rnd >= len(qs):
+                continue
+            q = qs[rnd]
+            for lane_name, fn in (("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
+                if _pov_got(run, lane_name, key) >= s.stock_per_pov:
+                    continue
                 try:
                     found = fn(q, env, run)
                 except Exception as e:
@@ -356,14 +414,19 @@ def lane_stock(pack, env, run, never):
                     continue
                 tries = 0
                 for c in found:
-                    if got >= s.stock_per_pov or tries >= s.stock_tries_per_query:
+                    if tries >= s.stock_tries_per_query:
                         break
                     if (c["extra"].get("duration") or 0) > 40:
                         continue
+                    sid = f"{c['platform']}-{c['platform_id']}"
+                    if sid in run.sources:
+                        continue
                     c["why"] = f"{lane_name} search '{q}' for POV '{key}'"
                     tries += 1
-                    if acquire(c, run, pack, never, kind="pov", pov_key=key):
-                        got += 1
+                    if fetch(c, run, never, kind="pov", pov_key=key):
+                        fetched = True
+        if fetched:
+            process_pending(run.sources, pack, s, run.log)
 
 
 def lane_links(pack, run, never):
@@ -373,7 +436,17 @@ def lane_links(pack, run, never):
     run.log(f"== Manual inbox: {len(cands)} links in clips-inbox/links.txt")
     for c in cands:
         c["why"] = "pasted by the owner into clips-inbox/links.txt"
-        acquire(c, run, pack, never)
+        fetch(c, run, never)
+
+
+def _write_run_json(run: Run, pack_name: str, subject: str, lane_names: list[str]) -> None:
+    write_json(run.dir / "run.json", {
+        "run_id": run.id, "pack": pack_name, "subject": subject, "lanes": lane_names,
+        "paid_queries": dict(run.queries), "cached_queries": dict(run.cached), "youtube_units": run.youtube_units,
+        "serper_budget": run.settings.serper_queries_per_video, "stopped_platforms": run.stopped,
+        "failures": run.failures, "skipped": run.skipped, "sources": list(dict.fromkeys(run.sources)),
+        "main_dog_handles": run.main_dog_handles, "minutes": round((time.time() - run.started) / 60, 1),
+    })
 
 
 def find(pack_name: str, subject: str, run_id: str, settings: Settings, lane_names: list[str]) -> Run:
@@ -381,8 +454,9 @@ def find(pack_name: str, subject: str, run_id: str, settings: Settings, lane_nam
     pack = load_pack(pack_name)
     never = NeverUse()
     run = Run(run_id, settings)
-    run.main_dog_handles = []
-    run.log(f"Clip finder run '{run_id}': pack={pack_name}, subject='{subject}', lanes={lane_names}")
+    run.log(f"Clip finder run '{run_id}': pack={pack_name}, subject='{subject}', lanes={lane_names}, "
+            f"{memsafe.free_gb():.1f} GB free memory")
+    # Stage 1: downloads
     if "links" in lane_names:
         lane_links(pack, run, never)
     if "serper" in lane_names:
@@ -391,44 +465,41 @@ def find(pack_name: str, subject: str, run_id: str, settings: Settings, lane_nam
         lane_youtube(pack, subject, env, run, never)
     if "vimeo" in lane_names:
         lane_vimeo(pack, subject, env, run, never)
+    # Stage 2: cut and check, one model at a time
+    process_pending(run.sources, pack, settings, run.log)
+    # Stock cutaways run in rounds (search again only for what is still short)
     if "stock" in lane_names:
         lane_stock(pack, env, run, never)
-    write_json(run.dir / "run.json", {
-        "run_id": run_id, "pack": pack_name, "subject": subject, "lanes": lane_names,
-        "paid_queries": dict(run.queries), "cached_queries": dict(run.cached), "youtube_units": run.youtube_units,
-        "serper_budget": settings.serper_queries_per_video, "stopped_platforms": run.stopped,
-        "failures": run.failures, "skipped": run.skipped, "sources": run.sources,
-        "main_dog_handles": run.main_dog_handles, "minutes": round((time.time() - run.started) / 60, 1),
-    })
+    run.save_progress()
+    _write_run_json(run, pack_name, subject, lane_names)
     run.log(f"Done searching and importing in {(time.time() - run.started) / 60:.1f} min")
     return run
 
 
 def recheck(pack_name: str, lanes_sel: list[str], run_id: str) -> Run:
     """Re-run the current checks on already-downloaded files (no new downloads)."""
-    from .config import PROXIES
+    from .config import CLIPS, PROXIES
     from .records import all_sources
 
     pack = load_pack(pack_name)
     run = Run(run_id, Settings())
-    run.main_dog_handles = []
+    ids = []
     for rec in all_sources():
         if rec.get("removed") or (lanes_sel and rec["lane"] not in lanes_sel):
             continue
-        raw = next((p for p in source_dir(rec["source_id"]).glob("raw.*") if p.suffix in (".mp4", ".mkv", ".webm", ".mov")), None)
-        if not raw:
-            run.log(f"  {rec['source_id']}: no saved file (segment-only source), skipped")
+        files = _files_for(rec)
+        if not files:
+            run.log(f"  {rec['source_id']}: no saved file, skipped")
             continue
-        for f in (source_dir(rec["source_id"]) / "shots").glob("*"):
-            f.unlink()
-        for sid in rec.get("shots", []):
-            (PROXIES / f"{sid}.mp4").unlink(missing_ok=True)
-        kind = "pov" if rec["lane"] in ("pixabay", "coverr") else "subject"
-        run.log(f"  recheck {rec['source_id']}")
-        _process(rec, raw, run, pack, kind, rec.get("tag_hint") if kind == "pov" else None, {"url": rec["url"]})
-    write_json(run.dir / "run.json", {"run_id": run_id, "pack": pack_name, "subject": "(recheck)", "lanes": lanes_sel,
-                                      "paid_queries": {}, "cached_queries": {}, "youtube_units": 0,
-                                      "serper_budget": 0, "stopped_platforms": {}, "failures": run.failures,
-                                      "skipped": [], "sources": run.sources, "main_dog_handles": [],
-                                      "minutes": round((time.time() - run.started) / 60, 1)})
+        if rec["source_id"] not in run.sources:  # not yet reset in this (possibly resumed) recheck
+            for sid in rec.get("shots", []):
+                (PROXIES / f"{sid}.mp4").unlink(missing_ok=True)
+            shutil.rmtree(CLIPS / rec["source_id"] / "shots", ignore_errors=True)
+            kind = "pov" if rec["lane"] in ("pixabay", "coverr") else "subject"
+            rec["shots"] = []
+            mark_for_processing(rec, files, kind, rec.get("tag_hint") if kind == "pov" else None)
+            run.add_source(rec["source_id"])
+        ids.append(rec["source_id"])
+    process_pending(ids, pack, run.settings, run.log)
+    _write_run_json(run, pack_name, "(recheck)", lanes_sel)
     return run

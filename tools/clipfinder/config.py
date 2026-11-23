@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import os
+
+from . import memsafe  # noqa: F401  (limits PyTorch/BLAS threads before torch is imported)
 from dataclasses import dataclass, field
 from pathlib import Path
 

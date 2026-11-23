@@ -75,7 +75,14 @@ def build_report(run_id: str, pack_name: str, settings) -> Path:
     (rdir / "credits_all_found.txt").write_text(credits_all, encoding="utf-8")
 
     reasons = Counter()
+    checked, passed = Counter(), Counter()
     for line in (rdir / "run.log").read_text(encoding="utf-8").splitlines():
+        for verdict, ctr in ((": kept (", passed), (": rejected (", checked), (": not kept (", checked)):
+            if verdict in line:
+                plat = line.split("]", 1)[-1].strip().split("-", 1)[0]
+                ctr[plat] += 1
+                if verdict == ": kept (":
+                    checked[plat] += 1
         if ": rejected (" in line:
             r = line.split(": rejected (", 1)[1]
             reasons[r.split(":")[0].split(",")[0].split(" score")[0].strip(" )")[:60]] += 1
@@ -105,6 +112,14 @@ def build_report(run_id: str, pack_name: str, settings) -> Path:
            f"- Shots kept: {len(shots)} ({len(subj)} dog shots, {len(pov)} POV stock shots, {n_dup} duplicates found)",
            f"- Downloads that failed and were skipped: {len(run['failures'])}",
            f"- Sources skipped by the never-use list or a license rule: {len(run['skipped'])}", ""]
+    login_skips = [x for x in run["skipped"] if "needs a login" in x["reason"]]
+    if login_skips:
+        md += [f"- Posts skipped because they need a login (we never log in): {len(login_skips)}", ""]
+    if checked:
+        src_per = Counter(s.split("-", 1)[0] for s in src_ids)
+        md += ["| Platform | Posts downloaded | Shots checked | Shots passed |", "|---|---|---|---|"]
+        md += [f"| {p} | {src_per.get(p, 0)} | {checked[p]} | {passed[p]} |" for p in sorted(set(checked) | set(src_per))]
+        md += [""]
     if fail_kinds:
         md += ["Failed downloads:", ""] + [f"- {site}: {k} x{n}" for (site, k), n in fail_kinds.most_common()] + [""]
     if reasons:

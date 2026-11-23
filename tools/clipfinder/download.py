@@ -1,7 +1,9 @@
 """yt-dlp downloads of public posts.
 
-Rules (CLAUDE.md): public posts only, no login, no cookies from anyone's
-account, honest user agent, paced requests. A bot check / captcha / "sign in
+Rules (CLAUDE.md): public posts only. Never log in to any platform and never use
+cookies (no account, no browser cookies, no cookie files). A post that needs a
+login is skipped (LoginRequired) and listed in the report. Honest user agent,
+paced requests. A bot check / captcha / "sign in
 to confirm you're not a bot" stops that platform for the rest of the run;
 we never work around it.
 """
@@ -33,7 +35,18 @@ class DownloadFailed(Exception):
     pass
 
 
+class LoginRequired(DownloadFailed):
+    """The post is not public without an account. We skip it; we never log in."""
+
+
+FORBIDDEN = ("--cookies", "--cookies-from-browser", "--username", "--password", "--netrc", "--netrc-location",
+             "--netrc-cmd", "--video-password", "--ap-username", "--ap-password", "--twofactor", "--add-header")
+
+
 def _run(args: list[str], timeout: int = 600) -> tuple[int, str, str]:
+    bad = [a for a in args if a.split("=")[0] in FORBIDDEN]
+    if bad:
+        raise RuntimeError(f"refused: {bad} would log in or send cookies, which the project rules forbid")
     cmd = [sys.executable, "-m", "yt_dlp",
            "--no-cookies", "--no-cookies-from-browser",
            "--user-agent", USER_AGENT,
@@ -52,7 +65,7 @@ def _classify(stderr: str) -> Exception:
     if BOT_CHECK.search(stderr) and not re.search(r"login required", stderr, re.I):
         return BotCheck(msg)
     if LOGIN_NEEDED.search(stderr):
-        return DownloadFailed("needs login or not public: " + msg)
+        return LoginRequired("needs a login or is not public: " + msg)
     return DownloadFailed(msg)
 
 

@@ -20,7 +20,8 @@ The owner is not a developer. Build only what the current prompt asks, explain r
 - **Every file has a source record:** platform, URL, creator handle, date found, permission status (none, asked, granted) and license if any. Export is blocked if any clip lacks a creator credit.
 - **Takedown on request.** A creator or URL in takedowns.json is never used again, and "remove source" re-renders affected projects without it.
 - **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
-- **Never bypass bot checks or log in with the owner's accounts to download.** Public posts only, honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, stop that source, and report it.
+- **Never log in to any platform and never use cookies** (no owner's account, no throwaway account, no browser cookies, no cookie files). Public posts only; a post that needs a login is skipped and listed in the report.
+- **Never bypass bot checks.** Honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, stop that source, and report it.
 - **Animal welfare and safety:** never use or plan anything that shows a dog hurt, scared, sick, in danger or eating something toxic, even as a joke. "Villain arc" jokes are fine; real harm is not.
 - No likenesses of real people drawn by code, no third-party logos or brand names added on screen, no copyrighted characters in overlays.
 - Build only what the current prompt asks. Use the installed Remotion skills whenever they apply.
@@ -59,7 +60,7 @@ Bracketed cues are visual or sound instructions and are never spoken. The parser
 | Schemas | Zod | Each component's schema is its prop schema and the planner's output contract |
 | Alignment | Python 3.10+, faster-whisper | small.en for timing; medium.en if captions drift. Captions depend on this, so check sync carefully |
 | YouTube search | Official YouTube Data API v3 (free key) | Supports a Creative Commons filter |
-| Downloads | yt-dlp | Public YouTube, Instagram, TikTok and Pinterest posts; segment-only where possible; no login, no cookies from the owner's accounts |
+| Downloads | yt-dlp | Public YouTube, Instagram, TikTok and Pinterest posts; segment-only where possible; never logs in, never uses cookies; posts that need a login are skipped |
 | Clip tagging | OpenCLIP or SigLIP on CPU | Tags each shot by action (yawn, head tilt, side-eye, lying down, running) and filters thumbnails |
 | Same-dog matching | CLIP image embeddings, clustered | Groups shots by individual dog for single-dog mode; also removes duplicate clips |
 | Dog detection and masks | torchvision Mask R-CNN (BSD license, has a "dog" class) | Dog box per frame for tracking pins and caption avoidance; one mask per freeze-frame. Avoid Ultralytics YOLO models: AGPL license |

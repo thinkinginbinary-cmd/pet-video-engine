@@ -10,28 +10,52 @@ The subject class name and every prompt come from the pack, never from here.
 """
 from __future__ import annotations
 
+import gc
 import re
 from functools import lru_cache
 
 import cv2
 import numpy as np
 
+from . import memsafe
 from .config import EASYOCR_DIR
 
 TRACK_FPS = 30
+cv2.setNumThreads(memsafe.THREADS)
+
+# ---------------------------------------------------------------- one model at a time
+_loaded: dict[str, object] = {}
+
+
+def _use(name: str, loader):
+    """Returns the named model, unloading every other model first (only one in memory)."""
+    if name in _loaded:
+        return _loaded[name]
+    unload_all()
+    memsafe.wait_for_memory()
+    memsafe.limit_torch()
+    _loaded[name] = loader()
+    return _loaded[name]
+
+
+def unload_all() -> None:
+    if _loaded:
+        _loaded.clear()
+        gc.collect()
 
 
 # ---------------------------------------------------------------- CLIP
-@lru_cache(maxsize=1)
-def _clip():
+def _load_clip():
     import open_clip
-    import torch
 
-    torch.set_num_threads(6)
     model, _, preprocess = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k")
     model.eval()
     tok = open_clip.get_tokenizer("ViT-B-32")
     return model, preprocess, tok
+
+
+def _clip():
+    return _use("clip", _load_clip)
 
 
 @lru_cache(maxsize=512)
@@ -93,13 +117,16 @@ def mean_embedding(img_emb: np.ndarray) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- OCR
-@lru_cache(maxsize=1)
-def _ocr():
+def _load_ocr():
     import easyocr
 
     EASYOCR_DIR.mkdir(parents=True, exist_ok=True)
     return easyocr.Reader(["en"], gpu=False, model_storage_directory=str(EASYOCR_DIR),
                           user_network_directory=str(EASYOCR_DIR / "user"), verbose=False)
+
+
+def _ocr():
+    return _use("ocr", _load_ocr)
 
 
 def find_text(frames: list[np.ndarray], min_conf: float = 0.5) -> list[str]:
@@ -114,16 +141,17 @@ def find_text(frames: list[np.ndarray], min_conf: float = 0.5) -> list[str]:
 
 
 # ---------------------------------------------------------------- detection + head track
-@lru_cache(maxsize=1)
-def _detector():
-    import torch
+def _load_detector():
     from torchvision.models.detection import MaskRCNN_ResNet50_FPN_Weights, maskrcnn_resnet50_fpn
 
-    torch.set_num_threads(6)
     w = MaskRCNN_ResNet50_FPN_Weights.DEFAULT
     m = maskrcnn_resnet50_fpn(weights=w)
     m.eval()
     return m, list(w.meta["categories"])
+
+
+def _detector():
+    return _use("detector", _load_detector)
 
 
 def detect_subject(frames: list[np.ndarray], class_name: str, min_score: float = 0.6) -> list[dict | None]:
