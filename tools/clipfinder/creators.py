@@ -174,18 +174,17 @@ def compare(pack_name: str, creators: list[str], run_id: str, sample: int, s: Se
 
 
 # ---------------------------------------------------------------- single-creator search
-def find_creator(pack_name: str, spec: str, run_id: str, s: Settings, *, target_shots: int, focus: list[str],
-                 per_tag: int, max_posts: int, batch: int = 8) -> Run:
-    """Works through one creator's public posts: posts whose titles hint at a short tag first,
-    then the rest by views. Checks in batches and stops when the main dog has target_shots
-    shots and every focus tag has per_tag shots, or when max_posts posts were tried."""
-    pack = load_pack(pack_name)
-    platform, handle = parse_creator(spec)
-    never = NeverUse()
-    run = Run(run_id, s)
-    run.main_dog_handles = [(platform, handle, 0)]
-    run.log(f"Single-creator run '{run_id}': @{handle} on {platform}, target {target_shots} main-dog shots, "
-            f"{per_tag}+ each for {', '.join(focus)}")
+def _round_robin(hinted: dict[str, list], focus: list[str]) -> list[tuple[dict, str]]:
+    out = []
+    while any(hinted.values()):
+        for t in focus:
+            if hinted.get(t):
+                out.append((hinted[t].pop(0), t))
+    return out
+
+
+def _profile_order(pack: dict, platform: str, handle: str, focus: list[str], run: Run) -> list[tuple[dict, str | None]]:
+    """Platforms whose public profile lists without a login: titles that hint at a focus tag first, then by views."""
     posts = [p for p in list_posts(platform, handle) if _usable(p)]
     words = {t: pack.get("creatorTitleWords", {}).get(t, []) for t in focus}
     hinted: dict[str, list[dict]] = {t: [] for t in focus}
@@ -193,24 +192,86 @@ def find_creator(pack_name: str, spec: str, run_id: str, s: Settings, *, target_
     for p in sorted(posts, key=lambda p: -(p.get("view_count") or 0)):
         t = _tag_for_title(p, words)
         (hinted[t] if t else rest).append(p)
-    order: list[tuple[dict, str | None]] = []
-    while any(hinted.values()):  # round-robin across focus tags
-        for t in focus:
-            if hinted[t]:
-                order.append((hinted[t].pop(0), t))
-    order += [(p, None) for p in rest]
+
+    def cand(p, t):
+        why = f"@{handle} public profile; " + (f"title hints at '{t}'" if t else "next most-viewed post")
+        return _candidate(platform, handle, p, why, t)
+
+    order = [(cand(p, t), t) for p, t in _round_robin(hinted, focus)] + [(cand(p, None), None) for p in rest]
     run.log(f"  {len(posts)} usable public posts; {sum(1 for _, t in order if t)} have titles that hint at a focus tag")
+    return order
+
+
+def _search_order(pack: dict, platform: str, handle: str, focus: list[str], run: Run, pages: int):
+    """Platforms whose profiles need a login to list (Instagram): find the creator's public posts
+    through Google results (Serper). Posts found by a focus-tag search come first."""
+    from .config import load_env
+    from .lanes import serper_creator_round
+
+    env = load_env()
+    cands = serper_creator_round(pack, platform, handle, env, run, pages=pages, tags_first=focus)
+    seen, hinted, rest = set(), {t: [] for t in focus}, []
+    for c in cands:
+        if c["platform_id"] in seen:
+            continue
+        seen.add(c["platform_id"])
+        c["lane"] = "creator"
+        c["why"] = f"@{handle} single-creator run; Google result for '{c['query']}'"
+        (hinted[c["tag"]] if c.get("tag") in hinted else rest).append(c)
+    order = _round_robin(hinted, focus) + [(c, c.get("tag")) for c in rest]
+    run.log(f"  {len(order)} public posts by @{handle} found through Google "
+            f"({run.queries['serper']} paid + {run.cached['serper']} cached searches); "
+            f"{sum(1 for _, t in order if t in focus)} found by a focus-tag search")
+    return order
+
+
+def _links_order(path, platform: str, handle: str, run: Run) -> list[tuple[dict, str | None]]:
+    """Post links the owner copied from the creator's public page (one per line, optional tag after a space)."""
+    from pathlib import Path
+
+    from .lanes import links_inbox
+
+    out = []
+    for c in links_inbox(Path(path)):
+        if c["platform"] != platform:
+            run.log(f"  links file: {c['url']} is not a {platform} post, skipped")
+            continue
+        c.update(handle=handle, lane="creator", why=f"@{handle} single-creator run; link pasted by the owner")
+        out.append((c, c.get("tag")))
+    run.log(f"  {len(out)} {platform} post links from {path}")
+    return out
+
+
+def find_creator(pack_name: str, spec: str, run_id: str, s: Settings, *, target_shots: int, focus: list[str],
+                 per_tag: int, max_posts: int, batch: int = 8, pages: int = 3, links: str | None = None) -> Run:
+    """Works through one creator's public posts, focus-tag posts first. Checks in batches and
+    stops when the main dog has target_shots shots and every focus tag has per_tag shots, or
+    when max_posts posts were tried. TikTok: lists the public profile. Instagram and others:
+    Google results (Serper), up to `pages` result pages per search. `links`: a text file of post
+    links the owner copied from the creator's public page; these are used first."""
+    pack = load_pack(pack_name)
+    platform, handle = parse_creator(spec)
+    never = NeverUse()
+    run = Run(run_id, s)
+    run.main_dog_handles = [(platform, handle, 0)]
+    run.log(f"Single-creator run '{run_id}': @{handle} on {platform}, target {target_shots} main-dog shots, "
+            f"{per_tag}+ each for {', '.join(focus)}")
+    order = _links_order(links, platform, handle, run) if links else []
+    if platform in PROFILE_URL:
+        order += _profile_order(pack, platform, handle, focus, run)
+    else:
+        order += _search_order(pack, platform, handle, focus, run, pages)
+    ids, order = set(), [(c, t) for c, t in order if not (c["platform_id"] in ids or ids.add(c["platform_id"]))]
 
     tried = 0
     st = None
     for i in range(0, len(order), batch):
         if tried >= max_posts or platform in run.stopped:
             break
-        for p, t in order[i:i + batch]:
+        for c, _t in order[i:i + batch]:
             if tried >= max_posts:
                 break
-            why = f"@{handle} public profile; " + (f"title hints at '{t}'" if t else "next most-viewed post")
-            fetch(_candidate(platform, handle, p, why, t), run, never)
+            fetch(c, run, never)
             tried += 1
         process_pending(run.sources, pack, s, run.log)
         st = creator_stats(run, platform, handle, pack, focus)

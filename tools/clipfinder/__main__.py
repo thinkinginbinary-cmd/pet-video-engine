@@ -54,6 +54,8 @@ def main(argv=None):
     fc.add_argument("--focus", nargs="*", default=None, help="tags to fill first (default: the pack's creatorTitleWords)")
     fc.add_argument("--per-tag", type=int, default=Settings.target_shots_per_tag)
     fc.add_argument("--max-posts", type=int, default=60)
+    fc.add_argument("--pages", type=int, default=3, help="Google result pages per search (Instagram and others)")
+    fc.add_argument("--links", default=None, help="text file of the creator's post links (one per line), used first")
 
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)
@@ -104,7 +106,7 @@ def main(argv=None):
         focus = a.focus if a.focus is not None else [k for k in words if not k.startswith("_")]
         s = Settings()
         find_creator(a.pack, a.creator, a.run, s, target_shots=a.target, focus=focus, per_tag=a.per_tag,
-                     max_posts=a.max_posts)
+                     max_posts=a.max_posts, pages=a.pages, links=a.links)
         print("Report:", build_report(a.run, a.pack, s))
     elif a.cmd == "report":
         from .report import build_report

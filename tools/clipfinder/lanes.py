@@ -48,15 +48,16 @@ class SerperBudget(Exception):
     pass
 
 
-def serper_query(q: str, env: dict, run) -> list[dict]:
+def serper_query(q: str, env: dict, run, page: int = 1) -> list[dict]:
     if run.queries["serper"] >= run.settings.serper_queries_per_video:
         raise SerperBudget(f"Serper budget of {run.settings.serper_queries_per_video} queries used up")
+    body = {"q": q, "num": 10, **({"page": page} if page > 1 else {})}  # page 1 keeps the old cache keys
 
     def call():
-        return web.post_json("https://google.serper.dev/search", body={"q": q, "num": 10},
+        return web.post_json("https://google.serper.dev/search", body=body,
                              headers={"X-API-KEY": env["SERPER_API_KEY"]})
 
-    data, cached = web.cached_call("serper", {"endpoint": "search", "q": q, "num": 10}, call)
+    data, cached = web.cached_call("serper", {"endpoint": "search", **body}, call)
     run.count("serper", cached)
     return data.get("organic", []) + data.get("videos", [])
 
@@ -91,29 +92,41 @@ def main_dog_candidates(cands: list[dict], n: int) -> list[tuple[str, str, int]]
     return [(p, h, k) for (p, h), k in counts.most_common() if k >= 2][:n]
 
 
-def serper_creator_round(pack: dict, platform: str, handle: str, env: dict, run) -> list[dict]:
+def serper_creator_round(pack: dict, platform: str, handle: str, env: dict, run, *, pages: int = 1,
+                         tags_first: list[str] | None = None) -> list[dict]:
+    """One creator's posts through Google results: a plain search, then one per tag
+    (tags_first first). Up to `pages` result pages per search; stops paging when a page adds nothing."""
     tmpl = pack["serper"]["creatorQueries"].get(platform)
     if not tmpl:
         return []
-    out = []
-    queries = [(None, tmpl.format(handle=handle, query="").strip())] + \
-              [(t, tmpl.format(handle=handle, query=v["query"])) for t, v in pack["tags"].items()]
+    out, seen = [], set()
+    first = [t for t in (tags_first or []) if t in pack["tags"]]
+    tag_order = first + [t for t in pack["tags"] if t not in first]
+    queries = [(t, tmpl.format(handle=handle, query=pack["tags"][t]["query"])) for t in first] + \
+              [(None, tmpl.format(handle=handle, query="").strip())] + \
+              [(t, tmpl.format(handle=handle, query=pack["tags"][t]["query"])) for t in tag_order[len(first):]]
     for tag, q in queries:
-        try:
-            hits = serper_query(q, env, run)
-        except SerperBudget as e:
-            run.log(f"  {e}")
-            break
-        except Exception as e:
-            run.log(f"  serper error on '{q}': {e}")
-            continue
-        for h in hits:
-            p = parse_post_url(h.get("link", ""), h.get("title", ""), h.get("snippet", ""))
-            if p and p["platform"] == platform and (p["handle"] or handle).lower() == handle.lower():
-                p["handle"] = p["handle"] or handle
-                out.append({**p, "lane": "serper-main-dog", "tag": tag, "query": q, "title": h.get("title", ""),
-                            "description": h.get("snippet", ""), "creator_name": None, "creator_url": None,
-                            "license": None, "license_url": None, "extra": {"main_dog_candidate": handle}})
+        for page in range(1, pages + 1):
+            try:
+                hits = serper_query(q, env, run, page)
+            except SerperBudget as e:
+                run.log(f"  {e}")
+                return out
+            except Exception as e:
+                run.log(f"  serper error on '{q}': {e}")
+                break
+            new = 0
+            for h in hits:
+                p = parse_post_url(h.get("link", ""), h.get("title", ""), h.get("snippet", ""))
+                if p and p["platform"] == platform and (p["handle"] or handle).lower() == handle.lower():
+                    p["handle"] = p["handle"] or handle
+                    new += p["platform_id"] not in seen
+                    seen.add(p["platform_id"])
+                    out.append({**p, "lane": "serper-main-dog", "tag": tag, "query": q, "title": h.get("title", ""),
+                                "description": h.get("snippet", ""), "creator_name": None, "creator_url": None,
+                                "license": None, "license_url": None, "extra": {"main_dog_candidate": handle}})
+            if not new:
+                break
     return out
 
 
