@@ -37,12 +37,16 @@ def build_report(run_id: str, pack_name: str, settings) -> Path:
 
     sheets = []
     candidates = [c for c in clusters if len(c["shot_ids"]) >= 2][:4]
-    for c in candidates:
-        ms = [by_id[i] for i in c["shot_ids"]][:36]
-        p = contact_sheet(ms, f"Main-dog candidate {c['cluster_id']}: @{c['creator']} on {c['platform']} - "
-                              f"{len(c['shot_ids'])} shots (look-alike check {c['tightness']:.2f})",
-                          sheets_dir / f"main_dog_{c['cluster_id']}.jpg", label=lab)
-        sheets.append((f"Main-dog candidate {c['cluster_id']} (@{c['creator']}, {c['platform']})", p))
+    for ci, c in enumerate(candidates):
+        ids = c["shot_ids"] if ci == 0 else c["shot_ids"][:36]  # the top candidate gets every shot
+        for k in range(0, len(ids), 36):
+            part = f" (sheet {k // 36 + 1})" if len(ids) > 36 else ""
+            p = contact_sheet([by_id[i] for i in ids[k:k + 36]],
+                              f"Main-dog candidate {c['cluster_id']}: @{c['creator']} on {c['platform']} - "
+                              f"{len(c['shot_ids'])} shots (look-alike check {c['tightness']:.2f}){part}",
+                              sheets_dir / f"main_dog_{c['cluster_id']}{'_' + str(k // 36 + 1) if part else ''}.jpg",
+                              label=lab)
+            sheets.append((f"Main-dog candidate {c['cluster_id']} (@{c['creator']}, {c['platform']}){part}", p))
     others = [m for m in subj if m.get("cluster_id") not in {c["cluster_id"] for c in candidates}]
     for i in range(0, len(others), 36):
         p = contact_sheet(others[i:i + 36], f"Other dogs (side characters / many-dogs mode) {i // 36 + 1}",
@@ -58,8 +62,9 @@ def build_report(run_id: str, pack_name: str, settings) -> Path:
     main_cov = {t: [i for i in ids if by_id[i].get("cluster_id") == main] for t, ids in cov.items()}
     thin = [t for t in tags if len(cov[t]) < settings.target_shots_per_tag]
 
+    single = run.get("single_creator")  # one creator on purpose: the per-creator cap does not apply
     picks = library.pick(shots, tags, pov_keys, main, per_source=settings.max_segments_per_source,
-                         per_creator=settings.max_segments_per_creator)
+                         per_creator=10**6 if single else settings.max_segments_per_creator)
     if picks:
         p = contact_sheet([pk["shot"] for pk in picks], "Example picks per tag and POV (with caps applied)",
                           sheets_dir / "picks.jpg",
@@ -124,6 +129,12 @@ def build_report(run_id: str, pack_name: str, settings) -> Path:
         md += ["Failed downloads:", ""] + [f"- {site}: {k} x{n}" for (site, k), n in fail_kinds.most_common()] + [""]
     if reasons:
         md += ["Shots rejected, by reason:", ""] + [f"- {r}: {n}" for r, n in reasons.most_common()] + [""]
+    from .records import load_rejects
+
+    by_hand = {k: v for k, v in load_rejects().items() if k.rsplit("_", 1)[0] in src_ids}
+    if by_hand:
+        md += [f"Shots rejected by hand after review (rejected_shots.json): {len(by_hand)}", ""]
+        md += [f"- {k}: {v}" for k, v in by_hand.items()] + [""]
     md += ["## Main-dog candidates", ""]
     if not candidates:
         md += ["No creator had 2 or more usable shots of one dog yet.", ""]

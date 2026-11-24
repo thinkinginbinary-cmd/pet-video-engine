@@ -12,7 +12,9 @@ import os
 import time
 
 THREADS = int(os.environ.get("CLIPFINDER_THREADS", "2"))
-MIN_FREE_GB = float(os.environ.get("CLIPFINDER_MIN_FREE_GB", "1.5"))
+MIN_FREE_GB = float(os.environ.get("CLIPFINDER_MIN_FREE_GB", "1.5"))  # before loading a model
+# Between shots once the model is loaded: the big allocation is done, a shot needs only a few hundred MB.
+IN_STAGE_MIN_FREE_GB = float(os.environ.get("CLIPFINDER_IN_STAGE_MIN_FREE_GB", "0.8"))
 
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_v] = str(THREADS)

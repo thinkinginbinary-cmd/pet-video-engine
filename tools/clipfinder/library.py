@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from .config import CLIPS, LIBRARY, read_json, write_json
-from .records import all_sources
+from .records import all_sources, load_rejects
 
 LICENSE_RANK = {"CC0": 0, "Pixabay Content License": 0, "Coverr License": 0, "CC BY": 1, "CC BY 3.0": 1, "CC BY-SA": 2}
 
@@ -21,11 +21,14 @@ LICENSE_RANK = {"CC0": 0, "Pixabay Content License": 0, "Coverr License": 0, "CC
 def load_catalog() -> list[dict]:
     """Every kept shot of every not-removed source, joined with its source record."""
     shots = []
+    rejected = load_rejects()
     for rec in all_sources():
         if rec.get("removed"):
             continue
         for p in sorted((CLIPS / rec["source_id"] / "shots").glob("*.json")):
             m = read_json(p)
+            if m["shot_id"] in rejected:
+                continue
             m["source"] = rec
             shots.append(m)
     return shots

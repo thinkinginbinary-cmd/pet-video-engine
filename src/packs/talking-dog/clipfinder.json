@@ -37,6 +37,16 @@
     "bark":            { "query": "barking",              "prompts": ["a dog barking with its mouth open"] }
   },
 
+  "creatorTitleWords": {
+    "_about": "Single-creator runs: post titles containing these words are downloaded first, to fill thin tags.",
+    "stare":     ["stare", "staring", "the look", "judging", "glare"],
+    "side_eye":  ["side eye", "side-eye", "sideeye", "suspicious", "sus "],
+    "yawn":      ["yawn", "sleepy", "tired"],
+    "lick_lips": ["lick", "tongue", "blep", "mlem"],
+    "ears_up":   ["ears", "listening", "heard", "alert"],
+    "sleep":     ["sleep", "nap", "snooz", "zzz", "bedtime", "dreaming"]
+  },
+
   "serper": {
     "platforms": {
       "tiktok":    "site:tiktok.com {subject} {query}",

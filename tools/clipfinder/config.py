@@ -26,6 +26,7 @@ TMP = CACHE / "tmp"
 OUT = ROOT / "out"
 SOURCES_FILE = ROOT / "sources.json"
 TAKEDOWNS_FILE = ROOT / "takedowns.json"
+REJECTS_FILE = ROOT / "rejected_shots.json"  # shots the owner rejected by hand
 LINKS_FILE = ROOT / "clips-inbox" / "links.txt"
 ASSETS_INBOX = ROOT / "assets-inbox"
 PROJECTS = ROOT / "projects"

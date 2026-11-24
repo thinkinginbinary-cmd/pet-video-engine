@@ -9,7 +9,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-from .config import CLIPS, SOURCES_FILE, TAKEDOWNS_FILE, read_json, write_json
+from .config import CLIPS, REJECTS_FILE, SOURCES_FILE, TAKEDOWNS_FILE, read_json, write_json
 
 PERMISSION_VALUES = ("none", "asked", "granted")
 
@@ -125,3 +125,21 @@ def add_takedown(target: str, note: str = "") -> dict:
     data["entries"].append(entry)
     write_json(TAKEDOWNS_FILE, data)
     return entry
+
+
+# ---------------------------------------------------------------- shots rejected by hand
+def load_rejects() -> dict[str, str]:
+    """shot_id -> reason, for every shot the owner rejected after looking at it."""
+    return {e["shot_id"]: e.get("reason", "") for e in read_json(REJECTS_FILE, {"entries": []})["entries"]}
+
+
+def add_rejects(shot_ids: list[str], reason: str) -> list[str]:
+    """Adds shots to rejected_shots.json. They are left out of the catalog, picks and every later run."""
+    data = read_json(REJECTS_FILE, {"_about": "Shots rejected by hand after review. Add with: clipfinder reject "
+                                              "<shot_id> ... --reason '...'. They are never kept or picked again.",
+                                    "entries": []})
+    have = {e["shot_id"] for e in data["entries"]}
+    added = [s for s in shot_ids if s not in have]
+    data["entries"] += [{"shot_id": s, "date": today(), "reason": reason} for s in added]
+    write_json(REJECTS_FILE, data)
+    return added

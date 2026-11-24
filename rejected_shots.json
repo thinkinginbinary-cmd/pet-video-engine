@@ -1,0 +1,25 @@
+{
+  "_about": "Shots rejected by hand after review. Add with: clipfinder reject <shot_id> ... --reason '...'. They are never kept or picked again.",
+  "entries": [
+    {
+      "shot_id": "pinterest-960181583046579092_01",
+      "date": "2026-11-24",
+      "reason": "faint burned-in caption ('Playing can be exhausting') the text check missed"
+    },
+    {
+      "shot_id": "pinterest-960181583046579092_03",
+      "date": "2026-11-24",
+      "reason": "faint burned-in caption ('Playing can be exhausting') the text check missed"
+    },
+    {
+      "shot_id": "pinterest-960181583046579092_04",
+      "date": "2026-11-24",
+      "reason": "faint burned-in caption ('Playing can be exhausting') the text check missed"
+    },
+    {
+      "shot_id": "pinterest-526217537737633884_03",
+      "date": "2026-11-24",
+      "reason": "cartoon halo graphic drawn over the dog (edited footage)"
+    }
+  ]
+}

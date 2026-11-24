@@ -22,11 +22,12 @@ import numpy as np
 
 from . import media, memsafe, vision
 from .config import PROXIES, Settings, read_json, write_json
-from .records import load_source, save_source, source_dir
+from .records import load_rejects, load_source, save_source, source_dir
 
 STAGES = ["clip", "ocr", "detect", "appear"]
 CAND_LIMIT = {"subject": 12, "pov": 6}  # candidates checked per source (2x the keep cap)
 KEEP_CAP_POV = 2
+OCR_POINTS = (0.12, 0.31, 0.5, 0.69, 0.88)  # where in each shot the text check looks
 
 
 def _sample_times(a: float, b: float, per_sec: float, cap: int) -> list[float]:
@@ -92,7 +93,8 @@ def cut_source(rec: dict, s: Settings, log) -> None:
             cdir.mkdir(parents=True, exist_ok=True)
             times = _sample_times(a, b, 2, 10)
             frames = media.grab_frames(path, times, 512)
-            ocr = media.grab_frames(path, [times[0], times[len(times) // 2], times[-1]], 720)
+            # OCR frames spread evenly through the shot (not just its ends, where captions fade in and out)
+            ocr = media.grab_frames(path, [a + f * (b - a) for f in OCR_POINTS], 720)
             for i, f in enumerate(frames):
                 _save_rgb(f, cdir / f"f{i:02d}.jpg")
             for i, f in enumerate(ocr):
@@ -239,7 +241,11 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
     passed = sorted([c for c, _ in _cands([sid]) if c["status"] == "pending" and all(c.get(st) for st in STAGES)],
                     key=lambda c: c["order"])
     kept = []
+    rejected = load_rejects()
     for cand in passed:
+        if cand["shot_id"] in rejected:
+            log(f"    {cand['shot_id']}: rejected (rejected by hand: {rejected[cand['shot_id']]})")
+            continue
         if len(kept) >= cap:
             log(f"    {cand['shot_id']}: not kept (cap of {cap} shots per source reached)")
             continue
@@ -306,7 +312,7 @@ def process_pending(source_ids: list[str], pack: dict, s: Settings, log) -> None
             continue
         log(f"  stage: {_LABEL[st]} on {len(work)} shots")
         for cand, cdir in work:
-            memsafe.wait_for_memory(log)
+            memsafe.wait_for_memory(log, memsafe.IN_STAGE_MIN_FREE_GB)
             try:
                 _FUNCS[st](cand, cdir, pack, log)
             except Exception as e:

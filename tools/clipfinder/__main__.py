@@ -2,8 +2,11 @@
 
   tools/.venv/Scripts/python -m clipfinder find --subject "golden retriever" --run golden-test
   tools/.venv/Scripts/python -m clipfinder report --run golden-test
+  tools/.venv/Scripts/python -m clipfinder compare-creators tiktok:@one tiktok:@two --run compare-1
+  tools/.venv/Scripts/python -m clipfinder find-creator tiktok:@one --run one-1 --target 80
   tools/.venv/Scripts/python -m clipfinder import-links
   tools/.venv/Scripts/python -m clipfinder credits --sources tiktok-123 youtube-abc
+  tools/.venv/Scripts/python -m clipfinder reject pinterest-123_01 --reason "text on screen"
   tools/.venv/Scripts/python -m clipfinder remove-source "@somecreator" --note "asked by email"
   tools/.venv/Scripts/python -m clipfinder sfx
   tools/.venv/Scripts/python -m clipfinder music
@@ -39,6 +42,19 @@ def main(argv=None):
     f.add_argument("--stock-per-pov", type=int, default=Settings.stock_per_pov)
     f.add_argument("--stock-tries", type=int, default=Settings.stock_tries_per_query)
 
+    cc = sub.add_parser("compare-creators", help="sample each creator's public posts and compare them")
+    cc.add_argument("creators", nargs="+", help="platform:@handle, e.g. tiktok:@goldenbearollie")
+    cc.add_argument("--run", required=True)
+    cc.add_argument("--sample", type=int, default=10, help="posts per creator, spread across the profile")
+
+    fc = sub.add_parser("find-creator", help="single-dog mode: search one creator's public posts only")
+    fc.add_argument("creator", help="platform:@handle")
+    fc.add_argument("--run", required=True)
+    fc.add_argument("--target", type=int, default=80, help="main-dog shots wanted")
+    fc.add_argument("--focus", nargs="*", default=None, help="tags to fill first (default: the pack's creatorTitleWords)")
+    fc.add_argument("--per-tag", type=int, default=Settings.target_shots_per_tag)
+    fc.add_argument("--max-posts", type=int, default=60)
+
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)
 
@@ -56,6 +72,10 @@ def main(argv=None):
     rm.add_argument("target", help="post URL or creator @handle")
     rm.add_argument("--note", default="")
 
+    rj = sub.add_parser("reject", help="reject shots by hand after review (never kept or picked again)")
+    rj.add_argument("shots", nargs="+", help="shot ids, e.g. pinterest-960181583046579092_01")
+    rj.add_argument("--reason", default="rejected on review")
+
     sub.add_parser("sfx", help="build library/sfx with the fixed sound names")
     sub.add_parser("music", help="import music from assets-inbox/music")
 
@@ -69,6 +89,22 @@ def main(argv=None):
                      youtube_tags=a.youtube_tags, youtube_videos_per_tag=a.youtube_per_tag, vimeo_videos=a.vimeo_videos,
                      povs=a.povs, stock_per_pov=a.stock_per_pov, stock_tries_per_query=a.stock_tries)
         find(a.pack, a.subject, a.run, s, a.lanes)
+        print("Report:", build_report(a.run, a.pack, s))
+    elif a.cmd == "compare-creators":
+        from .creators import compare
+
+        res = compare(a.pack, a.creators, a.run, a.sample, Settings())
+        print(json.dumps(res, indent=2))
+    elif a.cmd == "find-creator":
+        from .config import load_pack
+        from .creators import find_creator
+        from .report import build_report
+
+        words = load_pack(a.pack).get("creatorTitleWords", {})
+        focus = a.focus if a.focus is not None else [k for k in words if not k.startswith("_")]
+        s = Settings()
+        find_creator(a.pack, a.creator, a.run, s, target_shots=a.target, focus=focus, per_tag=a.per_tag,
+                     max_posts=a.max_posts)
         print("Report:", build_report(a.run, a.pack, s))
     elif a.cmd == "report":
         from .report import build_report
@@ -98,6 +134,12 @@ def main(argv=None):
         print(json.dumps(res, indent=2))
         if res["affected_projects"]:
             print("These projects used it and are marked needs_rerender.json. Re-rendering arrives with the renderer (Prompt 9).")
+    elif a.cmd == "reject":
+        from .records import add_rejects
+
+        added = add_rejects(a.shots, a.reason)
+        print(f"Rejected {len(added)} shot(s): {', '.join(added) or '(all were already rejected)'}")
+        print("Run 'clipfinder report --run <name>' to rebuild a report without them.")
     elif a.cmd == "sfx":
         from .sound import build_sfx
 

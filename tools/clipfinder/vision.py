@@ -129,14 +129,32 @@ def _ocr():
     return _use("ocr", _load_ocr)
 
 
-def find_text(frames: list[np.ndarray], min_conf: float = 0.5) -> list[str]:
-    """Readable text in any frame (watermark, @handle, captions). Empty list = clean."""
+# Strict on purpose: a missed watermark is worse than a skipped shot.
+# EasyOCR defaults are text_threshold 0.7 / low_text 0.4; lower values find fainter text.
+OCR_MIN_CONF = 0.35
+OCR_TEXT_THRESHOLD = 0.5
+OCR_LOW_TEXT = 0.3
+
+
+def _boost_contrast(rgb: np.ndarray) -> np.ndarray:
+    """Local contrast boost (CLAHE on lightness) so faint, see-through or low-contrast text stands out."""
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)
+    lab[:, :, 0] = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(lab[:, :, 0])
+    return cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+
+
+def find_text(frames: list[np.ndarray], min_conf: float = OCR_MIN_CONF) -> list[str]:
+    """Readable text in any frame (watermark, @handle, captions). Empty list = clean.
+    Each frame is read twice: as is, and contrast-boosted for faint text."""
     found = []
     for f in frames:
-        for _box, text, conf in _ocr().readtext(f):
-            alnum = re.sub(r"[^A-Za-z0-9@]", "", text)
-            if conf >= min_conf and len(alnum) >= 3:
-                found.append(f"{text} ({conf:.2f})")
+        for img in (f, _boost_contrast(f)):
+            for _box, text, conf in _ocr().readtext(img, text_threshold=OCR_TEXT_THRESHOLD, low_text=OCR_LOW_TEXT):
+                alnum = re.sub(r"[^A-Za-z0-9@]", "", text)
+                if conf >= min_conf and len(alnum) >= 3:
+                    found.append(f"{text} ({conf:.2f})")
+            if found:
+                return found
     return found
 
 
