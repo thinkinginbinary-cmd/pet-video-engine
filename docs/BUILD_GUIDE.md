@@ -39,7 +39,7 @@ The pipeline, in order:
 - **A clip shows what its tags say.** In single-dog mode every clip of the main dog must be the same dog (checked by appearance clustering); never mix look-alike dogs as one character. POV cutaways must match the line (no full bowl when the dog complains it is empty).
 - **The engine knows nothing about dogs.** Niche look, components, prompts, tags and rules live in src/packs/talking-dog/. Engine folders (core, render, lib, planner, align) never mention a niche.
 - **Components are props-only.** No network or file reads during render. Tracking data, masks and clip metadata are precomputed into JSON and image files before rendering. Each beat animates from its own duration and frame.
-- **Every file has a source record:** platform, URL, creator handle, date found, permission status (none, asked, granted) and license if any. Export is blocked if any clip lacks a creator credit.
+- **Every file has a source record:** platform, URL, creator handle, date found and license if any. Export is blocked if any clip lacks a creator credit.
 - **Takedown on request.** A creator or URL in takedowns.json is never used again, and "remove source" re-renders affected projects without it.
 - **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
 - **Never log in to any platform and never use cookies** (no owner's account, no throwaway account, no browser cookies, no cookie files). Public posts only; a post that needs a login is skipped and listed in the report.
@@ -173,13 +173,13 @@ The pack's planner prompt contains the tone (deadpan, dramatic, a dog who thinks
 
 ## 8. Footage, sound and credits
 
-The channel is faceless: all footage comes from online. Preference order: clips with permission or a reuse license (Creative Commons, stock) first, then credited clips from creators not on the never-use list. Every clip is credited and every removal request is honored.
+The channel is faceless: all footage comes from online. Preference order: clips with a reuse license (Creative Commons, stock) first, then credited clips from creators not on the never-use list. Every clip is credited and every removal request is honored.
 
 **Lane 1: YouTube (automatic search)**
 
 - Search through the official API with tag queries built from the plan ("dog head tilt", "husky side eye", "dog staring at food bowl"). Option ccFirst (on by default): search Creative Commons videos first; these allow reuse with credit.
 - CLIP filter on YouTube's public thumbnails: drop animation, AI-looking footage, slideshows, heavy text overlays, talking heads and news broadcasts.
-- Preview the top candidates at 144p, split into shots, rank shots against the beat's tag, then download only the chosen segments (max 8 s each) in full quality, paced, with an honest user agent.
+- Preview the top candidates at 144p, split into shots, rank shots against the beat's tag, then download only the chosen segments (max 5 s each) in full quality, paced, with an honest user agent.
 - Caps: at most 6 segments per source video and a set number of segments per creator per video (default 15), so no single creator's work carries a whole video.
 - If YouTube shows a bot check, stop all YouTube work for that run and report it. Never log in and never use cookies from any account.
 
@@ -209,7 +209,6 @@ Pexels, Pixabay, Wikimedia Commons and Internet Archive for POV cutaways (bowls,
 
 - `single_dog` (recommended for a talking-dog story): the planner picks one "main dog" cluster with enough shots, about 80 or more for 15 minutes. In practice that is usually one creator's account with lots of posts of one dog. Other dogs appear only as side characters ("the neighbor's dog").
 - `many_dogs`: each chapter or segment can star a different dog, for list and compilation-style scripts.
-- The main dog's creator is the best person to ask for permission. On request, the engine drafts a short DM for the owner to send himself; permission status is stored in the source record.
 
 **Never-use list (sources.json)**
 
@@ -272,7 +271,6 @@ An engine that makes every video look the same is itself a monetization risk. In
 - The script and the voice are the owner's and carry the originality. The voiceover, captions and overlays are what make each video a new work rather than a re-upload under YouTube's reused content rule. The engine never writes scripts.
 - The pack varies its look between videos: rotate chapter card styles, music, accent placement and hook framing so videos are not interchangeable.
 - Credit every creator, honor every removal request quickly with "remove source", and keep the never-use list current.
-- For a recurring main dog, ask that creator for permission. Credit is good practice but it is not the same as permission, and one yes protects a whole series.
 - AI lip-sync tools are not part of this build. If the owner adds one later, check YouTube's altered or synthetic content disclosure rules first.
 - Upload Private first and wait for YouTube's copyright check. If a claim appears, use "remove source" and re-render that section before publishing.
 

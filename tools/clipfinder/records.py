@@ -1,7 +1,7 @@
 """Source records, the never-use list and the takedown log.
 
 Every downloaded file has a source record (library/clips/<source_id>/source.json):
-platform, URL, creator handle, date found, permission status and license.
+platform, URL, creator handle, date found and license. Creators are never contacted.
 """
 from __future__ import annotations
 
@@ -10,9 +10,6 @@ import re
 from pathlib import Path
 
 from .config import CLIPS, REJECTS_FILE, SOURCES_FILE, TAKEDOWNS_FILE, read_json, write_json
-
-PERMISSION_VALUES = ("none", "asked", "granted")
-
 
 def today() -> str:
     return dt.date.today().isoformat()
@@ -41,7 +38,6 @@ def new_source(*, source_id: str, lane: str, platform: str, url: str, creator_ha
         "creator_url": creator_url,
         "title": title,
         "date_found": today(),
-        "permission_status": "none",
         "license": license,
         "license_url": license_url,
         "query": query,

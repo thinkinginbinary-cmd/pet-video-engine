@@ -17,7 +17,9 @@ The owner is not a developer. Build only what the current prompt asks, explain r
 - **A clip shows what its tags say.** In single-dog mode every clip of the main dog must be the same dog (checked by appearance clustering); never mix look-alike dogs as one character. POV cutaways must match the line (no full bowl when the dog complains it is empty).
 - **The engine knows nothing about dogs.** Niche look, components, prompts, tags and rules live in `src/packs/talking-dog/`. Engine folders (core, render, lib, planner, align) never mention a niche.
 - **Components are props-only.** No network or file reads during render. Tracking data, masks and clip metadata are precomputed into JSON and image files before rendering. Each beat animates from its own duration and frame.
-- **Every file has a source record:** platform, URL, creator handle, date found, permission status (none, asked, granted) and license if any. Export is blocked if any clip lacks a creator credit.
+- **Every file has a source record:** platform, URL, creator handle, date found and license if any. Export is blocked if any clip lacks a creator credit.
+- **Never contact creators.** No DMs, emails or comments to creators, and no drafting of such messages. There are no permission steps in the pipeline; credit plus takedown-on-request is the policy.
+- **Clip segments are 5 seconds or less.** Every downloaded clip segment used in a video is at most 5 s (downloads, shot splitting, the planner, the validator and dog_clip all enforce it).
 - **Takedown on request.** A creator or URL in takedowns.json is never used again, and "remove source" re-renders affected projects without it.
 - **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
 - **Never log in to any platform and never use cookies** (no owner's account, no throwaway account, no browser cookies, no cookie files). Public posts only; a post that needs a login is skipped and listed in the report.

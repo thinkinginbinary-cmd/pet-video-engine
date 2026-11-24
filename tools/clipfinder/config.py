@@ -51,7 +51,7 @@ class Settings:
     youtube_cc_first: bool = True  # ccFirst
     max_segments_per_source: int = 6
     max_segments_per_creator: int = 15
-    max_segment_seconds: float = 8.0
+    max_segment_seconds: float = 5.0  # CLAUDE.md: every clip segment used in a video is at most 5 s
     min_shot_seconds: float = 1.0
     target_shots_per_tag: int = 5  # tags below this are reported as "too few"
     posts_per_tag_per_platform: int = 1  # round 1 (Serper)
