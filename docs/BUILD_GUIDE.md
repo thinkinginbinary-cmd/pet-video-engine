@@ -354,3 +354,43 @@ Turn the full workflow into the /new-dog-video slash command described in sectio
 ```
 
 Rule: no Shorts cuts, extra dogs or new overlay types until the engine has produced one 15-minute video you would publish.
+
+## 13. Breed Documentary pack (the channel's main format)
+
+The channel's real videos are breed documentaries narrated by the owner: rankings ("I Ranked Every Guard Dog Breed"), versus ("Cane Corso vs Kangal"), lists ("10 Dogs That Would Die Protecting You") and buyer guides ("Best Dog Breeds for Apartments"). This pack, src/packs/breed-doc/, becomes the first pack. The talking-dog pack stays for later; its pop captions, punch-ins, freeze-frames, SFX and fallbacks are reused here as retention tools.
+
+Tone and look: confident documentary narrator, cinematic and punchy, not comedy. Dark or neutral grade, bold type, one accent color per breed, fast cuts (2 to 4 s), a hook in the first 4 seconds and a pattern change every 60 to 90 seconds.
+
+**Components**
+
+| Component | What it does |
+|---|---|
+| `breed_card` | Breed name, origin country flag, size, weight, lifespan, temperament words, over a real clip or photo of that breed |
+| `stat_bars` | Animated bars for one stat across breeds (bite force, weight, trainability, shedding). Every number from the script with its source |
+| `versus_split` | Split screen, breed A vs breed B, round by round, score ticks to the winner of each round |
+| `rank_reveal` | Number slams in ("#7"), then the breed's clip; countdown structure |
+| `tier_board` | S/A/B/C/D tier list that fills up as the video goes; final board at the end |
+| `origin_map` | Code-drawn world map zooming to the breed's country of origin |
+| `size_compare` | Silhouettes to scale: breed vs breed vs a human, from verified heights |
+| `checklist_card` | Pros and cons or "good for / not for" ticks, for buyer guides |
+| `final_board` | All ranked breeds stacked, recap of the winner |
+| Reused | pop_caption, dog_clip with punch-in, freeze_frame, pov_cutaway, chapter_card, big_type, icon_scene, cartoon_dog |
+
+**Footage rules for this format**
+
+- `many_dogs` mode is the default: every segment needs clips of the breed the narration names. A clip is used only after a breed check (CLIP zero-shot plus Gemini when a key exists) confirms the breed; a Cane Corso is never shown when the line says Kangal.
+- Sources in order: Wikimedia Commons breed photos and videos (free license, animated with pan and zoom), stock (Pixabay, Coverr), Creative Commons YouTube, Instagram via Serper. Every downloaded segment is 5 seconds or less.
+- Search queries are built per breed ("cane corso guarding", "kangal walking field") with a target of 8 to 15 good shots per breed per video.
+- When a breed has too few clips: photo with motion, then breed_card or size_compare over a blurred photo, then big_type. Never a different breed.
+
+**Facts and safety**
+
+- Every number on screen (bite force, weight, lifespan, ranking scores) must appear in the script; the script should cite its source in a bracket note. Bite-force numbers in particular vary widely online, so the report lists each one for the owner to double-check.
+- Versus and "who would win" videos are comparisons of traits, never fights. No dog-fight, attack or injury footage, ever, even if the clip is popular. These get demonetized and break the animal-welfare rule.
+- Sensitive topics (old age, saying goodbye, health problems) use calm footage and no sad-music manipulation, to stay clear of YouTube's distressing-content category.
+
+**Build prompt for this pack**
+
+```
+Read section 13 of docs/BUILD_GUIDE.md. Create the breed-doc pack as the main pack, reusing pop_caption, dog_clip, freeze_frame, chapter_card, big_type and the fallbacks from talking-dog. Build breed_card, stat_bars, versus_split, rank_reveal, tier_board, origin_map, size_compare, checklist_card and final_board. Switch the clip finder to many_dogs mode with per-breed search and a breed check on every shot, and add Wikimedia Commons breed photos and videos as a source. Write a 45-second "Test fixture" script for "Rottweiler vs Cane Corso" with made-up labelled numbers, find clips for both breeds, and give me the render as a .bat file.
+```

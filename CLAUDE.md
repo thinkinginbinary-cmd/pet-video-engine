@@ -2,11 +2,11 @@
 
 ## Project summary
 
-A Script-to-Video Engine that turns a human-written script and a human voiceover into a finished 15-minute talking-dog YouTube video (1920x1080, 30 fps), edited in a fast, comic, high-retention style. The channel is faceless: footage is other creators' dog clips found online (YouTube, Instagram, TikTok, Pinterest), plus archives and stock, each credited to its creator and removable on request.
+A Script-to-Video Engine that turns a human-written script and a human voiceover into a finished 15-minute YouTube video (1920x1080, 30 fps), edited in a fast, high-retention style. The channel's main format is **breed documentaries** (rankings, versus, lists, buyer guides) narrated by the owner. The channel is faceless: footage is other creators' dog clips found online (YouTube, Instagram, TikTok, Pinterest), plus archives and stock, each credited to its creator and removable on request.
 
 Pipeline: ingest → align (faster-whisper) → plan (Claude, JSON validated by Zod) → match clips → fetch b-roll and sound → validate → render (Remotion) → report (beat report, credits, judgement calls, suggested changes).
 
-The first pack is **talking-dog** (`src/packs/talking-dog/`). The full spec is in `docs/BUILD_GUIDE.md`. Read the relevant section before building anything.
+The main pack is **breed-doc** (`src/packs/breed-doc/`, BUILD_GUIDE section 13). The **talking-dog** pack (`src/packs/talking-dog/`) stays for later; breed-doc reuses its captions, punch-ins, freeze-frames, SFX and fallbacks. The full spec is in `docs/BUILD_GUIDE.md`. Read the relevant section before building anything.
 
 The owner is not a developer. Build only what the current prompt asks, explain results in plain language, give a recommendation first when a decision is needed, and commit after every working step.
 
@@ -15,7 +15,7 @@ The owner is not a developer. Build only what the current prompt asks, explain r
 - **The model plans, code draws.** The planner outputs JSON that matches Zod schemas. It never writes rendering code. The same project file always renders the same video.
 - **Words come from the script.** Every caption, thought bubble and on-screen word must appear in the script. The planner may choose which words get emphasis only if the script marks none in that line. Test content is labelled "Test fixture" on screen.
 - **A clip shows what its tags say.** In single-dog mode every clip of the main dog must be the same dog (checked by appearance clustering); never mix look-alike dogs as one character. POV cutaways must match the line (no full bowl when the dog complains it is empty).
-- **The engine knows nothing about dogs.** Niche look, components, prompts, tags and rules live in `src/packs/talking-dog/`. Engine folders (core, render, lib, planner, align) never mention a niche.
+- **The engine knows nothing about dogs.** Niche look, components, prompts, tags and rules live in the packs (`src/packs/breed-doc/`, `src/packs/talking-dog/`). Engine folders (core, render, lib, planner, align) never mention a niche.
 - **Components are props-only.** No network or file reads during render. Tracking data, masks and clip metadata are precomputed into JSON and image files before rendering. Each beat animates from its own duration and frame.
 - **Every file has a source record:** platform, URL, creator handle, date found and license if any. Export is blocked if any clip lacks a creator credit.
 - **Never contact creators.** No DMs, emails or comments to creators, and no drafting of such messages. There are no permission steps in the pipeline; credit plus takedown-on-request is the policy.
@@ -24,6 +24,8 @@ The owner is not a developer. Build only what the current prompt asks, explain r
 - **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
 - **Never log in to any platform and never use cookies** (no owner's account, no throwaway account, no browser cookies, no cookie files). Public posts only; a post that needs a login is skipped and listed in the report.
 - **Never bypass bot checks.** Honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, stop that source, and report it.
+- **The right breed, the right numbers.** In breed videos a clip is used only after the breed check confirms the breed the line names; never show a different breed, even as a fallback. Every number on screen (bite force, weight, lifespan, scores) must appear in the script, and the report lists every bite-force figure for the owner to double-check.
+- **Comparisons, never fights.** Versus videos compare traits. No dog-fight, attack or injury footage, ever.
 - **Animal welfare and safety:** never use or plan anything that shows a dog hurt, scared, sick, in danger or eating something toxic, even as a joke. "Villain arc" jokes are fine; real harm is not.
 - No likenesses of real people drawn by code, no third-party logos or brand names added on screen, no copyrighted characters in overlays.
 - Build only what the current prompt asks. Use the installed Remotion skills whenever they apply.
