@@ -162,7 +162,12 @@ def compare(pack_name: str, creators: list[str], run_id: str, sample: int, s: Se
         st["score"] = score(st, len(pack["tags"]))
         results.append(st)
     results.sort(key=lambda r: -r["score"])
-    out = {"creators": results, "winner": results[0]["creator"] if results else None}
+    sampled = [r for r in results if r["posts_sampled"]]
+    # No winner from video counts alone: every creator must have had footage checked.
+    winner = results[0]["creator"] if results and len(sampled) == len(results) else None
+    out = {"creators": results, "winner": winner,
+           "note": None if winner else "no winner: not every creator had footage downloaded and checked",
+           "stopped_platforms": run.stopped}
     write_json(run.dir / "comparison.json", out)
     _write_run_json(run, pack_name, "creator comparison", ["creator"])
     return out
