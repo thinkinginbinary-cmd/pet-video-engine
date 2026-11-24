@@ -22,3 +22,6 @@ assets-inbox/**/*.ogg
 clips-inbox/**/*.mp4
 tools/clipfinder/**/__pycache__/
 __pycache__/
+
+# Render media copied in by tools/render/prepare.py (rebuilt any time)
+public/media/

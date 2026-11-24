@@ -1,0 +1,14 @@
+# TEST FIXTURE - made-up 30-second script, no real voiceover. Every on-screen word comes from this file.
+# Style: the dog narrates his own nature documentary. Funny, dramatic.
+DOG: *Day forty.* The bowl is still empty. [POV: empty food bowl] [CIRCLE]
+# CHAPTER: A Hungry Documentary
+DOG: I am a very good boy.
+DOG: [TILT] [PUNCH] Allegedly.
+DOG: [CONFUSED] Every night, the humans eat... *without me*?
+THINK: She thinks I forgot about the chicken.
+MOM: You already had dinner, buddy.
+DOG: [SHOCK] **EXCUSE ME?!** [FREEZE]
+DOG: [ANGRY] I have been *robbed*.
+DOG: [VILLAIN] Tonight... the treat jar falls. [/VILLAIN]
+[POV: treat jar] [CIRCLE]
+DOG: Step one: look cute. Step two: **TREATS.**

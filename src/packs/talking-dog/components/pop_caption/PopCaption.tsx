@@ -60,7 +60,7 @@ const Group: React.FC<{ group: CaptionGroup }> = ({ group }) => {
         top: group.anchor.y * height,
         translate: "-50% -50%",
         rotate: `${group.tiltDeg}deg`,
-        maxWidth: captionStyle.maxWidthPx,
+        maxWidth: group.maxWidth ? group.maxWidth * width : captionStyle.maxWidthPx,
         width: "max-content",
         textAlign: "center",
         fontFamily: fonts.caption.family,

@@ -17,6 +17,8 @@ import type { CaptionLine, CaptionWord } from "./schema";
 export type CaptionGroup = {
   speaker: string;
   anchor: { x: number; y: number };
+  /** Fraction of the frame width, or undefined for the theme default. */
+  maxWidth?: number;
   tiltDeg: number;
   startFrame: number;
   endFrame: number;
@@ -41,6 +43,7 @@ export const buildCaptionGroups = (
       raw.push({
         speaker: line.speaker,
         anchor: line.anchor ?? captionStyle.defaultAnchor,
+        maxWidth: line.maxWidth,
         startFrame: msToFrame(current[0].startMs, fps),
         words: current.map((w) => ({
           ...w,

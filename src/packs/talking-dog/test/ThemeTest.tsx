@@ -12,7 +12,7 @@ export const themeTestSchema = z.object({
 });
 
 /** Required on every test render so fixture content is never mistaken for real output. */
-const TestFixtureLabel: React.FC = () => (
+export const TestFixtureLabel: React.FC = () => (
   <div
     style={{
       position: "absolute",

@@ -1,0 +1,155 @@
+{
+  "_about": "TEST FIXTURE. Hand-made plan for documentary30.script.txt with made-up word timings (no voiceover). tools/render/prepare.py turns the $shot / $still / $cutout / $head / $pov references into real files and tracking data. Main dog: Kassy (@eh.kassy.aso) only.",
+  "script": "documentary30.script.txt",
+  "fixtureLabel": true,
+  "popSfx": "all",
+  "sfx": ["pop_tick", "whoosh_soft", "bass_drop", "vine_boom", "record_scratch", "ding", "cartoon_boing"],
+  "beats": [
+    {
+      "id": "b01-hook",
+      "note": "DOG: *Day forty.*",
+      "durationInFrames": 60,
+      "visual": { "component": "hook_title", "shot": { "$shot": { "id": "instagram-Df136XbywZK_03", "in": 3.7 } }, "words": ["Day", "forty."], "wordFrames": [4, 14] }
+    },
+    {
+      "id": "b02-pov-bowl",
+      "note": "The bowl is still empty. [POV: empty food bowl] [CIRCLE]",
+      "durationInFrames": 60,
+      "visual": {
+        "component": "pov_cutaway",
+        "shot": { "$pov": { "key": "food_bowl_empty" } },
+        "circle": { "x": 0.5, "y": 0.58, "radius": 0.26, "fromFrame": 6 },
+        "fallback": { "component": "icon_scene", "icon": "food_bowl", "state": "empty", "motion": "shake", "circle": true }
+      }
+    },
+    {
+      "id": "b03-chapter",
+      "note": "# CHAPTER: A Hungry Documentary",
+      "durationInFrames": 30,
+      "visual": { "component": "chapter_card", "title": "A Hungry Documentary" }
+    },
+    {
+      "id": "b04-good-boy",
+      "note": "I am a very good boy. / [TILT] [PUNCH] Allegedly.",
+      "durationInFrames": 120,
+      "visual": { "component": "dog_clip", "shot": { "$shot": { "id": "instagram-Df136XbywZK_01", "in": 3.5 } }, "punchAtFrame": 72 }
+    },
+    {
+      "id": "b05-cartoon-confused",
+      "note": "[CONFUSED] Every night, the humans eat... *without me*?  (fallback: no clip of this)",
+      "durationInFrames": 105,
+      "visual": { "component": "cartoon_dog", "pose": "head_tilt", "expression": "neutral", "coat": "golden", "x": 0.32, "background": "#5BC0EB", "speaking": [{ "startMs": 200, "endMs": 2900 }] },
+      "overlays": [{ "component": "emotion_accent", "kind": "confused", "fromFrame": 6 }]
+    },
+    {
+      "id": "b06-think",
+      "note": "THINK: She thinks I forgot about the chicken.",
+      "durationInFrames": 105,
+      "visual": { "component": "dog_clip", "shot": { "$shot": { "id": "instagram-Df136XbywZK_05", "in": 0.0 } } },
+      "overlays": [{ "component": "thought_bubble", "text": "She thinks I forgot about the chicken.", "fromFrame": 4 }]
+    },
+    {
+      "id": "b07-comic",
+      "note": "MOM: You already had dinner, buddy.",
+      "durationInFrames": 75,
+      "visual": {
+        "component": "comic_panel",
+        "panels": [
+          { "content": { "kind": "icon", "icon": "food_bowl", "state": "empty", "motion": "none" }, "bubble": { "text": "You already had dinner, buddy.", "speaker": "MOM" }, "fromFrame": 0 },
+          { "content": { "kind": "cartoon", "pose": "sit", "expression": "shocked", "coat": "golden" }, "background": "#FFB3D1", "fromFrame": 40 }
+        ]
+      },
+      "sfx": [{ "name": "cartoon_boing", "atFrame": 40 }]
+    },
+    {
+      "id": "b08-excuse-me",
+      "note": "[SHOCK] **EXCUSE ME?!**",
+      "durationInFrames": 45,
+      "visual": { "component": "dog_clip", "shot": { "$shot": { "id": "instagram-Df136XbywZK_02", "in": 3.6 } }, "punchAtFrame": 3 },
+      "overlays": [{ "component": "emotion_accent", "kind": "shock", "fromFrame": 3 }],
+      "sfx": [{ "name": "vine_boom", "atFrame": 3, "volumeDb": -10 }]
+    },
+    {
+      "id": "b09-freeze",
+      "note": "[FREEZE]",
+      "durationInFrames": 15,
+      "visual": {
+        "component": "freeze_frame",
+        "still": { "$still": { "id": "instagram-Df136XbywZK_02", "at": "mask" } },
+        "cutout": { "$cutout": { "id": "instagram-Df136XbywZK_02" } },
+        "head": { "$head": { "id": "instagram-Df136XbywZK_02" } },
+        "zoom": 1.07
+      }
+    },
+    {
+      "id": "b10-robbed",
+      "note": "[ANGRY] I have been *robbed*.",
+      "durationInFrames": 75,
+      "visual": { "component": "dog_clip", "shot": { "$shot": { "id": "instagram-Df136XbywZK_04", "in": 2.0 } } },
+      "overlays": [{ "component": "emotion_accent", "kind": "angry", "fromFrame": 4 }]
+    },
+    {
+      "id": "b11-villain",
+      "note": "[VILLAIN] Tonight... the treat jar falls. [/VILLAIN]",
+      "durationInFrames": 90,
+      "visual": { "component": "dog_clip", "shot": { "$shot": { "id": "instagram-Df136XbywZK_00", "in": 3.0 } }, "grade": "villain" },
+      "overlays": [{ "component": "villain_look", "tone": "cool" }]
+    },
+    {
+      "id": "b12-pov-jar",
+      "note": "[POV: treat jar] [CIRCLE]  (icon_scene on purpose, to show the fallback)",
+      "durationInFrames": 45,
+      "visual": { "component": "icon_scene", "icon": "treat_jar", "motion": "bounce", "circle": true },
+      "sfx": [{ "name": "ding", "atFrame": 4 }]
+    },
+    {
+      "id": "b13-big-type",
+      "note": "Step one: look cute. Step two: **TREATS.**",
+      "durationInFrames": 105,
+      "visual": {
+        "component": "big_type",
+        "words": [
+          { "text": "Step", "startMs": 100 },
+          { "text": "one:", "startMs": 350 },
+          { "text": "look", "startMs": 800 },
+          { "text": "cute.", "startMs": 1050, "emphasis": "emphasis" },
+          { "text": "Step", "startMs": 1700 },
+          { "text": "two:", "startMs": 1950 },
+          { "text": "TREATS.", "startMs": 2500, "emphasis": "big" }
+        ]
+      },
+      "sfx": [{ "name": "record_scratch", "atFrame": 0, "volumeDb": -14 }]
+    }
+  ],
+  "captions": {
+    "maxWordsPerGroup": 3,
+    "lines": [
+      { "speaker": "DOG", "words": [
+        { "text": "The", "startMs": 2050, "endMs": 2250 }, { "text": "bowl", "startMs": 2250, "endMs": 2550 },
+        { "text": "is", "startMs": 2550, "endMs": 2700 }, { "text": "still", "startMs": 2700, "endMs": 3000 },
+        { "text": "empty.", "startMs": 3000, "endMs": 3700 } ] },
+      { "speaker": "DOG", "words": [
+        { "text": "I", "startMs": 5100, "endMs": 5200 }, { "text": "am", "startMs": 5200, "endMs": 5350 },
+        { "text": "a", "startMs": 5350, "endMs": 5420 }, { "text": "very", "startMs": 5420, "endMs": 5700 },
+        { "text": "good", "startMs": 5700, "endMs": 6000 }, { "text": "boy.", "startMs": 6000, "endMs": 6600 } ] },
+      { "speaker": "DOG", "tilt": true, "words": [ { "text": "Allegedly.", "startMs": 7400, "endMs": 8300 } ] },
+      { "speaker": "DOG", "words": [
+        { "text": "Every", "startMs": 9200, "endMs": 9450 }, { "text": "night,", "startMs": 9450, "endMs": 9850 },
+        { "text": "the", "startMs": 10000, "endMs": 10100 }, { "text": "humans", "startMs": 10100, "endMs": 10450 },
+        { "text": "eat...", "startMs": 10450, "endMs": 10950 },
+        { "text": "without", "startMs": 11100, "endMs": 11450, "emphasis": "emphasis" },
+        { "text": "me?", "startMs": 11450, "endMs": 11900, "emphasis": "emphasis" } ] },
+      { "speaker": "DOG", "words": [
+        { "text": "EXCUSE", "startMs": 18600, "endMs": 19050, "emphasis": "big" },
+        { "text": "ME?!", "startMs": 19050, "endMs": 19700, "emphasis": "big" } ] },
+      { "speaker": "DOG", "words": [
+        { "text": "I", "startMs": 20700, "endMs": 20800 }, { "text": "have", "startMs": 20800, "endMs": 21000 },
+        { "text": "been", "startMs": 21000, "endMs": 21250 },
+        { "text": "robbed.", "startMs": 21300, "endMs": 22000, "emphasis": "emphasis" } ] },
+      { "speaker": "DOG", "words": [
+        { "text": "Tonight...", "startMs": 23100, "endMs": 23700 }, { "text": "the", "startMs": 23900, "endMs": 24000 },
+        { "text": "treat", "startMs": 24000, "endMs": 24300 }, { "text": "jar", "startMs": 24300, "endMs": 24600 },
+        { "text": "falls.", "startMs": 24700, "endMs": 25500 } ] }
+    ]
+  }
+}

@@ -35,6 +35,8 @@ export const captionLineSchema = z.object({
   anchor: z
     .object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) })
     .optional(),
+  /** Widest the caption may be, as a fraction of the frame width (narrow when it sits beside a vertical clip). */
+  maxWidth: z.number().min(0.1).max(1).optional(),
   words: z.array(captionWordSchema).min(1),
 });
 
