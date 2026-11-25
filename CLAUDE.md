@@ -75,6 +75,7 @@ Bracketed cues are visual or sound instructions and are never spoken. The parser
 | Stock and archives | Pexels API, Pixabay API, Wikimedia Commons, Internet Archive | POV cutaways and filler |
 | SFX | Freesound API (filter to CC0), Pixabay sound effects | License recorded per sound |
 | Music | YouTube Audio Library (manual download into the inbox), Pixabay music | Never commercial chart music |
+| Breed second check | Gemini API (free tier) | After the local CLIP checks, in many_dogs mode: confirms the breed, welfare (no aggression, injury, distress), no on-screen text, real footage, and tags. Paced, daily cap, answers cached in cache/gemini; falls back to a lighter model when one is busy |
 | Instagram, TikTok, Pinterest search | Serper API (Google search results) | site: queries per tag and per creator; cached; per-video query budget |
 
-Keys live in `.env` (SERPER_API_KEY, YOUTUBE_API_KEY, PEXELS_API_KEY, PIXABAY_API_KEY, FREESOUND_API_KEY), which is always gitignored. Restrict the YouTube key in Google Cloud to the YouTube Data API only. Python environments live in `align/.venv` and `tools/.venv`, rebuilt from requirements files, never committed.
+Keys are never printed or logged. Keys live in `.env` (SERPER_API_KEY, YOUTUBE_API_KEY, PEXELS_API_KEY, PIXABAY_API_KEY, FREESOUND_API_KEY, GEMINI_API_KEY), which is always gitignored. Restrict the YouTube key in Google Cloud to the YouTube Data API only. Python environments live in `align/.venv` and `tools/.venv`, rebuilt from requirements files, never committed.

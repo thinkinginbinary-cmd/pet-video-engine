@@ -21,10 +21,11 @@ import cv2
 import numpy as np
 
 from . import media, memsafe, vision
-from .config import PROXIES, Settings, read_json, write_json
+from .config import PROXIES, Settings, load_env, read_json, write_json
+from .gemini import Gemini, GeminiError, GeminiQuota
 from .records import load_rejects, load_source, save_source, source_dir
 
-STAGES = ["clip", "ocr", "detect", "appear"]
+STAGES = ["clip", "ocr", "detect", "appear", "gemini"]
 CAND_LIMIT = {"subject": 12, "pov": 6}  # candidates checked per source (2x the keep cap)
 KEEP_CAP_POV = 2
 PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
@@ -314,9 +315,63 @@ def _stage_appear(cand: dict, cdir: Path, pack: dict, log) -> None:
     write_json(cdir / "cand.json", cand)
 
 
-_FUNCS = {"clip": _stage_clip, "ocr": _stage_ocr, "detect": _stage_detect, "appear": _stage_appear}
+_GEMINI: dict[str, Gemini] = {}
+
+
+def _gemini_client(pack: dict, log) -> Gemini | None:
+    """The Gemini checker, or None when there is no key or the pack switches it off."""
+    cfg = (pack.get("breedCheck") or {}).get("gemini") or {}
+    key = load_env().get("GEMINI_API_KEY")
+    if not key or not cfg.get("enabled", False):
+        return None
+    models = cfg.get("models") or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    name = "|".join(models)
+    if name not in _GEMINI:
+        _GEMINI[name] = Gemini(key, models, cfg.get("requestsPerMinute", 8), cfg.get("dailyCap", 200), log)
+    return _GEMINI[name]
+
+
+def _stage_gemini(cand: dict, cdir: Path, pack: dict, log) -> None:
+    """Second check for breed searches: breed, welfare, on-screen text, real footage, and better tags."""
+    g = _gemini_client(pack, log) if cand.get("breed") and cand["kind"] == "subject" else None
+    if g is None:
+        cand["gemini"] = True
+        cand["gemini_check"] = {"skipped": "no breed search, no GEMINI_API_KEY, or switched off in the pack"}
+        write_json(cdir / "cand.json", cand)
+        return
+    frames = _load_frames(cdir, "f")
+    pick = [frames[0]] if len(frames) < 3 else [frames[0], frames[len(frames) // 2]]
+    breeds = pack["breeds"]
+    key = cand["breed"]
+    others = [v["name"] for k, v in breeds.items() if k != key] + [
+        c.replace("a photo of an ", "").replace("a photo of a ", "") for c in pack["breedCheck"].get("contrast", [])]
+    tags = {t: v["prompts"][0] for t, v in pack["tags"].items()}
+    ans = g.check(pick, breeds[key]["name"], others, tags)  # GeminiQuota / GeminiError go to the driver
+    cand["gemini_check"] = ans
+    min_conf = pack["breedCheck"]["gemini"].get("minConfidence", 0.6)
+    if not ans.get("real_footage"):
+        return _reject(cand, cdir, "gemini: not real footage (drawing, render or AI image)", log)
+    if ans.get("aggression_or_injury"):
+        return _reject(cand, cdir, f"gemini safety: {ans.get('welfare_notes') or 'aggression, injury or distress'}", log)
+    if ans.get("on_screen_text"):
+        return _reject(cand, cdir, "gemini: text or watermark on screen", log)
+    conf = float(ans.get("breed_confidence") or 0)
+    if not ans.get("is_breed") or conf < min_conf:
+        return _reject(cand, cdir, f"gemini breed check: looks like {ans.get('breed_seen')} ({conf:.2f}), "
+                                   f"not clearly a {breeds[key]['name']}", log)
+    if ans.get("tags"):
+        for t in ans["tags"]:
+            cand["tags"][t] = max(cand["tags"].get(t, 0.0), 0.6)
+        cand["top_tags"] = sorted(ans["tags"], key=lambda t: -cand["tags"].get(t, 0.0))[:3]
+    cand["gemini"] = True
+    write_json(cdir / "cand.json", cand)
+
+
+_FUNCS = {"clip": _stage_clip, "ocr": _stage_ocr, "detect": _stage_detect, "appear": _stage_appear,
+          "gemini": _stage_gemini}
 _LABEL = {"clip": "CLIP checks (subject, tags, POV)", "ocr": "EasyOCR text/watermark check",
-          "detect": "Mask R-CNN detection, head track, masks", "appear": "CLIP appearance (which dog)"}
+          "detect": "Mask R-CNN detection, head track, masks", "appear": "CLIP appearance (which dog)",
+          "gemini": "Gemini second check (breed, safety, text, tags)"}
 
 
 def _cands(source_ids: list[str]) -> list[tuple[dict, Path]]:
@@ -369,7 +424,8 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
         else:
             meta.update(pov_key=cand["pov_key"], pov_scores=cand["pov_scores"])
         meta["frame_embedding"] = cand["frame_embedding"]
-        meta.update(media="video", breed=cand.get("breed"), breed_check=cand.get("breed_check"))
+        meta.update(media="video", breed=cand.get("breed"), breed_check=cand.get("breed_check"),
+                    gemini_check=cand.get("gemini_check"))
         clip_path = shots_dir / f"{shot_id}.mp4"
         media.cut_shot(src, a, b, clip_path)
         proxy_path = PROXIES / f"{shot_id}.mp4"
@@ -408,6 +464,7 @@ def _finalize_photo(cand: dict, cdir: Path, shots_dir: Path, rec: dict, log) -> 
             "appearance_embedding": cand["appearance_embedding"], "frame_embedding": cand["frame_embedding"],
             "mask": {"file": f"{shot_id}_mask.png", "time": 0.0},
             "breed": cand.get("breed"), "breed_check": cand.get("breed_check"),
+            "gemini_check": cand.get("gemini_check"),
             "files": {"image": f"{shot_id}.jpg", "thumb": f"{shot_id}.jpg",
                       "proxy": str(proxy.relative_to(PROXIES.parents[1]))}}
     write_json(shots_dir / f"{shot_id}.json", meta)
@@ -442,11 +499,21 @@ def process_pending(source_ids: list[str], pack: dict, s: Settings, log) -> None
             memsafe.wait_for_memory(log, memsafe.IN_STAGE_MIN_FREE_GB)
             try:
                 _FUNCS[st](cand, cdir, pack, log)
+            except GeminiQuota as e:
+                log(f"  !! Gemini paused: {e}. The shots still waiting are checked on the next run.")
+                break
+            except GeminiError as e:
+                log(f"    {cand['shot_id']}: Gemini check failed ({e}); kept waiting for the next run")
             except Exception as e:
                 _reject(cand, cdir, f"processing error in {st}: {str(e)[:120]}", log)
         vision.unload_all()
     log("  stage: writing kept shots, files and proxies")
     for rec in todo:
         rec = load_source(rec["source_id"])
-        if rec.get("cut_ok"):
-            _finalize_source(rec, s, log)
+        if not rec.get("cut_ok"):
+            continue
+        waiting = [c for c, _ in _cands([rec["source_id"]]) if c["status"] == "pending" and not all(c.get(st) for st in STAGES)]
+        if waiting:
+            log(f"    {rec['source_id']}: {len(waiting)} shot(s) still waiting for a check; finished on the next run")
+            continue
+        _finalize_source(rec, s, log)
