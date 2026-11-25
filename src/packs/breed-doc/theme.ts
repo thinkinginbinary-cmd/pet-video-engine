@@ -114,3 +114,34 @@ export const splitUnit = (display: string): [string, string] => {
   const m = display.match(/^([#~≈]?[\d.,]+(?:\s*[–-]\s*[\d.,]+)?)\s*(.*)$/);
   return m ? [m[1], m[2]] : [display, ""];
 };
+
+/*
+ * POWER MODE (docs/STYLE_BIBLE.md section 6): versus rounds, rank reveals, final verdicts.
+ * Same palette, grade, grain and mono labels as Field Archive; headlines and big figures switch to
+ * Barlow Condensed ExtraBold capitals (OFL, already in public/fonts), and moves become hard cuts with
+ * a punch-in on the footage and a bass hit on the hit frame (cue added in BreedDocVideo).
+ */
+for (const [file, weight] of [
+  ["BarlowCondensed-Bold.ttf", "700"],
+  ["BarlowCondensed-ExtraBold.ttf", "800"],
+] as const) {
+  loadFont({ family: "Barlow Condensed", url: staticFile(`fonts/${file}`), weight });
+}
+
+export type DocMode = "archive" | "power";
+
+/** Power headlines and figures: Barlow Condensed ExtraBold, capitals, tight. */
+export const powerStyle = (size: number, color: string = doc.text): React.CSSProperties => ({
+  fontFamily: "Barlow Condensed",
+  fontWeight: 800,
+  fontSize: size,
+  lineHeight: 0.86,
+  letterSpacing: "-0.005em",
+  textTransform: "uppercase",
+  fontVariantNumeric: "lining-nums",
+  color,
+});
+
+/** Power-mode footage punch-in: a hard cut to `to` on the hit frame, then a slow creep (no bounce). */
+export const punchScale = (frame: number, hit: number, from = 1.0, to = 1.18, creep = 0.0016) =>
+  frame < hit ? from + creep * frame * 0.5 : to + creep * (frame - hit);

@@ -16,6 +16,8 @@ import { z } from "zod";
 import { breedRefSchema } from "../shared/media";
 
 export const versusSplitSchema = z.object({
+  /** "archive" (default: intros, calm comparisons) or "power" (rounds and verdicts: condensed type, hard cuts, punch-in, bass hit). */
+  mode: z.enum(["archive", "power"]).optional(),
   left: breedRefSchema,
   right: breedRefSchema,
   /** The script's "vs" word (shown in the badge). */

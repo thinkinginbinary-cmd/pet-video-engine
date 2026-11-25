@@ -4,6 +4,7 @@ import { doc, numberStyle, titleStyle } from "../../theme";
 import { Paper } from "../shared/finish";
 import { CoverMedia, DocGrade } from "../shared/media";
 import { drift, EASE, LineReveal, MoBlur, NumberLock, prog, Rule, splitLines } from "../shared/motion";
+import { PowerRank } from "./PowerRank";
 import type { RankRevealProps } from "./schema";
 
 const PANEL_X = 0.4; // footage starts at 40% of the width
@@ -15,7 +16,10 @@ const PANEL_X = 0.4; // footage starts at 40% of the width
  * to its place (camera ease, blurred only while fast); the breed's name rises under it and the index
  * rule (red tick + hairline) draws.
  */
-export const RankReveal: React.FC<RankRevealProps & { durationInFrames: number }> = ({
+export const RankReveal: React.FC<RankRevealProps & { durationInFrames: number }> = (props) =>
+  props.mode === "archive" ? <ArchiveRank {...props} /> : <PowerRank {...props} />;
+
+const ArchiveRank: React.FC<RankRevealProps & { durationInFrames: number }> = ({
   display, breed, revealAtFrame, durationInFrames,
 }) => {
   const frame = useCurrentFrame();

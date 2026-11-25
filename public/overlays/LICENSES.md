@@ -17,7 +17,7 @@ Fonts (in `public/fonts`, each with its licence text):
 
 | Font | Files | Licence |
 |---|---|---|
-| Barlow Condensed (The Barlow Project Authors) | `BarlowCondensed-SemiBold/Bold/ExtraBold.ttf` | SIL Open Font License 1.1 (`BarlowCondensed-OFL.txt`) |
+| Barlow Condensed (The Barlow Project Authors), power-mode headlines | `BarlowCondensed-SemiBold/Bold/ExtraBold.ttf` | SIL Open Font License 1.1 (`BarlowCondensed-OFL.txt`) |
 | Inter (The Inter Project Authors) | `Inter-Variable.ttf` | SIL Open Font License 1.1 (`Inter-OFL.txt`) |
 | Newsreader (The Newsreader Project Authors; from github.com/google/fonts) | `Newsreader-Variable.ttf`, `Newsreader-Italic-Variable.ttf` | SIL Open Font License 1.1 (`Newsreader-OFL.txt`) |
 | IBM Plex Mono (IBM Corp.; from github.com/google/fonts) | `IBMPlexMono-Regular/Medium/SemiBold.ttf` | SIL Open Font License 1.1 (`IBMPlexMono-OFL.txt`) |

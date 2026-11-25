@@ -4,6 +4,7 @@ import { doc, labelStyle, textShadow, titleStyle } from "../../theme";
 import { Paper } from "../shared/finish";
 import { type BreedRef, CoverMedia, DocGrade } from "../shared/media";
 import { DepthIn, drift, EASE, LineReveal, MoBlur, prog, Rule, splitLines, WipeIn } from "../shared/motion";
+import { PowerVersus } from "./PowerVersus";
 import type { VersusSplitProps } from "./schema";
 
 const ENTER = 16;
@@ -82,7 +83,10 @@ const Half: React.FC<{
   );
 };
 
-export const VersusSplit: React.FC<VersusSplitProps & { durationInFrames: number }> = ({
+export const VersusSplit: React.FC<VersusSplitProps & { durationInFrames: number }> = (props) =>
+  props.mode === "power" ? <PowerVersus {...props} /> : <ArchiveVersus {...props} />;
+
+const ArchiveVersus: React.FC<VersusSplitProps & { durationInFrames: number }> = ({
   left, right, vsText, title, result, scoreBefore, durationInFrames,
 }) => {
   const frame = useCurrentFrame();

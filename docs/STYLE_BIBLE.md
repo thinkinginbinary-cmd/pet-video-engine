@@ -111,7 +111,33 @@ comic-book art, fake 3D, emoji graphics, or Magnates' orange-on-black glowing ca
 | Origin map | A printed paper map: red hatch, red pen ring, ink leader line, serif italic country name, breed name in red mono. |
 | Chapter card | Warm black, mono kicker, serif title, red ink underline, faint edge burn. |
 
-## 5. Rules that still apply
+## 5. Power mode (versus rounds, rank reveals, final verdicts)
+
+The channel's titles are aggressive ("who would win", "strongest bite force"), so those moments must
+hit. Power mode is the same channel, turned up. It is not a second style.
+
+| Shared with Field Archive | Changes in power mode |
+|---|---|
+| Palette: warm black, paper white, archive red | Headlines and big figures in **Barlow Condensed ExtraBold** capitals (OFL, already in `public/fonts`) |
+| Footage grade, grain, vignette | **Hard cuts**: graphics are on screen from their first frame (no slides, wipes or rises) |
+| Mono labels (round titles) | **Punch-in** on the footage at the hit frame: a cut from 1.0 to 1.18, then a slow creep (no bounce) |
+| One signal colour | Red used as solid blocks: the "vs" block and the winner's band |
+| No neon, no glow, no scale pops on graphics | **Bass hit** (`bass_drop`) on the hit frame, cued automatically |
+
+Where each mode goes:
+
+| Moment | Mode |
+|---|---|
+| Hook, origins, history, maps, breed cards, stat charts, chapter cards | Field Archive |
+| Versus intro (presenting the two breeds) | Field Archive (`versus_split`, default) |
+| Versus **round result** | Power (`versus_split` with `mode: "power"`): the winner's half punches in, the loser goes grey, a red band slams in under the winner's name |
+| **Rank reveal** | Power (the default for `rank_reveal`): the rank in huge condensed type on black, then a hard cut to punched-in footage |
+| **Final verdict** | Power (to build next: `final_board` gets `mode: "power"`) |
+
+Sound: a power round result gets `bass_drop` instead of the archive `ding`. A power rank reveal has
+no whoosh (it is a hard cut), just `bass_drop` on the reveal.
+
+## 6. Rules that still apply
 
 - **Words come from the script.** No invented labels; the "#" and units are the script's own.
 - Numbers only as the script writes them. The chart's ticks have no numbers.

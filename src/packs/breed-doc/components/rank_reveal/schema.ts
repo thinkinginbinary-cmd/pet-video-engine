@@ -12,6 +12,8 @@ import { z } from "zod";
 import { breedRefSchema } from "../shared/media";
 
 export const rankRevealSchema = z.object({
+  /** "power" (default for rank reveals: condensed type, hard cut to punched-in footage, bass hit) or "archive" (catalogue page). */
+  mode: z.enum(["archive", "power"]).optional(),
   display: z.string().min(1).max(4),
   breed: breedRefSchema,
   revealAtFrame: z.number().int().nonnegative().optional(),

@@ -76,11 +76,15 @@ export const collectDocCues = (props: BreedDocVideoProps, fps: number): Cue[] =>
     const add = (name: string, at: number, db?: number) => cues.push({ name, frame: start + at, db: db ?? level(name) });
     if (v.component === "chapter_card") add("whoosh_soft", 0);
     if (v.component === "rank_reveal") {
-      add("whoosh_soft", 0);
+      // Power mode (the default) is a hard cut: no whoosh, just the bass hit on the reveal.
+      if (v.mode === "archive") add("whoosh_soft", 0);
       add("bass_drop", v.revealAtFrame ?? 14);
     }
     if (v.component === "breed_clip" && v.punchAtFrame !== undefined) add("whoosh_soft", v.punchAtFrame);
-    if (v.component === "versus_split" && v.result) add("ding", v.result.atFrame, -12);
+    if (v.component === "versus_split" && v.result) {
+      if (v.mode === "power") add("bass_drop", v.result.atFrame);
+      else add("ding", v.result.atFrame, -12);
+    }
     for (const s of b.sfx ?? []) add(s.name, s.atFrame, s.volumeDb);
     start += b.durationInFrames;
   }

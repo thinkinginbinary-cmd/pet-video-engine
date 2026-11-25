@@ -191,9 +191,13 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
                     break
                 if c["platform"] in run.stopped:
                     continue
+                known = load_source(f"{c['platform']}-{c['platform_id']}") is not None
                 rec = fetch(c, run, never)
                 if rec:
-                    downloads += 1
+                    # Only real new downloads count toward the budget; sources already in the library
+                    # from earlier runs cost nothing and must not use it up before the next lane runs.
+                    if not known:
+                        downloads += 1
                     batch.append(rec["source_id"])
                 if len(batch) >= 6:
                     process_pending(run.sources, pack, s, run.log)
