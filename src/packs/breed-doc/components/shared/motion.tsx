@@ -7,6 +7,8 @@
  *   numbers      drop into a slot and lock with a weighted ease   (NumberLock)
  *   rules        draw from their left end                         (Rule)
  *   cards        come forward out of depth, shadow growing        (DepthIn)
+ *   highlights   a marker sweeps behind printed words, left->right (Highlight)
+ *   ink marks    lines and circles draw along their own path       (InkPath)
  *
  * Fast moves get directional motion blur from their own speed (MoBlur), so blur
  * appears only while something travels and is gone when it lands. All motion is a
@@ -113,7 +115,7 @@ export const WipeIn: React.FC<{ at: number; style?: React.CSSProperties; childre
 };
 
 /** A number drops into its slot from above and locks: weighted ease, tracking tightens as it lands. */
-export const NumberLock: React.FC<{ at: number; style: React.CSSProperties; children: string }> = ({ at, style, children }) => {
+export const NumberLock: React.FC<{ at: number; style: React.CSSProperties; children: React.ReactNode }> = ({ at, style, children }) => {
   const frame = useCurrentFrame();
   const y = (f: number) => -(1 - prog(f, at, DUR.number, EASE.weighted)) * 105;
   const k = prog(frame, at, DUR.number, EASE.weighted);
@@ -187,4 +189,61 @@ export const DepthIn: React.FC<{ at: number; style?: React.CSSProperties; childr
 export const drift = (seed: string, frame: number, fps: number, depth: number, amp = 7): [number, number] => {
   const t = frame / fps;
   return [amp * depth * smoothNoise(seed, 11, t * 0.6), amp * 0.6 * depth * smoothNoise(seed, 12, t * 0.6)];
+};
+
+/**
+ * A highlighter sweeps behind printed words, left to right, at reading speed (MagnatesMedia /
+ * Johnny Harris document highlight). Multiplied, so the paper texture shows through, and slightly
+ * uneven at the ends like a real marker.
+ */
+export const Highlight: React.FC<{ at: number; dur?: number; color?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({
+  at, dur = 14, color = doc.marker, style, children,
+}) => {
+  const frame = useCurrentFrame();
+  const k = prog(frame, at, dur, Easing.bezier(0.45, 0, 0.25, 1));
+  return (
+    <div style={{ position: "relative", display: "inline-block", ...style }}>
+      <div
+        style={{
+          position: "absolute",
+          left: "-0.12em",
+          right: "-0.12em",
+          top: "18%",
+          bottom: "4%",
+          backgroundColor: color,
+          mixBlendMode: "multiply",
+          borderRadius: "0.06em 0.16em 0.1em 0.2em",
+          transformOrigin: "0 50%",
+          scale: `${k} 1`,
+          rotate: "-0.6deg",
+        }}
+      />
+      <div style={{ position: "relative" }}>{children}</div>
+    </div>
+  );
+};
+
+/**
+ * An ink mark (leader line, hand-drawn circle, underline) draws along its own path. The path
+ * is in the parent SVG's units; `length` is its length (an estimate is fine, slightly over).
+ */
+export const InkPath: React.FC<{
+  d: string; at: number; dur?: number; length: number; color?: string; width?: number; opacity?: number; ease?: (t: number) => number;
+}> = ({ d, at, dur = 16, length, color = doc.red, width = 3, opacity = 1, ease = EASE.reveal }) => {
+  const frame = useCurrentFrame();
+  const k = prog(frame, at, dur, ease);
+  if (k <= 0) return null;
+  return (
+    <path
+      d={d}
+      fill="none"
+      stroke={color}
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeOpacity={opacity}
+      strokeDasharray={`${length} ${length}`}
+      strokeDashoffset={length * (1 - k)}
+    />
+  );
 };

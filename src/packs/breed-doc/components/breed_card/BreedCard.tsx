@@ -1,16 +1,19 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { doc, labelStyle, numberStyle, textShadow, titleStyle } from "../../theme";
+import { doc, labelStyle, numberStyle, splitUnit, textShadow, titleStyle } from "../../theme";
 import { Flag, hasFlag } from "../shared/flags";
 import { CoverMedia, DocGrade } from "../shared/media";
-import { DepthIn, drift, LineReveal, NumberLock, Rule, splitLines, WipeIn } from "../shared/motion";
+import { drift, LineReveal, NumberLock, Rule, splitLines, WipeIn } from "../shared/motion";
 import type { BreedCardProps } from "./schema";
 
 /**
- * Choreography (frames): footage is already there (it is a cut) -> country label wipes on (3)
- * -> name rises line by line (5) -> accent rule draws (12) -> fact strip comes forward out of depth (14)
- * -> each value drops in and locks (19, +5 each) -> temperament words last (24). Everything has landed
- * by about 1 s: breed cards repeat through a video and must not make the viewer wait.
+ * Field Archive breed card: footage first, type kept small and quiet on its dark side (LEMMiNO
+ * restraint). Mono country line -> serif name -> index rule (red tick + hairline) -> facts as a
+ * row of figures with mono units, separated by hairlines (no box) -> temperament words in mono.
+ *
+ * Choreography (frames): country line wipes on (3) -> name rises line by line (5) -> red tick then
+ * hairline draw (12 / 14) -> each fact's label wipes (16, +5) and its figure drops and locks (19, +5)
+ * -> temperament words last (26). All landed by about 1 s; breed cards repeat through a video.
  */
 export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> = ({
   breed, country, rows, chips, blurBackground, durationInFrames,
@@ -18,8 +21,8 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const [tx, ty] = drift(breed.name, frame, fps, 1);
-  const nameLines = splitLines(breed.name, 11);
-  const nameSize = nameLines.length > 1 ? 196 : breed.name.length > 9 ? 210 : 240;
+  const nameLines = splitLines(breed.name, 12);
+  const nameSize = nameLines.length > 1 ? 170 : breed.name.length > 9 ? 190 : 220;
   const facts = rows ?? [];
 
   return (
@@ -31,34 +34,37 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
         h={height}
         accent={breed.accent}
         durationInFrames={durationInFrames}
-        aim={[0.68, 0.42]}
-        push={[1.14, 1.2]}
+        aim={[0.66, 0.42]}
+        push={[1.12, 1.17]}
         filter={blurBackground ? "blur(16px) brightness(0.75)" : undefined}
       />
-      <DocGrade top={0.3} bottom={0.55} />
+      <DocGrade top={0.25} bottom={0.6} />
       <AbsoluteFill
-        style={{ background: "linear-gradient(90deg, rgba(10,11,13,0.9) 0%, rgba(10,11,13,0.62) 30%, rgba(10,11,13,0) 58%)" }}
+        style={{ background: "linear-gradient(90deg, rgba(15,13,10,0.86) 0%, rgba(15,13,10,0.55) 30%, rgba(15,13,10,0) 56%)" }}
       />
-      {/* Type layer: nearer than the footage, so it drifts a little more (parallax). */}
-      <div style={{ position: "absolute", left: 124 + tx, top: 236 + ty, display: "flex", flexDirection: "column", gap: 30 }}>
+      <div style={{ position: "absolute", left: 128 + tx, top: 300 + ty, display: "flex", flexDirection: "column" }}>
         {country ? (
-          <WipeIn at={3} style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <WipeIn at={3} style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 26 }}>
             {hasFlag(country.code) ? (
-              <div style={{ boxShadow: doc.shadowFar, outline: "1px solid rgba(255,255,255,0.18)", lineHeight: 0 }}>
-                <Flag code={country.code} height={30} />
+              <div style={{ lineHeight: 0, outline: "1px solid rgba(255,255,255,0.2)", filter: "saturate(0.75) brightness(0.95)" }}>
+                <Flag code={country.code} height={20} />
               </div>
             ) : null}
-            <div style={{ ...labelStyle(26, doc.text), textShadow }}>{country.name}</div>
+            <div style={{ ...labelStyle(21, doc.text), letterSpacing: "0.24em", textShadow }}>{country.name}</div>
           </WipeIn>
         ) : null}
         <LineReveal lines={nameLines} at={5} style={{ ...titleStyle(nameSize), textShadow }} />
-        <Rule at={12} width={150} height={6} color={breed.accent} />
+        {/* Index rule: a red tick, then a hairline running on from it. */}
+        <div style={{ display: "flex", alignItems: "center", marginTop: 34 }}>
+          <Rule at={12} width={56} height={4} color={doc.red} dur={8} />
+          <Rule at={18} width={460} height={1} color={doc.line} dur={14} />
+        </div>
         {(chips ?? []).length ? (
-          <WipeIn at={24}>
-            <div style={{ ...labelStyle(24, doc.muted), textShadow, display: "flex", gap: 22 }}>
+          <WipeIn at={26} style={{ marginTop: 22 }}>
+            <div style={{ ...labelStyle(19, doc.muted), letterSpacing: "0.2em", textShadow, display: "flex", gap: 18 }}>
               {(chips ?? []).map((c, i) => (
-                <span key={i} style={{ display: "flex", gap: 22 }}>
-                  {i ? <span style={{ color: breed.accent }}>/</span> : null}
+                <span key={i} style={{ display: "flex", gap: 18 }}>
+                  {i ? <span style={{ color: doc.dim }}>/</span> : null}
                   {c}
                 </span>
               ))}
@@ -67,29 +73,32 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
         ) : null}
       </div>
       {facts.length ? (
-        <div style={{ position: "absolute", left: 124 + tx * 1.4, bottom: 110 + ty * 1.4 }}>
-          <DepthIn at={14} style={{ display: "flex", backgroundColor: "rgba(14,15,18,0.86)", borderTop: `2px solid ${breed.accent}` }}>
-            {facts.map((r, i) => (
+        <div style={{ position: "absolute", left: 128 + tx * 1.3, bottom: 112 + ty * 1.3, display: "flex" }}>
+          {facts.map((r, i) => {
+            const [fig, unit] = splitUnit(r.display);
+            return (
               <div
                 key={i}
                 style={{
-                  padding: "26px 44px 30px",
+                  paddingLeft: i ? 48 : 0,
+                  paddingRight: 48,
                   borderLeft: i ? `1px solid ${doc.line}` : undefined,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 14,
-                  minWidth: 230,
+                  gap: 10,
                 }}
               >
                 <WipeIn at={16 + i * 5}>
-                  <div style={labelStyle(20)}>{r.label}</div>
+                  <div style={{ ...labelStyle(17, doc.muted), textShadow }}>{r.label}</div>
                 </WipeIn>
-                <NumberLock at={19 + i * 5} style={numberStyle(92)}>
-                  {r.display}
+                {/* The unit is part of the figure's move (it locks with it), not a separate entrance. */}
+                <NumberLock at={19 + i * 5} style={{ ...numberStyle(112), textShadow }}>
+                  {fig}
+                  {unit ? <span style={{ ...labelStyle(22, doc.text), marginLeft: 12, letterSpacing: "0.16em" }}>{unit}</span> : null}
                 </NumberLock>
               </div>
-            ))}
-          </DepthIn>
+            );
+          })}
         </div>
       ) : null}
     </AbsoluteFill>

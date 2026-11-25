@@ -1,39 +1,39 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, textShadow, titleStyle } from "../../theme";
+import { Paper } from "../shared/finish";
 import { type BreedRef, CoverMedia, DocGrade } from "../shared/media";
-import { drift, EASE, LineReveal, MoBlur, prog, Rule, splitLines, TrackIn, WipeIn } from "../shared/motion";
+import { DepthIn, drift, EASE, LineReveal, MoBlur, prog, Rule, splitLines, WipeIn } from "../shared/motion";
 import type { VersusSplitProps } from "./schema";
 
-const SLANT = 120;
 const ENTER = 16;
+const GUTTER = 10; // the dark gap between the two halves
 
 /**
- * Choreography: the two halves travel in from their own sides out of depth (0-16, motion-blurred
- * while fast) -> the seam draws top to bottom (6) -> "vs" closes in from wide tracking (9)
- * -> names rise, left then right (12 / 15) -> round title wipes on with its hairlines (18).
- * Round result at result.atFrame: the other half drains to grey and dims, the winner's
- * accent rule extends and its new score mark draws in.
+ * Field Archive versus: two films side by side, split straight down the middle by a thin dark
+ * gutter (no gaming slant). The script's "vs" is printed on a small paper tag pinned over the
+ * gutter. Round title in mono at the top; each name in serif at the bottom with a hairline and
+ * rounds won as tally strokes (no digits, so no number the script doesn't say).
+ *
+ * Choreography: halves slide in from their own sides (0-16, blurred while fast) -> tag comes
+ * forward out of depth (9) -> names rise, left then right (12 / 15) -> round title wipes on (18).
+ * Round result at result.atFrame: the other half drains to grey and dims; the winner's hairline
+ * turns red and its new tally stroke draws.
  */
 const Half: React.FC<{
   side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; resultK: number; durationInFrames: number;
 }> = ({ side, breed, ticks, won, lost, resultK, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const half = width / 2;
   const L = side === "left";
-  const clip = L
-    ? `polygon(0 0, ${half + SLANT / 2}px 0, ${half - SLANT / 2}px ${height}px, 0 ${height}px)`
-    : `polygon(${half + SLANT / 2}px 0, ${width}px 0, ${width}px ${height}px, ${half - SLANT / 2}px ${height}px)`;
-  const x = (f: number) => (1 - prog(f, 0, ENTER, EASE.depth)) * (L ? -1 : 1) * width * 0.16;
-  const boxLeft = L ? 0 : half - SLANT / 2;
-  const boxW = half + SLANT / 2;
+  const boxW = width / 2 - GUTTER / 2;
+  const x = (f: number) => (1 - prog(f, 0, ENTER, EASE.depth)) * (L ? -1 : 1) * width * 0.12;
   const [tx, ty] = drift(breed.name, frame, fps, 1);
   const nameAt = L ? 12 : 15;
-  const ruleW = 120 + (won ? 140 * resultK : 0);
+  const origin = L ? "0 50%" : "100% 50%";
   return (
-    <AbsoluteFill style={{ clipPath: clip }}>
-      <MoBlur vx={x(frame) - x(frame - 1)} style={{ position: "absolute", left: boxLeft, top: 0, width: boxW, height, translate: `${x(frame)}px 0` }}>
+    <div style={{ position: "absolute", top: 0, height, width: boxW, left: L ? 0 : width / 2 + GUTTER / 2, overflow: "hidden" }}>
+      <MoBlur vx={x(frame) - x(frame - 1)} style={{ position: "absolute", inset: 0, translate: `${x(frame)}px 0` }}>
         <div style={{ position: "absolute", inset: 0 }}>
           <CoverMedia
             media={breed.media}
@@ -42,46 +42,43 @@ const Half: React.FC<{
             h={height}
             accent={breed.accent}
             durationInFrames={durationInFrames}
-            aim={[L ? 0.46 : 0.56, 0.4]}
+            aim={[0.5, 0.4]}
             filter={lost ? `grayscale(${0.85 * resultK}) brightness(${1 - 0.4 * resultK})` : undefined}
           />
-          <DocGrade top={0.55} bottom={0.75} />
+          <DocGrade top={0.5} bottom={0.75} />
         </div>
       </MoBlur>
       <div
         style={{
           position: "absolute",
-          bottom: 104 + ty,
-          [L ? "left" : "right"]: 100 - (L ? -tx : tx),
+          bottom: 100 + ty,
+          [L ? "left" : "right"]: 96 + (L ? tx : -tx),
           display: "flex",
           flexDirection: "column",
           alignItems: L ? "flex-start" : "flex-end",
-          gap: 22,
+          gap: 24,
           opacity: lost ? 1 - 0.35 * resultK : 1,
         }}
       >
-        <LineReveal
-          lines={splitLines(breed.name, 11)}
-          at={nameAt}
-          align={L ? "left" : "right"}
-          style={{ ...titleStyle(breed.name.length > 9 ? 118 : 132), textShadow }}
-        />
-        <div style={{ display: "flex", flexDirection: L ? "row" : "row-reverse", alignItems: "center", gap: 18 }}>
-          <Rule at={nameAt + 6} width={ruleW} height={6} color={breed.accent} style={{ transformOrigin: L ? "0 50%" : "100% 50%" }} />
-          {/* Rounds won, as marks (no digits, so no number appears that the script doesn't say). */}
-          {Array.from({ length: ticks + (won ? 1 : 0) }).map((_, i) => (
-            <Rule
-              key={i}
-              at={i === ticks ? 999999 : nameAt + 10 + i * 3}
-              width={34}
-              height={6}
-              color={doc.text}
-              style={i === ticks ? { scale: `${resultK} 1`, transformOrigin: L ? "0 50%" : "100% 50%" } : { transformOrigin: L ? "0 50%" : "100% 50%" }}
-            />
-          ))}
+        <LineReveal lines={splitLines(breed.name, 12)} at={nameAt} align={L ? "left" : "right"} style={{ ...titleStyle(breed.name.length > 9 ? 112 : 124), textShadow }} />
+        <div style={{ display: "flex", flexDirection: L ? "row" : "row-reverse", alignItems: "flex-end", gap: 14 }}>
+          <div style={{ position: "relative", width: 300, height: 2, marginBottom: 2 }}>
+            <Rule at={nameAt + 6} width={300} height={1} color={doc.line} style={{ position: "absolute", transformOrigin: origin }} />
+            {won ? <Rule at={0} width={300 * resultK} height={2} color={doc.red} style={{ position: "absolute", [L ? "left" : "right"]: 0, transformOrigin: origin }} /> : null}
+          </div>
+          {/* Tally strokes: rounds won. */}
+          {Array.from({ length: ticks + (won ? 1 : 0) }).map((_, i) => {
+            const k = i === ticks ? resultK : prog(frame, nameAt + 10 + i * 3, 8, EASE.reveal);
+            return (
+              <div
+                key={i}
+                style={{ width: 3, height: 30, backgroundColor: i === ticks ? doc.red : doc.text, transformOrigin: "50% 100%", scale: `1 ${k}`, rotate: "8deg" }}
+              />
+            );
+          })}
         </div>
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
@@ -94,29 +91,28 @@ export const VersusSplit: React.FC<VersusSplitProps & { durationInFrames: number
   const resultK = result ? prog(frame, result.atFrame, 12, EASE.reveal) : 0;
   const winL = result?.winner === "left" && resultK > 0;
   const winR = result?.winner === "right" && resultK > 0;
-  const seam = prog(frame, 6, 14, EASE.reveal);
-  const x1 = width / 2 + SLANT / 2;
-  const x2 = width / 2 - SLANT / 2;
 
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
       <Half side="left" breed={left} ticks={sl} won={winL} lost={winR} resultK={resultK} durationInFrames={durationInFrames} />
       <Half side="right" breed={right} ticks={sr} won={winR} lost={winL} resultK={resultK} durationInFrames={durationInFrames} />
-      {/* The seam: a dark gap with a fine light edge, drawn top to bottom. */}
-      <svg width={width} height={height} style={{ position: "absolute", filter: "drop-shadow(0 0 14px rgba(0,0,0,0.6))" }}>
-        <line x1={x1} y1={0} x2={interpolate(seam, [0, 1], [x1, x2])} y2={height * seam} stroke={doc.ink} strokeWidth={14} />
-        <line x1={x1} y1={0} x2={interpolate(seam, [0, 1], [x1, x2])} y2={height * seam} stroke={doc.text} strokeOpacity={0.85} strokeWidth={2} />
-      </svg>
+      {/* The paper tag pinned over the gutter, with the script's "vs" printed on it. */}
       <div style={{ position: "absolute", left: width / 2, top: height / 2, translate: "-50% -50%" }}>
-        <TrackIn at={9} style={{ ...titleStyle(124), textShadow }}>{vsText ?? "vs"}</TrackIn>
+        <DepthIn at={9}>
+          <div style={{ width: 132, height: 132, position: "relative", rotate: "-2deg" }}>
+            <Paper edge={0.3}>
+              <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+                <div style={{ ...titleStyle(76, doc.paperInk), fontStyle: "italic", marginTop: -8 }}>{vsText ?? "vs"}</div>
+              </AbsoluteFill>
+            </Paper>
+          </div>
+        </DepthIn>
       </div>
       {title ? (
-        <div style={{ position: "absolute", top: 84, left: 0, width, display: "flex", justifyContent: "center", alignItems: "center", gap: 26 }}>
-          <Rule at={20} width={90} height={1} color={doc.text} style={{ transformOrigin: "100% 50%", opacity: 0.6 }} />
+        <div style={{ position: "absolute", top: 82, left: 0, width, display: "flex", justifyContent: "center" }}>
           <WipeIn at={18}>
-            <div style={{ ...labelStyle(28, doc.text), textShadow }}>{title}</div>
+            <div style={{ ...labelStyle(22, doc.text), letterSpacing: "0.26em", textShadow, padding: "10px 22px", backgroundColor: "rgba(15,13,10,0.72)" }}>{title}</div>
           </WipeIn>
-          <Rule at={20} width={90} height={1} color={doc.text} style={{ opacity: 0.6 }} />
         </div>
       ) : null}
     </AbsoluteFill>

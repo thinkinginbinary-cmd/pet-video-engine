@@ -42,43 +42,45 @@ const focusOf = (m: BreedMedia): [number, number] => {
   return r ? [r[0], r[1]] : [0.5, 0.4];
 };
 
-/** Split-tone and black lift over graded footage: cool shadows, warm highlights, blacks never crushed. */
+/**
+ * The Field Archive film stock over graded footage: warm highlights, neutral-warm shadows (no
+ * teal), and blacks lifted to warm black so footage sits with the paper and ink graphics.
+ */
 export const GradeLayers: React.FC = () => (
   <>
-    <AbsoluteFill style={{ backgroundColor: "#1E3A44", mixBlendMode: "soft-light", opacity: 0.38, pointerEvents: "none" }} />
+    <AbsoluteFill style={{ backgroundColor: "#3A2A1A", mixBlendMode: "soft-light", opacity: 0.32, pointerEvents: "none" }} />
     <AbsoluteFill
       style={{
-        background: "linear-gradient(180deg, rgba(232,190,140,0.10) 0%, rgba(232,190,140,0.04) 60%, rgba(0,0,0,0) 100%)",
+        background: "linear-gradient(180deg, rgba(240,205,150,0.08) 0%, rgba(240,205,150,0.03) 60%, rgba(0,0,0,0) 100%)",
         mixBlendMode: "overlay",
         pointerEvents: "none",
       }}
     />
-    <AbsoluteFill style={{ backgroundColor: "#121417", mixBlendMode: "lighten", pointerEvents: "none" }} />
+    <AbsoluteFill style={{ backgroundColor: "#17130F", mixBlendMode: "lighten", pointerEvents: "none" }} />
   </>
 );
 
-/** The fallback when a breed has no checked clip or photo: a graded dark plate with the name set huge and faint. */
-export const NamePlate: React.FC<{ name?: string; accent: string; w: number; h: number }> = ({ name, accent, w, h }) => {
+/**
+ * The fallback when a breed has no checked clip or photo (never a different breed): a dark,
+ * warm plate with the breed's name set huge in faint serif italic, drifting slowly.
+ */
+export const NamePlate: React.FC<{ name?: string; accent: string; w: number; h: number }> = ({ name, w, h }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const x = interpolate(frame, [0, 6 * fps], [0, -60]);
-  const size = Math.min(h * 0.5, (w * 0.82) / Math.max(4, (name ?? "").length * 0.46));
+  const x = interpolate(frame, [0, 6 * fps], [0, -50]);
+  const size = Math.min(h * 0.42, (w * 0.84) / Math.max(4, (name ?? "").length * 0.5));
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: doc.bg }}>
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(ellipse 90% 70% at 30% 35%, ${accent}26 0%, rgba(0,0,0,0) 60%), linear-gradient(180deg, #15171B 0%, ${doc.ink} 100%)`,
-        }}
-      />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 40% 35%, rgba(255,236,205,0.07) 0%, rgba(0,0,0,0) 65%), linear-gradient(180deg, #1A1612 0%, ${doc.ink} 100%)` }} />
       {name ? (
         <div
           style={{
             position: "absolute",
-            left: w * 0.12 + x,
-            top: h * 0.32,
+            left: w * 0.08 + x,
+            top: h * 0.36,
             translate: "0 -50%",
-            ...titleStyle(size, "transparent"),
-            WebkitTextStroke: `2px ${doc.text}1F`,
+            ...titleStyle(size, "rgba(237,230,216,0.07)"),
+            fontStyle: "italic",
             whiteSpace: "nowrap",
           }}
         >

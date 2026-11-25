@@ -7,7 +7,7 @@
    "component": "breed_card",
    "breed": {
     "name": "Rottweiler",
-    "accent": "#C98A3E",
+    "accent": "#B23A28",
     "media": {
      "kind": "video",
      "shot": {
@@ -654,13 +654,13 @@
      "name": "Rottweiler",
      "value": 328,
      "display": "328 PSI",
-     "accent": "#C98A3E"
+     "accent": "#B23A28"
     },
     {
      "name": "Cane Corso",
      "value": 700,
      "display": "700 PSI",
-     "accent": "#7C9CB8"
+     "accent": "#3F6275"
     }
    ]
   }
@@ -683,7 +683,7 @@
    ],
    "left": {
     "name": "Rottweiler",
-    "accent": "#C98A3E",
+    "accent": "#B23A28",
     "media": {
      "kind": "video",
      "shot": {
@@ -1131,7 +1131,7 @@
    },
    "right": {
     "name": "Cane Corso",
-    "accent": "#7C9CB8"
+    "accent": "#3F6275"
    }
   }
  },
@@ -1145,7 +1145,7 @@
    "revealAtFrame": 19,
    "breed": {
     "name": "Rottweiler",
-    "accent": "#C98A3E",
+    "accent": "#B23A28",
     "media": {
      "kind": "video",
      "shot": {
@@ -1650,7 +1650,7 @@
    "countryCode": "DE",
    "countryName": "Germany",
    "breedName": "Rottweiler",
-   "accent": "#C98A3E",
+   "accent": "#B23A28",
    "zoomFrames": 22
   }
  },
@@ -1662,7 +1662,7 @@
    "component": "chapter_card",
    "title": "Round 1: Size",
    "style": "doc",
-   "accent": "#D4B06A"
+   "accent": "#B23A28"
   }
  }
 ]

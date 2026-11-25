@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion audit · dog-video-engine · Field Archive style frames · 2026-11-25</title>
+<style>
+  :root { color-scheme: light dark;
+    --paper: oklch(0.985 0.003 85); --ink: oklch(0.2 0.01 60); --dim: oklch(0.5 0.01 60); --line: oklch(0.88 0.005 60);
+    --surface-2: oklch(0.955 0.004 60); --crit: oklch(0.55 0.17 28); --imp: oklch(0.68 0.13 75); --opp: oklch(0.58 0.09 150);
+    --sans: Inter, system-ui, sans-serif; --mono: ui-monospace, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --paper: oklch(0.17 0.006 60); --ink: oklch(0.93 0.008 80); --dim: oklch(0.68 0.01 70);
+    --line: oklch(0.3 0.006 60); --surface-2: oklch(0.21 0.006 60); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 28px 80px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 52px 0 14px; font-weight: 600; }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  .meta { color: var(--dim); font-size: 14px; }
+  .tally { display: flex; gap: 22px; margin: 20px 0 6px; font-size: 15px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  .c { background: var(--crit); } .i { background: var(--imp); } .o { background: var(--opp); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  code { font: 13px var(--mono); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .finding-row { border-top: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
+  .finding-row.no-demo { grid-template-columns: 1fr; }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .fixed { color: var(--opp); font-weight: 600; font-size: 13px; }
+  .lens { color: var(--dim); font-size: 14px; font-style: italic; }
+  .budget { position: relative; height: 210px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 30px; }
+  .budget .bar { position: absolute; height: 18px; background: var(--ink); opacity: 0.85; border-radius: 2px; }
+  .budget .lbl { position: absolute; font-size: 12px; color: var(--dim); white-space: nowrap; }
+  .budget .tick { position: absolute; bottom: -22px; font-size: 11px; color: var(--dim); }
+  /* Demo cards: the only animated elements in the report. */
+  .demo { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; align-self: start; }
+  .vh { position: absolute; opacity: 0; pointer-events: none; }
+  .demo__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .demo__title { font-weight: 600; display: block; } .demo__timing { color: var(--dim); font-family: var(--mono); font-size: 11px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg label { padding: 2px 7px; cursor: pointer; color: var(--dim); }
+  .demo__loop { margin-left: 8px; color: var(--dim); }
+  .demo__stage { --st-bg: var(--surface-2); --st-fg: var(--ink); --st-line: var(--line); --st-dim: var(--dim);
+    background: var(--st-bg); color: var(--st-fg); height: 190px; position: relative; overflow: hidden; display: grid; place-items: center; }
+  [id$="-l"]:checked ~ .demo__stage { --st-bg: oklch(0.985 0.003 255); --st-fg: oklch(0.18 0.006 255); --st-line: oklch(0.86 0.004 255); --st-dim: oklch(0.5 0.01 255); }
+  [id$="-d"]:checked ~ .demo__stage { --st-bg: oklch(0.16 0.006 255); --st-fg: oklch(0.95 0.004 255); --st-line: oklch(0.32 0.006 255); --st-dim: oklch(0.65 0.01 255); }
+  [id$="-a"]:checked ~ .demo__bar label[for$="-a"], [id$="-l"]:checked ~ .demo__bar label[for$="-l"], [id$="-d"]:checked ~ .demo__bar label[for$="-d"] { background: var(--line); color: var(--ink); }
+  .ui-track { width: 260px; height: 14px; position: relative; }
+  .ui-fill { position: absolute; inset: 0; background: var(--st-fg); }
+  .ui-mask { overflow: hidden; font: 400 54px/1 Newsreader, Georgia, serif; }
+  .ui-row { display: flex; gap: 14px; align-items: flex-end; }
+  .ui-small { font: 600 12px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--st-dim); }
+  .ui-num { font: 300 52px/1 Newsreader, Georgia, serif; }
+  .ui-pin { width: 14px; height: 14px; border-radius: 50%; background: var(--st-fg); position: relative; }
+  .ui-line { width: 240px; height: 2px; background: var(--st-fg); transform-origin: 0 50%; }
+  .ui-unit { font: 500 13px var(--mono); letter-spacing: 0.16em; margin-left: 10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-1__mt { animation: m1 3s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .demo-2__mt circle { animation: m2 3s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .demo-3__mt .ui-line { animation: m3l 3s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .demo-3__mt { animation: m3o 3s cubic-bezier(0.7, 0, 0.84, 0) infinite; }
+    .demo-4__mt { animation: m4 3s cubic-bezier(0.76, 0, 0.24, 1) infinite; }
+  }
+  /* 1: leader line draws over 10 frames (333 ms) instead of snapping in about 2. */
+  @keyframes m1 { 0% { transform: scaleX(0); } 11%, 100% { transform: scaleX(1); } }
+  /* 2: ring drawn like a pen: in-out ease over 16 frames. */
+  @keyframes m2 { 0% { stroke-dashoffset: 420; } 18%, 100% { stroke-dashoffset: 0; } }
+  /* 3: underline finishes (frame 21) before the exit starts (frame 22). */
+  @keyframes m3l { 0%, 11% { transform: scaleX(0); } 22%, 100% { transform: scaleX(1); } }
+  @keyframes m3o { 0%, 80% { opacity: 1; transform: translateY(0); } 89% { opacity: 0; transform: translateY(-14px); } 90%, 100% { opacity: 1; transform: translateY(0); } }
+  /* 4: figure and unit drop and lock as one move. */
+  @keyframes m4 { 0% { transform: translateY(-105%); } 16%, 100% { transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { [class*="__mt"], [class*="__mt"] * { animation: none !important; } .demo__loop { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta">Motion audit · design-motion-principles · 2026-11-25 (second audit: Field Archive look)</p>
+  <h1>dog-video-engine: Field Archive style frames</h1>
+  <p class="meta">Audited: <code>src/packs/breed-doc/components/</code>: breed_card, stat_bars, versus_split, rank_reveal, origin_map, chapter/DocChapter, shared/motion, shared/finish, shared/media</p>
+  <div class="tally"><span><span class="dot c"></span>0 Critical</span><span><span class="dot i"></span>4 Important</span><span><span class="dot o"></span>4 Opportunities</span></div>
+  <p class="meta">All four Important findings were fixed and the style frames re-rendered before they were shown.</p>
+
+  <h2>Overall assessment</h2>
+  <p>This is rendered video, not interactive UI, so the hover, interruptibility and keyboard checks don't apply. <code>prefers-reduced-motion</code> becomes a check on vestibular safety and flashing in the finished video. The frequency gate still applies: breed cards and stat charts repeat 10–20 times per video, so they have to stay short and quiet.</p>
+  <p>The Field Archive redesign keeps the per-element motion grammar:</p>
+  <ul>
+    <li>lines rise from a mask</li>
+    <li>labels wipe on</li>
+    <li>figures drop and lock</li>
+    <li>rules draw</li>
+    <li>cards come forward</li>
+  </ul>
+  <p>It adds two moves that come straight from the research: a <b>highlighter sweep</b> (MagnatesMedia and Johnny Harris document highlights) and <b>ink marks that draw along their path</b> (Johnny Harris marker circles and leader lines). The problems were all about timing details in the new moves, not the overall system.</p>
+
+  <h2>01 · Lens weighting</h2>
+  <table>
+    <tr><th>Lens</th><th>Weight</th><th>Why</th></tr>
+    <tr><td>Jakub Krehel</td><td>Primary</td><td>A published documentary: production polish and invisible craft.</td></tr>
+    <tr><td>Emil Kowalski</td><td>Secondary</td><td>The LEMMiNO-style restraint this look is built on, plus the frequency gate for repeated graphics.</td></tr>
+    <tr><td>Jhey Tompkins</td><td>Selective</td><td>Only the rare moments (map reveal, rank reveal) can carry character.</td></tr>
+  </table>
+  <p class="meta">You asked for the audit to be run and fixed in one pass, so this weighting was chosen from the project's context rather than paused for confirmation.</p>
+
+  <h2>02 · Where the timings land (30 fps)</h2>
+  <table>
+    <tr><th>Move</th><th>Frames</th><th>Time</th><th>Ease</th></tr>
+    <tr><td>Label wipe</td><td>12</td><td>400 ms</td><td>out (0.22, 1, 0.36, 1)</td></tr>
+    <tr><td>Figure drop and lock (unit rides with it)</td><td>14</td><td>467 ms</td><td>weighted in-out, no overshoot</td></tr>
+    <tr><td>Serif line rise</td><td>10–18 by size</td><td>333–600 ms</td><td>out</td></tr>
+    <tr><td>Highlighter sweep</td><td>14</td><td>467 ms</td><td>in-out (0.45, 0, 0.25, 1)</td></tr>
+    <tr><td>Map ring (pen)</td><td>16</td><td>533 ms</td><td>in-out camera ease</td></tr>
+    <tr><td>Map leader line</td><td>10</td><td>333 ms</td><td>out</td></tr>
+    <tr><td>Chapter underline</td><td>10 (frames 11–21)</td><td>333 ms</td><td>out</td></tr>
+    <tr><td>Map zoom, world to country</td><td>22</td><td>733 ms</td><td>in-out, log-space zoom</td></tr>
+    <tr><td>Breed card, everything landed</td><td>about 30</td><td>about 1.0 s</td><td>7 moves (was 9)</td></tr>
+  </table>
+
+  <h2>03 · Jakub Krehel: production polish</h2>
+  <div class="finding-row">
+    <div>
+      <p class="tag" style="color:var(--imp)">Important · origin_map leader line</p>
+      <p>The leader line from the ring to the "Germany" label was drawn with a dash length of 2000 px, but the real line is about 300 px. So it finished in about 2 of its 10 frames and read as a snap, not a stroke of ink.</p>
+      <p class="fixed">Fixed: the length is now computed from the line's actual endpoints, so it draws over its full 10 frames.</p>
+    </div>
+    <div class="demo">
+      <div class="demo__bar"><span><span class="demo__title">Leader line draws</span><span class="demo__timing">10 f · 333 ms · ease-out</span></span></div>
+      <div class="demo__stage"><div class="ui-line demo-1__mt"></div></div>
+    </div>
+  </div>
+  <div class="finding-row">
+    <div>
+      <p class="tag" style="color:var(--imp)">Important · origin_map hand-drawn ring</p>
+      <p>The marker ring used the UI reveal ease, which starts at full speed and drifts to a stop. A pen accelerates into a stroke and slows as it closes, so the ring read as a progress bar, not a hand.</p>
+      <p class="fixed">Fixed: the ring uses the in-out camera ease (0.65, 0, 0.35, 1).</p>
+    </div>
+    <div class="demo">
+      <div class="demo__bar"><span><span class="demo__title">Pen ring</span><span class="demo__timing">16 f · 533 ms · in-out</span></span></div>
+      <div class="demo__stage"><svg class="demo-2__mt" width="180" height="120" viewBox="0 0 180 120"><circle cx="90" cy="60" r="52" fill="none" stroke="oklch(0.55 0.17 28)" stroke-width="3" stroke-dasharray="420" stroke-linecap="round" transform="rotate(-120 90 60)"/></svg></div>
+    </div>
+  </div>
+  <div class="finding-row">
+    <div>
+      <p class="tag" style="color:var(--imp)">Important · chapter underline overlaps the exit</p>
+      <p>On the 30-frame chapter card, the red underline drew from frame 11 to 27, but the card starts to lift away at frame 22. The line was still growing while everything else was leaving, which looks like a mistake.</p>
+      <p class="fixed">Fixed: the underline draws over 10 frames (11 to 21) and is finished before the exit starts.</p>
+    </div>
+    <div class="demo">
+      <div class="demo__bar"><span><span class="demo__title">Underline, then exit</span><span class="demo__timing">draw 11–21 · exit 22–30</span></span></div>
+      <div class="demo__stage"><div class="demo-3__mt" style="display:grid;justify-items:center;gap:12px"><div class="ui-mask">Size</div><div class="ui-line" style="width:120px;background:oklch(0.55 0.17 28)"></div></div></div>
+    </div>
+  </div>
+
+  <h2>04 · Emil Kowalski: restraint</h2>
+  <div class="finding-row">
+    <div>
+      <p class="tag" style="color:var(--imp)">Important · breed card cascade (frequency gate)</p>
+      <p>The breed card had 9 separate entrances in about one second. Two of them were needless: each unit ("cm", "kg") wiped on after its figure, and the hairline started 2 frames after the red tick. A graphic that repeats 10–20 times per video should not make the eye track that many events.</p>
+      <p class="fixed">Fixed: units now lock as part of their figure (one move). The red tick draws first (8 frames), then the hairline runs on from it as one stroke. The card has 7 moves and has landed by about 1 s. The same change was made in the stat chart.</p>
+    </div>
+    <div class="demo">
+      <div class="demo__bar"><span><span class="demo__title">Figure and unit as one move</span><span class="demo__timing">14 f · 467 ms · weighted</span></span></div>
+      <div class="demo__stage"><div style="overflow:hidden"><div class="ui-row demo-4__mt" style="align-items:baseline"><span class="ui-num">64</span><span class="ui-unit">CM</span></div></div></div>
+    </div>
+  </div>
+  <div class="finding-row no-demo">
+    <div>
+      <p class="tag" style="color:var(--opp)">Opportunity · let the stagger rest in footage scenes</p>
+      <p>Every component staggers its parts, and that is the system's grammar. In footage-led scenes (versus), the two names could land together so the dogs, not the type, carry the moment. Worth trying when the motion pass is built.</p>
+    </div>
+  </div>
+  <p class="lens">Working well: the type is small and quiet on footage, there is one signal colour, no scale pops, no glow, no pulsing pins (the old pulsing ring is gone), and exits are faster than entrances.</p>
+
+  <h2>05 · Jhey Tompkins: expressive moments</h2>
+  <div class="finding-row no-demo">
+    <div>
+      <p class="tag" style="color:var(--opp)">Opportunity · the map is the channel's signature</p>
+      <p>A paper map, a red hatch and a pen ring is distinctive. In the motion pass, the hatch could print in from one edge like ink soaking into paper, rather than fading in.</p>
+    </div>
+  </div>
+  <div class="finding-row no-demo">
+    <div>
+      <p class="tag" style="color:var(--opp)">Opportunity · a sound for every move</p>
+      <p>The research is clear that the premium feel comes from sound matched to each move (Magnates, Johnny Harris). Each move in the Field Archive look needs its own sound:</p>
+      <ul>
+        <li>paper slide for sheets</li>
+        <li>pen scratch for rings and lines</li>
+        <li>marker squeak for highlights</li>
+        <li>a soft type thud for locked figures</li>
+      </ul>
+      <p>Map these in the SFX step.</p>
+    </div>
+  </div>
+  <div class="finding-row no-demo">
+    <div>
+      <p class="tag" style="color:var(--opp)">Opportunity · motion blur on serif rises</p>
+      <p>Speed-based blur on rising serif lines is physically motivated and vanishes on landing, so it is not "blur-everywhere" slop. Keep it, but cap it lower for light-weight serif figures: their thin strokes smear sooner than the old bold condensed type.</p>
+    </div>
+  </div>
+
+  <h2>06 · Accessibility (mandatory)</h2>
+  <ul>
+    <li><b>Reduced motion:</b> can't be read in a rendered video. The video-equivalent checks below are what apply.</li>
+    <li><b>Flashing:</b> no full-frame flashes. The only light leak is on chapter cards, at the left edge, peaking at 42% opacity over about 0.8 s. That is well under flash thresholds.</li>
+    <li><b>Vestibular:</b> the map zoom is a 22-frame log-space move with in-out ease, so there is no sudden jump in scale. Camera drift stays under 7 px.</li>
+    <li><b>Contrast:</b> ink on paper and paper-white on graded footage are both comfortably readable. The faint fallback name plate is decorative only; the real name is set in full contrast at the bottom.</li>
+  </ul>
+
+  <h2>07 · Lens reference summary</h2>
+  <table>
+    <tr><th>Lens</th><th>Question</th><th>Verdict</th></tr>
+    <tr><td>Jakub</td><td>Is it subtle and polished enough to ship?</td><td>Yes, after the three timing fixes.</td></tr>
+    <tr><td>Emil</td><td>Should this animate at all?</td><td>Yes. The repeated cards are now 7 moves in about 1 s.</td></tr>
+    <tr><td>Jhey</td><td>What could this become?</td><td>The paper map and sound design are where the character goes.</td></tr>
+  </table>
+</main>
+</body>
+</html>
