@@ -111,6 +111,18 @@ def tag_scores(img_emb: np.ndarray, tags: dict[str, list[str]]) -> dict[str, flo
     return {t: round(float(v), 4) for t, v in zip(classes, best)}
 
 
+def breed_check(img_emb: np.ndarray, target: list[str], others: dict[str, list[str]]) -> dict:
+    """Zero-shot breed check: the target breed's prompts against look-alike breeds.
+    Returns the target's mean probability, whether it ranks first, and the best other breed."""
+    classes = {"__target__": class_embedding(target), **{k: class_embedding(v) for k, v in others.items()}}
+    probs = softmax_scores(img_emb, classes).mean(axis=0)
+    names = list(classes)
+    order = np.argsort(-probs)
+    best_other = next(names[i] for i in order if names[i] != "__target__")
+    return {"score": round(float(probs[0]), 4), "top": bool(order[0] == 0),
+            "best_other": best_other, "best_other_score": round(float(probs[names.index(best_other)]), 4)}
+
+
 def mean_embedding(img_emb: np.ndarray) -> np.ndarray:
     m = img_emb.mean(axis=0)
     return m / (np.linalg.norm(m) + 1e-9)

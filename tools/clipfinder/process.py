@@ -27,6 +27,7 @@ from .records import load_rejects, load_source, save_source, source_dir
 STAGES = ["clip", "ocr", "detect", "appear"]
 CAND_LIMIT = {"subject": 12, "pov": 6}  # candidates checked per source (2x the keep cap)
 KEEP_CAP_POV = 2
+PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
 OCR_POINTS = (0.12, 0.31, 0.5, 0.69, 0.88)  # where in each shot the text check looks
 
 
@@ -82,6 +83,10 @@ def cut_source(rec: dict, s: Settings, log) -> None:
         if not path.exists():
             log(f"    {rec['source_id']}: file missing ({path.name}), skipped")
             continue
+        if path.suffix.lower() in PHOTO_EXT:
+            _cut_photo(rec, path, pd, n, start_index, kind, log)
+            n += 1
+            continue
         info = media.probe(path)
         spans = media.split_shots(path, min_len=s.min_shot_seconds, max_len=s.max_segment_seconds)
         for k, (a, b) in enumerate(spans):
@@ -101,13 +106,42 @@ def cut_source(rec: dict, s: Settings, log) -> None:
                 _save_rgb(f, cdir / f"o{i}.jpg")
             cand = {"shot_id": shot_id, "source_id": rec["source_id"], "kind": kind,
                     "pov_key": rec["process"]["pov_key"], "file": str(path), "a": a, "b": b, "offset": offset,
-                    "times": [float(t) for t in times], "info": info, "order": n, "status": "pending"}
+                    "times": [float(t) for t in times], "info": info, "order": n, "status": "pending",
+                    "breed": rec.get("breed"), "media": "video"}
             write_json(cdir / "cand.json", cand)
             n += 1
             if len(frames) < 2:
                 _reject(cand, cdir, "could not read frames", log)
     rec["cut_ok"] = True
     save_source(rec)
+
+
+def _cut_photo(rec: dict, path: Path, pd: Path, n: int, start_index: int, kind: str, log) -> None:
+    """A photo is one candidate: the same checks as a shot, on one frame."""
+    shot_id = f"{rec['source_id']}_{start_index:02d}"
+    cdir = pd / shot_id
+    cdir.mkdir(parents=True, exist_ok=True)
+    bgr = cv2.imread(str(path))
+    cand = {"shot_id": shot_id, "source_id": rec["source_id"], "kind": kind, "pov_key": rec["process"]["pov_key"],
+            "file": str(path), "a": 0.0, "b": 0.0, "offset": 0.0, "times": [0.0], "order": n, "status": "pending",
+            "breed": rec.get("breed"), "media": "photo", "info": {}}
+    if bgr is None:
+        write_json(cdir / "cand.json", cand)
+        _reject(cand, cdir, "could not read the photo", log)
+        return
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    h, w = rgb.shape[:2]
+    cand["info"] = {"width": w, "height": h, "fps": None, "duration": 0.0}
+    _save_rgb(_resize_w(rgb, 512), cdir / "f00.jpg")
+    _save_rgb(_resize_w(rgb, 720), cdir / "o0.jpg")
+    write_json(cdir / "cand.json", cand)
+
+
+def _resize_w(rgb: np.ndarray, width: int) -> np.ndarray:
+    h, w = rgb.shape[:2]
+    if w <= width:
+        return rgb
+    return cv2.resize(rgb, (width, int(round(h * width / w))), interpolation=cv2.INTER_AREA)
 
 
 # ---------------------------------------------------------------- stages 2-5
@@ -122,6 +156,14 @@ def _stage_clip(cand: dict, cdir: Path, pack: dict, log) -> None:
         cand["subject_score"] = round(subj, 3)
         if subj < 0.5:
             return _reject(cand, cdir, f"CLIP: not a real {sub['word']} shot, score {subj:.2f}", log)
+        if sub.get("safetyRejectPrompts"):
+            why = _safety_check(cand, emb, sub)
+            if why:
+                return _reject(cand, cdir, why, log)
+        if cand.get("breed"):
+            why = _breed_check(cand, emb, pack)
+            if why:
+                return _reject(cand, cdir, why, log)
         tags = vision.tag_scores(emb, {t: v["prompts"] for t, v in pack["tags"].items()})
         cand["tags"] = tags
         cand["top_tags"] = sorted(tags, key=tags.get, reverse=True)[:3]
@@ -149,6 +191,36 @@ def _stage_clip(cand: dict, cdir: Path, pack: dict, log) -> None:
     write_json(cdir / "cand.json", cand)
 
 
+def _safety_check(cand: dict, emb, sub: dict) -> str | None:
+    """Animal welfare: no aggressive, fighting, caged or injured animals (prompts come from the pack)."""
+    classes = {"ok": vision.class_embedding(sub.get("safetyOkPrompts") or sub["presentPrompts"]),
+               **{r: vision.class_embedding([r]) for r in sub["safetyRejectPrompts"]}}
+    probs = vision.softmax_scores(emb, classes).mean(axis=0)
+    worst, score = max(zip(list(classes)[1:], probs[1:]), key=lambda t: t[1])
+    cand["safety"] = {"worst": worst, "score": round(float(score), 3)}
+    if score >= sub.get("safetyMaxScore", 0.5):
+        return f"safety: looks like {worst.replace('a photo of ', '')} ({score:.2f})"
+    return None
+
+
+def _breed_check(cand: dict, emb, pack: dict) -> str | None:
+    """many_dogs mode: the shot must show the breed it was searched for, never a look-alike."""
+    breeds = pack.get("breeds", {})
+    key = cand["breed"]
+    if key not in breeds:
+        return f"breed '{key}' is not in the pack's breed list"
+    bc = pack.get("breedCheck", {})
+    others = {k: v["prompts"] for k, v in breeds.items() if k != key}
+    others.update({c: [c] for c in bc.get("contrast", [])})
+    r = vision.breed_check(emb, breeds[key]["prompts"], others)
+    cand["breed_check"] = r
+    if not r["top"] or r["score"] < bc.get("minScore", 0.45):
+        other = r["best_other"].replace("a photo of ", "")
+        return (f"breed check: not clearly a {breeds[key]['name']} ({r['score']:.2f}); "
+                f"looks more like {other} ({r['best_other_score']:.2f})")
+    return None
+
+
 def _stage_ocr(cand: dict, cdir: Path, pack: dict, log) -> None:
     text = vision.find_text(_load_frames(cdir, "o"))
     if text:
@@ -171,6 +243,8 @@ def _stage_detect(cand: dict, cdir: Path, pack: dict, log) -> None:
         cand["detect"] = True
         write_json(cdir / "cand.json", cand)
         return
+    if cand.get("media") == "photo":
+        return _detect_photo(cand, cdir, frames, sub, log)
     a, b = cand["a"], cand["b"]
     times = cand["times"]
     det_idx = list(range(0, len(frames), max(1, len(frames) // 6)))[:6]
@@ -204,6 +278,30 @@ def _stage_detect(cand: dict, cdir: Path, pack: dict, log) -> None:
     gray = media.grab_gray_sequence(Path(cand["file"]), a, b, 10, 320)
     cand["mouth"] = vision.mouth_movement(gray, track, 10)
     del gray
+    cand["detect"] = True
+    write_json(cdir / "cand.json", cand)
+
+
+def _detect_photo(cand: dict, cdir: Path, frames: list, sub: dict, log) -> None:
+    det = vision.detect_subject(frames[:1], sub["detectorClass"])[0] if frames else None
+    if det is None:
+        return _reject(cand, cdir, f"detector found no {sub['word']} in the photo", log)
+    cand["track"] = {"fps": vision.TRACK_FPS, "format": "head_x,head_y,box_x1,box_y1,box_x2,box_y2 (0..1)",
+                     "head_point_source": "estimated from mask",
+                     "frames": [[round(float(v), 4) for v in det["head"] + det["box"]]]}
+    info = cand["info"]
+    out_w = min(info["width"], 1920)
+    out_h = int(round(info["height"] * out_w / info["width"]))
+    m = det["mask"].astype(np.uint8) * 255
+    cv2.imwrite(str(cdir / "mask.png"), cv2.resize(m, (out_w, out_h), interpolation=cv2.INTER_LINEAR))
+    cand["mask_time"] = 0.0
+    f = frames[0]
+    H, W = f.shape[:2]
+    x1, y1, x2, y2 = det["box"]
+    c = f[int(y1 * H):int(y2 * H), int(x1 * W):int(x2 * W)]
+    if c.size:
+        _save_rgb(c, cdir / "crop0.jpg")
+    cand["mouth"] = {"score": 0.0, "events": []}
     cand["detect"] = True
     write_json(cdir / "cand.json", cand)
 
@@ -253,6 +351,9 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
         cdir = _pending_dir(sid) / cand["shot_id"]
         shot_id, a, b, info = cand["shot_id"], cand["a"], cand["b"], cand["info"]
         src = Path(cand["file"])
+        if cand.get("media") == "photo":
+            kept.append(_finalize_photo(cand, cdir, shots_dir, rec, log))
+            continue
         meta = {"shot_id": shot_id, "source_id": sid, "kind": cand["kind"],
                 "start": round(cand["offset"] + a, 3), "end": round(cand["offset"] + b, 3), "duration": round(b - a, 3),
                 "width": info["width"], "height": info["height"], "fps": info["fps"],
@@ -268,6 +369,7 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
         else:
             meta.update(pov_key=cand["pov_key"], pov_scores=cand["pov_scores"])
         meta["frame_embedding"] = cand["frame_embedding"]
+        meta.update(media="video", breed=cand.get("breed"), breed_check=cand.get("breed_check"))
         clip_path = shots_dir / f"{shot_id}.mp4"
         media.cut_shot(src, a, b, clip_path)
         proxy_path = PROXIES / f"{shot_id}.mp4"
@@ -286,6 +388,31 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
     save_source(rec)
     shutil.rmtree(_pending_dir(sid), ignore_errors=True)
     return kept
+
+
+def _finalize_photo(cand: dict, cdir: Path, shots_dir: Path, rec: dict, log) -> dict:
+    shot_id = cand["shot_id"]
+    rgb = cv2.cvtColor(cv2.imread(cand["file"]), cv2.COLOR_BGR2RGB)
+    img = _resize_w(rgb, 1920)
+    _save_rgb(img, shots_dir / f"{shot_id}.jpg")
+    proxy = PROXIES / f"{shot_id}.jpg"
+    proxy.parent.mkdir(parents=True, exist_ok=True)
+    _save_rgb(_resize_w(rgb, 960), proxy)
+    shutil.copy(cdir / "mask.png", shots_dir / f"{shot_id}_mask.png")
+    h, w = img.shape[:2]
+    meta = {"shot_id": shot_id, "source_id": rec["source_id"], "kind": cand["kind"], "media": "photo",
+            "start": 0.0, "end": 0.0, "duration": 0.0, "width": w, "height": h, "fps": None,
+            "orientation": "vertical" if h > w * 1.1 else ("square" if h > w * 0.9 else "horizontal"),
+            "brightness": cand["brightness"], "tag_hint": rec.get("tag_hint"), "subject_score": cand["subject_score"],
+            "tags": cand["tags"], "top_tags": cand["top_tags"], "track": cand["track"], "mouth": cand["mouth"],
+            "appearance_embedding": cand["appearance_embedding"], "frame_embedding": cand["frame_embedding"],
+            "mask": {"file": f"{shot_id}_mask.png", "time": 0.0},
+            "breed": cand.get("breed"), "breed_check": cand.get("breed_check"),
+            "files": {"image": f"{shot_id}.jpg", "thumb": f"{shot_id}.jpg",
+                      "proxy": str(proxy.relative_to(PROXIES.parents[1]))}}
+    write_json(shots_dir / f"{shot_id}.json", meta)
+    log(f"    {shot_id}: kept (photo, {', '.join(meta['top_tags'])})")
+    return meta
 
 
 # ---------------------------------------------------------------- driver

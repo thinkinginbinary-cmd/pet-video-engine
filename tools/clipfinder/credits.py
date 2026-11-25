@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-PLATFORM_NAME = {"tiktok": "TikTok", "instagram": "Instagram", "pinterest": "Pinterest", "youtube": "YouTube",
+PLATFORM_NAME = {"wikimedia": "Wikimedia Commons", "tiktok": "TikTok", "instagram": "Instagram", "pinterest": "Pinterest", "youtube": "YouTube",
                  "vimeo": "Vimeo", "pixabay": "Pixabay", "coverr": "Coverr", "other": "Web"}
 
 
@@ -23,8 +23,9 @@ def build_credits(sources: list[dict], title: str = "") -> str:
     lines = [f"CREDITS{(' - ' + title) if title else ''}", "",
              "Clips in this video belong to their creators. Thank you! If you are a creator and want a clip removed,",
              "message the channel and it will be taken out.", ""]
-    footage = [(k, v) for k, v in by_creator.items() if k[0] not in ("pixabay", "coverr")]
-    stock = [(k, v) for k, v in by_creator.items() if k[0] in ("pixabay", "coverr")]
+    free = ("pixabay", "coverr", "wikimedia")
+    footage = [(k, v) for k, v in by_creator.items() if k[0] not in free]
+    stock = [(k, v) for k, v in by_creator.items() if k[0] in free]
     if footage:
         lines.append("Dog clips:")
         for (platform, handle), recs in sorted(footage, key=lambda kv: (-len(kv[1]), kv[0][1].lower())):
@@ -39,7 +40,7 @@ def build_credits(sources: list[dict], title: str = "") -> str:
                 lines.append(f"    {r['url']}")
         lines.append("")
     if stock:
-        lines.append("Stock footage:")
+        lines.append("Stock and free-license footage and photos:")
         for (platform, handle), recs in sorted(stock, key=lambda kv: kv[0]):
             who = recs[0].get("creator_name") or handle
             lines.append(f"- {who} on {PLATFORM_NAME.get(platform, platform)} ({recs[0].get('license')})")

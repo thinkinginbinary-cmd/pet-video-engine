@@ -2,6 +2,7 @@
 
   tools/.venv/Scripts/python -m clipfinder find --subject "golden retriever" --run golden-test
   tools/.venv/Scripts/python -m clipfinder report --run golden-test
+  tools/.venv/Scripts/python -m clipfinder --pack breed-doc find-breeds rottweiler cane_corso --run rvc-1
   tools/.venv/Scripts/python -m clipfinder compare-creators tiktok:@one tiktok:@two --run compare-1
   tools/.venv/Scripts/python -m clipfinder find-creator tiktok:@one --run one-1 --target 80
   tools/.venv/Scripts/python -m clipfinder import-links
@@ -57,6 +58,13 @@ def main(argv=None):
     fc.add_argument("--pages", type=int, default=3, help="Google result pages per search (Instagram and others)")
     fc.add_argument("--links", default=None, help="text file of the creator's post links (one per line), used first")
 
+    fb = sub.add_parser("find-breeds", help="many_dogs mode: find clips per breed, each checked as that breed")
+    fb.add_argument("breeds", nargs="+", help="breed keys from the pack, e.g. rottweiler cane_corso")
+    fb.add_argument("--run", required=True)
+    fb.add_argument("--target", type=int, default=12, help="good shots wanted per breed (guide: 8 to 15)")
+    fb.add_argument("--lanes", nargs="+", default=["wikimedia", "stock", "serper"], choices=["wikimedia", "stock", "serper"])
+    fb.add_argument("--max-downloads", type=int, default=30, help="per breed")
+
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)
 
@@ -108,6 +116,12 @@ def main(argv=None):
         find_creator(a.pack, a.creator, a.run, s, target_shots=a.target, focus=focus, per_tag=a.per_tag,
                      max_posts=a.max_posts, pages=a.pages, links=a.links)
         print("Report:", build_report(a.run, a.pack, s))
+    elif a.cmd == "find-breeds":
+        from .breeds import breed_report, find_breeds
+
+        find_breeds(a.pack, a.breeds, a.run, Settings(), target=a.target, lane_names=a.lanes,
+                    max_downloads=a.max_downloads)
+        print("Report:", breed_report(a.run, a.pack))
     elif a.cmd == "report":
         from .report import build_report
 

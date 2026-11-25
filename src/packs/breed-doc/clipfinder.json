@@ -1,0 +1,117 @@
+{
+  "_about": "Breed documentary settings for the clip finder (tools/clipfinder). many_dogs mode: every shot is searched for, and checked as, one named breed. Add a breed by adding an entry under 'breeds'.",
+
+  "mode": "many_dogs",
+
+  "subject": {
+    "word": "dog",
+    "detectorClass": "dog",
+    "presentPrompts": ["a real photo of a dog", "a video frame of a real dog"],
+    "rejectPrompts": [
+      "a cartoon or animation",
+      "an AI generated image",
+      "a slideshow of text",
+      "a screenshot with lots of text",
+      "a person talking to the camera",
+      "a TV news broadcast",
+      "a video game",
+      "a drawing or illustration"
+    ],
+    "_safety": "Separate safety check (BUILD_GUIDE section 13): a shot is rejected if any unsafe prompt scores 0.5 or more against the safe ones. Kept apart from the real-dog check so it does not drag down normal dog shots.",
+    "safetyOkPrompts": ["a photo of a calm dog", "a photo of a happy dog playing", "a photo of a dog walking or running"],
+    "safetyRejectPrompts": [
+      "a photo of an aggressive dog snarling and baring its teeth",
+      "a photo of dogs fighting",
+      "a photo of a dog attacking a person",
+      "a photo of a dog locked in a cage",
+      "a photo of an injured dog"
+    ],
+    "safetyMaxScore": 0.5
+  },
+
+  "tags": {
+    "walking":         { "query": "walking",          "prompts": ["a dog walking calmly"] },
+    "running":         { "query": "running",          "prompts": ["a dog running fast outdoors"] },
+    "standing_profile":{ "query": "standing",         "prompts": ["a dog standing still, side view of its whole body"] },
+    "sitting":         { "query": "sitting",          "prompts": ["a dog sitting upright"] },
+    "close_up_face":   { "query": "portrait",         "prompts": ["a close-up portrait of a dog's face"] },
+    "guarding_alert":  { "query": "guarding",         "prompts": ["an alert dog standing guard, watching carefully"] },
+    "playing":         { "query": "playing",          "prompts": ["a dog playing happily with a toy"] },
+    "lying_down":      { "query": "lying down",       "prompts": ["a dog lying down relaxed"] },
+    "training":        { "query": "training",         "prompts": ["a dog obeying a training command"] }
+  },
+
+  "breeds": {
+    "rottweiler": {
+      "name": "Rottweiler",
+      "query": "rottweiler",
+      "commons": { "categories": ["Category:Rottweilers"], "search": "rottweiler" },
+      "prompts": ["a photo of a Rottweiler, a black dog with tan markings"]
+    },
+    "cane_corso": {
+      "name": "Cane Corso",
+      "query": "cane corso",
+      "commons": { "categories": ["Category:Cane Corso"], "search": "cane corso" },
+      "prompts": ["a photo of a Cane Corso, a large Italian mastiff"]
+    }
+  },
+
+  "breedCheck": {
+    "_about": "A shot is kept for a breed only if CLIP ranks that breed first among these look-alikes and its share is at least minScore. Gemini is used as a second check only when GEMINI_API_KEY is in .env.",
+    "minScore": 0.45,
+    "contrast": [
+      "a photo of a Doberman Pinscher",
+      "a photo of a Bullmastiff",
+      "a photo of a Dogue de Bordeaux",
+      "a photo of a Neapolitan Mastiff",
+      "a photo of a Presa Canario",
+      "a photo of a Boxer dog",
+      "a photo of an American Pit Bull Terrier",
+      "a photo of a Black Labrador Retriever",
+      "a photo of a German Shepherd",
+      "a photo of a Great Dane",
+      "a photo of a Kangal Shepherd Dog",
+      "a photo of a Bernese Mountain Dog",
+      "a photo of a mixed-breed dog"
+    ],
+    "gemini": { "model": "gemini-2.5-flash" }
+  },
+
+  "serper": {
+    "platforms": {
+      "instagram": "site:instagram.com/reel {subject} {query}",
+      "pinterest": "site:pinterest.com {subject} {query} video"
+    },
+    "creatorQueries": {
+      "instagram": "site:instagram.com/{handle} {query}"
+    }
+  },
+
+  "youtube": {
+    "query": "{subject} {query}",
+    "thumbKeepPrompts": ["a real photo of a dog"]
+  },
+
+  "vimeo": { "query": "{subject} {query}" },
+
+  "stockSubject": {
+    "_about": "Pixabay and Coverr searches for breed footage (not POV cutaways).",
+    "queries": ["{subject}", "{subject} dog", "{subject} running", "{subject} portrait"]
+  },
+
+  "pov": {},
+  "povRejectPrompts": [],
+
+  "sfx": {
+    "pop_tick":       { "synth": "pop",     "freesound": "pop click short" },
+    "whoosh_soft":    { "synth": "whoosh",  "freesound": "soft whoosh" },
+    "bass_drop":      { "synth": "drop",    "freesound": "bass drop" },
+    "record_scratch": { "synth": "scratch", "freesound": "record scratch" },
+    "vine_boom":      { "synth": "boom",    "freesound": "cinematic boom hit" },
+    "ding":           { "synth": "ding",    "freesound": "ding bell" },
+    "cartoon_boing":  { "synth": "boing",   "freesound": "cartoon boing" },
+    "heartbeat":      { "synth": "heartbeat", "freesound": "heartbeat" }
+  },
+
+  "musicMoods": ["dramatic", "epic", "calm", "tense"]
+}

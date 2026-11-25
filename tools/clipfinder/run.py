@@ -27,7 +27,7 @@ from .download import BotCheck, DownloadFailed, LoginRequired
 from .process import mark_for_processing, process_pending
 from .records import NeverUse, load_source, new_source, save_source, source_dir
 
-VIDEO_EXT = (".mp4", ".mkv", ".webm", ".mov")
+VIDEO_EXT = (".mp4", ".mkv", ".webm", ".mov", ".ogv", ".jpg", ".jpeg", ".png", ".webp")  # photos too
 
 
 class Run:
@@ -130,8 +130,9 @@ def fetch(c: dict, run: Run, never: NeverUse, *, kind: str = "subject", pov_key:
     run.log(f"  download {platform} {c['url']}  (tag hint: {c.get('tag') or pov_key or '-'})")
     try:
         if c.get("extra", {}).get("file_url"):  # stock API gives a direct file
-            web.download_file(c["extra"]["file_url"], d / "raw.mp4", gap=s.request_gap_seconds)
-            path, info = d / "raw.mp4", {}
+            path = d / ("raw" + c["extra"].get("ext", ".mp4"))
+            web.download_file(c["extra"]["file_url"], path, gap=s.request_gap_seconds)
+            info = {}
         else:
             max_sec = 120 if platform == "vimeo" else (180 if platform in ("youtube", "other") else None)
             path, info = download.download_post(c["url"], d, max_seconds=max_sec)
@@ -178,6 +179,8 @@ def fetch(c: dict, run: Run, never: NeverUse, *, kind: str = "subject", pov_key:
                      title=info.get("title") or c.get("title", ""), license=c.get("license"),
                      license_url=c.get("license_url"), query=c.get("query", ""), tag_hint=c.get("tag") or pov_key,
                      extra={"why_found": c.get("why"), **{k: v for k, v in c.get("extra", {}).items() if k not in ("file_url",)}})
+    if c.get("breed"):
+        rec["breed"] = c["breed"]  # many_dogs mode: every shot is checked as this breed
     mark_for_processing(rec, [(path, 0.0, 0)], kind, pov_key)
     run.add_source(source_id)
     return rec
