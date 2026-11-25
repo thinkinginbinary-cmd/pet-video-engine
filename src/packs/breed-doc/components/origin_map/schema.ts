@@ -1,0 +1,24 @@
+/**
+ * origin_map — where the breed comes from.
+ *
+ * Purpose: origin stories. A dark, code-drawn world map (Natural Earth outlines,
+ * bundled, public domain) zooms from the whole world to the breed's country of
+ * origin, which lights up in the breed's accent colour; a pin pulses on it and a
+ * label names the country (and the breed), word for word from the script.
+ * The same map style across the channel is part of its look.
+ *
+ * Example payload: { component: "origin_map", countryCode: "DE", countryName: "Germany", breedName: "Rottweiler", accent: "#E8A33D" }
+ */
+import { z } from "zod";
+
+export const originMapSchema = z.object({
+  /** ISO 3166-1 alpha-2 code, e.g. "DE". */
+  countryCode: z.string().length(2),
+  countryName: z.string().min(1),
+  breedName: z.string().optional(),
+  accent: z.string(),
+  /** Frames the zoom takes (default 24). */
+  zoomFrames: z.number().int().positive().optional(),
+});
+
+export type OriginMapProps = z.infer<typeof originMapSchema>;

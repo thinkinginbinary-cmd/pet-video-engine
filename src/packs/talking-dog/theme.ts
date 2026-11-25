@@ -73,6 +73,8 @@ export const captionStyle = {
  * A name not in this list falls back to blue.
  */
 export const dogSpeaker = "DOG";
+/** Documentary narration (breed-doc pack) is white too. */
+export const narratorSpeaker = "NARRATOR";
 export const humanSpeakerColors: Record<string, "humanBlue" | "humanPink"> = {
   HUMAN: "humanBlue",
   DAD: "humanBlue",
@@ -81,7 +83,7 @@ export const humanSpeakerColors: Record<string, "humanBlue" | "humanPink"> = {
 
 export const speakerColor = (speaker: string): string => {
   const key = speaker.trim().toUpperCase();
-  if (key === dogSpeaker) return palette.captionWhite;
+  if (key === dogSpeaker || key === narratorSpeaker) return palette.captionWhite;
   return palette[humanSpeakerColors[key] ?? "humanBlue"];
 };
 

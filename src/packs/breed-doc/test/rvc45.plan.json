@@ -1,0 +1,206 @@
+{
+  "_about": "TEST FIXTURE. Hand-made plan for rvc45.script.txt (Rottweiler vs Cane Corso) with made-up word timings and made-up numbers. tools/render/prepare.py fills every $groupMedia with an unused shot that passed the breed check for that exact breed; a breed with nothing left gets the beat's fallback or an empty (accent) slot, never another breed.",
+  "script": "rvc45.script.txt",
+  "fixtureLabel": true,
+  "popSfx": "emphasis",
+  "groupField": "breed",
+  "mediaVisuals": { "breed_clip": { "video": "breed_clip", "photo": "photo_motion" } },
+  "captionPlacement": "bottom",
+  "sfx": ["pop_tick", "whoosh_soft", "bass_drop", "ding"],
+  "beats": [
+    {
+      "id": "b01-versus-hook", "note": "Two guardians. One question. Rottweiler vs Cane Corso.", "durationInFrames": 90,
+      "visual": { "component": "versus_split", "vsText": "vs",
+        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } },
+        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } } }
+    },
+    {
+      "id": "b02-map-germany", "note": "The Rottweiler comes from Germany.", "durationInFrames": 60,
+      "visual": { "component": "origin_map", "countryCode": "DE", "countryName": "Germany", "breedName": "Rottweiler", "accent": "#E8A33D", "zoomFrames": 22 }
+    },
+    {
+      "id": "b03-card-rottweiler", "note": "A cattle dog turned guardian.", "durationInFrames": 75,
+      "visual": { "component": "breed_card",
+        "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile", "walking"] } } },
+        "country": { "code": "DE", "name": "Germany" },
+        "rows": [{ "label": "Height", "display": "64 cm" }, { "label": "Weight", "display": "50 kg" }],
+        "chips": ["Cattle dog", "Guardian"] }
+    },
+    {
+      "id": "b04-map-italy", "note": "The Cane Corso comes from Italy,", "durationInFrames": 60,
+      "visual": { "component": "origin_map", "countryCode": "IT", "countryName": "Italy", "breedName": "Cane Corso", "accent": "#4C8DFF", "zoomFrames": 22 }
+    },
+    {
+      "id": "b05-card-cane-corso", "note": "bred to guard farms.", "durationInFrames": 75,
+      "visual": { "component": "breed_card",
+        "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "guarding_alert"] } } },
+        "country": { "code": "IT", "name": "Italy" },
+        "rows": [{ "label": "Height", "display": "68 cm" }, { "label": "Weight", "display": "54 kg" }],
+        "chips": ["Guard farms"] }
+    },
+    { "id": "b06-chapter-size", "note": "# CHAPTER: Round 1: Size", "durationInFrames": 30,
+      "visual": { "component": "chapter_card", "title": "Round 1: Size", "style": "doc", "accent": "#FFC93C" } },
+    {
+      "id": "b07-size", "note": "Height at the shoulder... A human is 175 cm.", "durationInFrames": 120,
+      "visual": { "component": "size_compare", "figures": [
+        { "kind": "dog", "name": "Rottweiler", "heightCm": 64, "display": "64 cm", "accent": "#E8A33D" },
+        { "kind": "dog", "name": "Cane Corso", "heightCm": 68, "display": "68 cm", "accent": "#4C8DFF" },
+        { "kind": "human", "name": "human", "heightCm": 175, "display": "175 cm", "accent": "#6B7280" } ] }
+    },
+    {
+      "id": "b08-weight", "note": "Weight: 50 kg against 54 kg.", "durationInFrames": 75,
+      "visual": { "component": "stat_bars", "title": "Weight", "source": "made-up test number", "rows": [
+        { "name": "Rottweiler", "value": 50, "display": "50 kg", "accent": "#E8A33D" },
+        { "name": "Cane Corso", "value": 54, "display": "54 kg", "accent": "#4C8DFF" } ] }
+    },
+    {
+      "id": "b09-round1", "note": "Round 1 goes to the Cane Corso.", "durationInFrames": 66,
+      "visual": { "component": "versus_split", "vsText": "vs", "title": "Round 1: Size", "result": { "winner": "right", "atFrame": 30 }, "scoreBefore": [0, 0],
+        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile"] } } },
+        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile"] } } } }
+    },
+    { "id": "b10-chapter-bite", "note": "# CHAPTER: Round 2: Bite force", "durationInFrames": 30,
+      "visual": { "component": "chapter_card", "title": "Round 2: Bite force", "style": "doc", "accent": "#FFC93C" } },
+    {
+      "id": "b11-bite", "note": "Bite force: 328 PSI ... 700 PSI", "durationInFrames": 105,
+      "visual": { "component": "stat_bars", "title": "Bite force", "source": "made-up test number", "rows": [
+        { "name": "Rottweiler", "value": 328, "display": "328 PSI", "accent": "#E8A33D" },
+        { "name": "Cane Corso", "value": 700, "display": "700 PSI", "accent": "#4C8DFF" } ] }
+    },
+    {
+      "id": "b12-cane-corso-clip", "note": "Round 2: *Cane Corso*.", "durationInFrames": 54,
+      "visual": { "component": "breed_clip", "punchAtFrame": 33, "breed": { "name": "Cane Corso", "accent": "#4C8DFF" },
+        "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } },
+        "fallback": { "component": "breed_card", "breed": { "name": "Cane Corso", "accent": "#4C8DFF" } } }
+    },
+    { "id": "b13-chapter-training", "note": "# CHAPTER: Round 3: Training", "durationInFrames": 30,
+      "visual": { "component": "chapter_card", "title": "Round 3: Training", "style": "doc", "accent": "#FFC93C" } },
+    {
+      "id": "b14-rottweiler-clip", "note": "Trainability. The Rottweiler is eager and steady.", "durationInFrames": 81,
+      "visual": { "component": "breed_clip", "breed": { "name": "Rottweiler", "accent": "#E8A33D" },
+        "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["training", "sitting", "walking"] } },
+        "fallback": { "component": "breed_card", "breed": { "name": "Rottweiler", "accent": "#E8A33D" } } }
+    },
+    {
+      "id": "b15-round3", "note": "Round 3: *Rottweiler*.", "durationInFrames": 54,
+      "visual": { "component": "versus_split", "vsText": "vs", "title": "Round 3: Training", "result": { "winner": "left", "atFrame": 21 }, "scoreBefore": [0, 2],
+        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["training", "sitting"] } } },
+        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["sitting", "walking"] } } } }
+    },
+    {
+      "id": "b16-checklist", "note": "Good for... Not for...", "durationInFrames": 105,
+      "visual": { "component": "checklist_card", "columns": [
+        { "heading": "Good for", "tone": "good", "items": ["experienced owners", "big yards"], "itemFrames": [18, 45] },
+        { "heading": "Not for", "tone": "bad", "items": ["first-time owners", "small apartments"], "itemFrames": [77, 96] } ] }
+    },
+    {
+      "id": "b17-tiers", "note": "On my guard dog tier list, both land in S tier, above A and B.", "durationInFrames": 90,
+      "visual": { "component": "tier_board", "title": "Guard dog tier list",
+        "tiers": [{ "label": "S", "color": "#FF5D73" }, { "label": "A", "color": "#FFC93C" }, { "label": "B", "color": "#3DDC84" }],
+        "entries": [
+          { "tier": "S", "atFrame": 57, "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "photo", "tags": ["close_up_face"] } } } },
+          { "tier": "S", "atFrame": 63, "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "photo", "tags": ["close_up_face"] } } } } ] }
+    },
+    {
+      "id": "b18-rank2", "note": "#2: the Rottweiler.", "durationInFrames": 60,
+      "visual": { "component": "rank_reveal", "display": "#2", "revealAtFrame": 19,
+        "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
+    },
+    {
+      "id": "b19-rank1", "note": "#1: the **Cane Corso**.", "durationInFrames": 75,
+      "visual": { "component": "rank_reveal", "display": "#1", "revealAtFrame": 22,
+        "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
+    },
+    {
+      "id": "b20-final", "note": "(final board)", "durationInFrames": 75,
+      "visual": { "component": "final_board", "entries": [
+        { "display": "#1", "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "walking"] } } } },
+        { "display": "#2", "breed": { "name": "Rottweiler", "accent": "#E8A33D" } } ] }
+    }
+  ],
+  "captions": {
+    "maxWordsPerGroup": 3,
+    "lines": [
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Two", "startMs": 200, "endMs": 450 }, { "text": "guardians.", "startMs": 450, "endMs": 1000 },
+        { "text": "One", "startMs": 1150, "endMs": 1350 }, { "text": "question.", "startMs": 1350, "endMs": 1900 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Rottweiler", "startMs": 2000, "endMs": 2450, "emphasis": "big" }, { "text": "vs", "startMs": 2450, "endMs": 2600 },
+        { "text": "Cane", "startMs": 2600, "endMs": 2750, "emphasis": "big" }, { "text": "Corso.", "startMs": 2750, "endMs": 2950, "emphasis": "big" } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "The", "startMs": 3100, "endMs": 3200 }, { "text": "Rottweiler", "startMs": 3200, "endMs": 3650 },
+        { "text": "comes", "startMs": 3650, "endMs": 3900 }, { "text": "from", "startMs": 3900, "endMs": 4050 },
+        { "text": "Germany.", "startMs": 4050, "endMs": 4800 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "A", "startMs": 5100, "endMs": 5150 }, { "text": "cattle", "startMs": 5150, "endMs": 5500 },
+        { "text": "dog", "startMs": 5500, "endMs": 5750 }, { "text": "turned", "startMs": 5750, "endMs": 6050 },
+        { "text": "guardian.", "startMs": 6050, "endMs": 6900 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "The", "startMs": 7600, "endMs": 7700 }, { "text": "Cane", "startMs": 7700, "endMs": 7900 },
+        { "text": "Corso", "startMs": 7900, "endMs": 8200 }, { "text": "comes", "startMs": 8200, "endMs": 8450 },
+        { "text": "from", "startMs": 8450, "endMs": 8600 }, { "text": "Italy,", "startMs": 8600, "endMs": 9300 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "bred", "startMs": 9600, "endMs": 9850 }, { "text": "to", "startMs": 9850, "endMs": 9950 },
+        { "text": "guard", "startMs": 9950, "endMs": 10250 }, { "text": "farms.", "startMs": 10250, "endMs": 11000 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Height", "startMs": 13100, "endMs": 13350 }, { "text": "at", "startMs": 13350, "endMs": 13450 },
+        { "text": "the", "startMs": 13450, "endMs": 13550 }, { "text": "shoulder:", "startMs": 13550, "endMs": 13950 },
+        { "text": "Rottweiler,", "startMs": 14000, "endMs": 14400 }, { "text": "64", "startMs": 14450, "endMs": 14650 },
+        { "text": "cm.", "startMs": 14650, "endMs": 14900 }, { "text": "Cane", "startMs": 15000, "endMs": 15150 },
+        { "text": "Corso,", "startMs": 15150, "endMs": 15400 }, { "text": "68", "startMs": 15450, "endMs": 15650 },
+        { "text": "cm.", "startMs": 15650, "endMs": 15850 }, { "text": "A", "startMs": 15950, "endMs": 16000 },
+        { "text": "human", "startMs": 16000, "endMs": 16200 }, { "text": "is", "startMs": 16200, "endMs": 16300 },
+        { "text": "175", "startMs": 16300, "endMs": 16650 }, { "text": "cm.", "startMs": 16650, "endMs": 16950 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Weight:", "startMs": 17100, "endMs": 17500 }, { "text": "50", "startMs": 17600, "endMs": 17850 },
+        { "text": "kg", "startMs": 17850, "endMs": 18100 }, { "text": "against", "startMs": 18200, "endMs": 18550 },
+        { "text": "54", "startMs": 18600, "endMs": 18850 }, { "text": "kg.", "startMs": 18850, "endMs": 19300 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Round", "startMs": 19600, "endMs": 19850 }, { "text": "1", "startMs": 19850, "endMs": 20050 },
+        { "text": "goes", "startMs": 20100, "endMs": 20300 }, { "text": "to", "startMs": 20300, "endMs": 20400 },
+        { "text": "the", "startMs": 20400, "endMs": 20500 }, { "text": "Cane", "startMs": 20500, "endMs": 20750 },
+        { "text": "Corso.", "startMs": 20750, "endMs": 21500 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Bite", "startMs": 22800, "endMs": 23000 }, { "text": "force:", "startMs": 23000, "endMs": 23400 },
+        { "text": "328", "startMs": 23500, "endMs": 24000 }, { "text": "PSI", "startMs": 24000, "endMs": 24300 },
+        { "text": "for", "startMs": 24400, "endMs": 24500 }, { "text": "the", "startMs": 24500, "endMs": 24600 },
+        { "text": "Rottweiler,", "startMs": 24600, "endMs": 25000 }, { "text": "700", "startMs": 25100, "endMs": 25500 },
+        { "text": "PSI", "startMs": 25500, "endMs": 25750 }, { "text": "for", "startMs": 25800, "endMs": 25900 },
+        { "text": "the", "startMs": 25900, "endMs": 26000 }, { "text": "Cane", "startMs": 26050, "endMs": 26250 },
+        { "text": "Corso.", "startMs": 26250, "endMs": 26700 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Round", "startMs": 26800, "endMs": 27000 }, { "text": "2:", "startMs": 27000, "endMs": 27250 },
+        { "text": "Cane", "startMs": 27300, "endMs": 27550, "emphasis": "emphasis" }, { "text": "Corso.", "startMs": 27550, "endMs": 27900, "emphasis": "emphasis" } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Trainability.", "startMs": 29100, "endMs": 29800 }, { "text": "The", "startMs": 29900, "endMs": 30000 },
+        { "text": "Rottweiler", "startMs": 30000, "endMs": 30400 }, { "text": "is", "startMs": 30400, "endMs": 30500 },
+        { "text": "eager", "startMs": 30500, "endMs": 30850 }, { "text": "and", "startMs": 30850, "endMs": 30950 },
+        { "text": "steady.", "startMs": 30950, "endMs": 31500 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Round", "startMs": 31800, "endMs": 32050 }, { "text": "3:", "startMs": 32050, "endMs": 32350 },
+        { "text": "Rottweiler.", "startMs": 32400, "endMs": 33100, "emphasis": "emphasis" } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "Good", "startMs": 33600, "endMs": 33800 }, { "text": "for:", "startMs": 33800, "endMs": 34050 },
+        { "text": "experienced", "startMs": 34100, "endMs": 34600 }, { "text": "owners,", "startMs": 34600, "endMs": 34900 },
+        { "text": "big", "startMs": 35000, "endMs": 35200 }, { "text": "yards.", "startMs": 35200, "endMs": 35500 },
+        { "text": "Not", "startMs": 35600, "endMs": 35800 }, { "text": "for:", "startMs": 35800, "endMs": 36000 },
+        { "text": "first-time", "startMs": 36050, "endMs": 36450 }, { "text": "owners,", "startMs": 36450, "endMs": 36650 },
+        { "text": "small", "startMs": 36700, "endMs": 36850 }, { "text": "apartments.", "startMs": 36850, "endMs": 37000 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "On", "startMs": 37100, "endMs": 37200 }, { "text": "my", "startMs": 37200, "endMs": 37350 },
+        { "text": "guard", "startMs": 37350, "endMs": 37600 }, { "text": "dog", "startMs": 37600, "endMs": 37800 },
+        { "text": "tier", "startMs": 37800, "endMs": 38000 }, { "text": "list,", "startMs": 38000, "endMs": 38300 },
+        { "text": "both", "startMs": 38400, "endMs": 38600 }, { "text": "land", "startMs": 38600, "endMs": 38800 },
+        { "text": "in", "startMs": 38800, "endMs": 38900 }, { "text": "S", "startMs": 38900, "endMs": 39100 },
+        { "text": "tier,", "startMs": 39100, "endMs": 39350 }, { "text": "above", "startMs": 39400, "endMs": 39600 },
+        { "text": "A", "startMs": 39600, "endMs": 39700 }, { "text": "and", "startMs": 39700, "endMs": 39800 },
+        { "text": "B.", "startMs": 39800, "endMs": 40000 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "#2:", "startMs": 40100, "endMs": 40500 }, { "text": "the", "startMs": 40550, "endMs": 40650 },
+        { "text": "Rottweiler.", "startMs": 40650, "endMs": 41400 } ] },
+      { "speaker": "NARRATOR", "words": [
+        { "text": "#1:", "startMs": 42100, "endMs": 42600 }, { "text": "the", "startMs": 42650, "endMs": 42750 },
+        { "text": "Cane", "startMs": 42750, "endMs": 43050, "emphasis": "big" }, { "text": "Corso.", "startMs": 43050, "endMs": 43600, "emphasis": "big" } ] }
+    ]
+  }
+}

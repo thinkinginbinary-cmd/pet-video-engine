@@ -1,0 +1,93 @@
+/**
+ * The breed documentary video as data: beats, the narration caption track and
+ * sound cues. The planner's output contract for breed-doc (Prompt 7) and what the
+ * renderer reads. Reuses talking-dog components where the guide says so.
+ */
+import { z } from "zod";
+import { bigTypeSchema } from "../../talking-dog/components/big_type/schema";
+import { cartoonDogSchema } from "../../talking-dog/components/cartoon_dog/schema";
+import { chapterCardSchema } from "../../talking-dog/components/chapter_card/schema";
+import { freezeFrameSchema } from "../../talking-dog/components/freeze_frame/schema";
+import { iconSceneSchema } from "../../talking-dog/components/icon_scene/schema";
+import { popCaptionSchema } from "../../talking-dog/components/pop_caption/schema";
+import { povCutawaySchema } from "../../talking-dog/components/pov_cutaway/schema";
+import { redCircleSchema } from "../../talking-dog/components/red_circle/schema";
+import { MAX_CLIP_SECONDS } from "../../talking-dog/components/shared/shot";
+import { breedCardSchema } from "../components/breed_card/schema";
+import { breedClipSchema, photoMotionSchema } from "../components/breed_clip/BreedClip";
+import { checklistCardSchema } from "../components/checklist_card/schema";
+import { finalBoardSchema } from "../components/final_board/schema";
+import { originMapSchema } from "../components/origin_map/schema";
+import { rankRevealSchema } from "../components/rank_reveal/schema";
+import { sizeCompareSchema } from "../components/size_compare/schema";
+import { statBarsSchema } from "../components/stat_bars/schema";
+import { tierBoardSchema } from "../components/tier_board/schema";
+import { versusSplitSchema } from "../components/versus_split/schema";
+
+export const VIDEO_FPS = 30;
+
+export const docVisualSchema = z.discriminatedUnion("component", [
+  breedClipSchema.extend({ component: z.literal("breed_clip") }),
+  photoMotionSchema.extend({ component: z.literal("photo_motion") }),
+  breedCardSchema.extend({ component: z.literal("breed_card") }),
+  statBarsSchema.extend({ component: z.literal("stat_bars") }),
+  versusSplitSchema.extend({ component: z.literal("versus_split") }),
+  rankRevealSchema.extend({ component: z.literal("rank_reveal") }),
+  tierBoardSchema.extend({ component: z.literal("tier_board") }),
+  originMapSchema.extend({ component: z.literal("origin_map") }),
+  sizeCompareSchema.extend({ component: z.literal("size_compare") }),
+  checklistCardSchema.extend({ component: z.literal("checklist_card") }),
+  finalBoardSchema.extend({ component: z.literal("final_board") }),
+  // Reused from talking-dog (BUILD_GUIDE section 13).
+  chapterCardSchema.extend({ component: z.literal("chapter_card") }),
+  bigTypeSchema.extend({ component: z.literal("big_type") }),
+  iconSceneSchema.extend({ component: z.literal("icon_scene") }),
+  cartoonDogSchema.extend({ component: z.literal("cartoon_dog") }),
+  freezeFrameSchema.extend({ component: z.literal("freeze_frame") }),
+  povCutawaySchema.extend({ component: z.literal("pov_cutaway") }),
+]);
+
+export const docOverlaySchema = z.discriminatedUnion("component", [
+  redCircleSchema.extend({ component: z.literal("red_circle") }),
+]);
+
+export const docSfxCueSchema = z.object({
+  name: z.string().min(1),
+  atFrame: z.number().int().nonnegative(),
+  volumeDb: z.number().max(0).optional(),
+});
+
+/** True if anything in the visual plays a downloaded clip (a "shot"). */
+const showsClip = (v: unknown): boolean => {
+  if (Array.isArray(v)) return v.some(showsClip);
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if (o.shot && typeof o.shot === "object") return true;
+    return Object.keys(o).some((k) => showsClip(o[k]));
+  }
+  return false;
+};
+
+export const docBeatSchema = z
+  .object({
+    id: z.string().min(1),
+    durationInFrames: z.number().int().positive(),
+    visual: docVisualSchema,
+    overlays: z.array(docOverlaySchema).optional(),
+    sfx: z.array(docSfxCueSchema).optional(),
+    note: z.string().optional(),
+  })
+  .refine((b) => !showsClip(b.visual) || b.durationInFrames <= MAX_CLIP_SECONDS * VIDEO_FPS, {
+    message: `A beat that shows a clip may be at most ${MAX_CLIP_SECONDS} s (CLAUDE.md)`,
+  });
+
+export const breedDocVideoSchema = z.object({
+  fixtureLabel: z.boolean(),
+  beats: z.array(docBeatSchema),
+  captions: popCaptionSchema,
+  sfxFiles: z.record(z.string(), z.string()),
+  popSfx: z.enum(["all", "emphasis", "hook_only"]).optional(),
+});
+
+export type DocBeat = z.infer<typeof docBeatSchema>;
+export type BreedDocVideoProps = z.infer<typeof breedDocVideoSchema>;

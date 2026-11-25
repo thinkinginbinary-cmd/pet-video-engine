@@ -35,7 +35,61 @@ const PAW_TRAIL = [
 const overshoot = Easing.bezier(0.34, 1.56, 0.64, 1);
 const snapOut = Easing.bezier(0.5, 0, 0.75, 0);
 
-export const ChapterCard: React.FC<ChapterCardProps> = ({ title }) => {
+/** Documentary style: dark card, an accent line wipes across, the title rises into place. */
+const DocChapterCard: React.FC<{ title: string; accent: string }> = ({ title, accent }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const out = interpolate(frame, [durationInFrames - 4, durationInFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#0B0C10", justifyContent: "center", alignItems: "center", opacity: out }}>
+      <div
+        style={{
+          position: "absolute",
+          top: "58%",
+          left: "50%",
+          height: 10,
+          translate: "-50% 0",
+          backgroundColor: accent,
+          width: interpolate(frame, [0, 8], [0, 900], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          }),
+        }}
+      />
+      <div
+        style={{
+          fontFamily: fonts.display.family,
+          fontWeight: fonts.display.weight,
+          fontSize: 120,
+          lineHeight: 1,
+          color: "#F4F4F6",
+          textTransform: "uppercase",
+          textAlign: "center",
+          padding: "0 120px",
+          translate: interpolate(frame, [2, 9], ["0px 40px", "0px 0px"], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          }),
+          opacity: interpolate(frame, [2, 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        {title}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const ChapterCard: React.FC<ChapterCardProps> = ({ title, style, accent }) => {
+  if (style === "doc") return <DocChapterCard title={title} accent={accent ?? palette.emphasisYellow} />;
+  return <ComicChapterCard title={title} />;
+};
+
+const ComicChapterCard: React.FC<{ title: string }> = ({ title }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
 

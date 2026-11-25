@@ -5,6 +5,8 @@ import { PopCaption } from "./packs/talking-dog/components/pop_caption/PopCaptio
 import { popCaptionSchema } from "./packs/talking-dog/components/pop_caption/schema";
 import { fixtureCaptions, fixtureChapterCard } from "./packs/talking-dog/test/fixture";
 import { ThemeTest, themeTestSchema } from "./packs/talking-dog/test/ThemeTest";
+import { BreedDocVideo, calculateBreedDocMetadata } from "./packs/breed-doc/video/BreedDocVideo";
+import { type BreedDocVideoProps, breedDocVideoSchema } from "./packs/breed-doc/video/schema";
 import { DogVideo, calculateDogVideoMetadata } from "./packs/talking-dog/video/DogVideo";
 import { type DogVideoProps, dogVideoSchema } from "./packs/talking-dog/video/schema";
 
@@ -28,8 +30,36 @@ const placeholderVideo: DogVideoProps = {
   sfxFiles: {},
 };
 
+// Placeholder until real props are passed with --props (tools/render/prepare.py writes them).
+const placeholderBreedDoc: BreedDocVideoProps = {
+  fixtureLabel: true,
+  beats: [
+    {
+      id: "b1",
+      durationInFrames: 45,
+      visual: { component: "origin_map", countryCode: "DE", countryName: "Germany", accent: "#E8A33D" },
+    },
+  ],
+  captions: { lines: [] },
+  sfxFiles: {},
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+    <Folder name="breed-doc">
+      <Composition
+        id="BreedDocVideo"
+        component={BreedDocVideo}
+        schema={breedDocVideoSchema}
+        defaultProps={placeholderBreedDoc}
+        calculateMetadata={calculateBreedDocMetadata}
+        durationInFrames={45}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    </Folder>
     <Folder name="talking-dog">
       <Composition
         id="DogVideo"
@@ -73,5 +103,6 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
     </Folder>
+    </>
   );
 };

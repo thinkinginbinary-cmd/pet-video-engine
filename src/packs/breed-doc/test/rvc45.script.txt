@@ -1,0 +1,17 @@
+# TEST FIXTURE - made-up 45-second script, no real voiceover. EVERY NUMBER IS MADE UP for testing, not real data.
+# Every on-screen word comes from this file. A comparison of traits, never a fight.
+NARRATOR: Two guardians. One question. **Rottweiler** vs **Cane Corso**.
+NARRATOR: The Rottweiler comes from Germany. A cattle dog turned guardian.
+NARRATOR: The Cane Corso comes from Italy, bred to guard farms.
+# CHAPTER: Round 1: Size
+NARRATOR: Height at the shoulder: Rottweiler, 64 cm. Cane Corso, 68 cm. A human is 175 cm. [SOURCE: made-up test number]
+NARRATOR: Weight: 50 kg against 54 kg. [SOURCE: made-up test number]
+NARRATOR: Round 1 goes to the Cane Corso.
+# CHAPTER: Round 2: Bite force
+NARRATOR: Bite force: 328 PSI for the Rottweiler, 700 PSI for the Cane Corso. [SOURCE: made-up test number]
+NARRATOR: Round 2: *Cane Corso*.
+# CHAPTER: Round 3: Training
+NARRATOR: Trainability. The Rottweiler is eager and steady. Round 3: *Rottweiler*.
+NARRATOR: Good for: experienced owners, big yards. Not for: first-time owners, small apartments.
+NARRATOR: On my guard dog tier list, both land in S tier, above A and B.
+NARRATOR: #2: the Rottweiler. #1: the **Cane Corso**.

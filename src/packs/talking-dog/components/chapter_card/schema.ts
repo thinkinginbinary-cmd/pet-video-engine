@@ -15,6 +15,10 @@ import { z } from "zod";
 export const chapterCardSchema = z.object({
   /** Chapter title exactly as written after "# CHAPTER:" in the script. */
   title: z.string().min(1),
+  /** comic = yellow card with paw prints (talking-dog); doc = dark cinematic card with an accent line (breed-doc). */
+  style: z.enum(["comic", "doc"]).optional(),
+  /** Accent colour for the doc style. */
+  accent: z.string().optional(),
 });
 
 export type ChapterCardProps = z.infer<typeof chapterCardSchema>;

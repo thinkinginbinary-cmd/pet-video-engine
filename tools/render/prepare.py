@@ -10,6 +10,12 @@ The plan is ordinary render props plus references that only this step resolves:
   {"$head":   {"id": SHOT}}                   -> [x, y] head point at the mask frame (0..1)
   {"$pov":    {"key": POV}}                   -> best checked stock shot for that POV; if there is none, the
                                                  beat's "fallback" visual is used and listed under "Missing shots"
+  {"$groupMedia": {"group": G, "prefer": "video"|"photo"|"any", "tags": [...]}}
+                                              -> {"kind": "video", "shot": ...} or {"kind": "photo", "still": ..., "head": [x, y]}
+                                                 from shots whose library field plan["groupField"] equals G (shots of
+                                                 that group that passed its check). None found: the slot is left empty.
+  A visual whose "media" is a $groupMedia and whose component is in plan["mediaVisuals"] becomes the
+  plan's video or photo component, or its "fallback" when the group has nothing.
 Rules checked here (CLAUDE.md): every on-screen word appears in the script; every clip segment is at most
 5 s; every used clip has a creator credit (export blocked otherwise); taken-down sources are never used.
 The engine knows nothing about the niche: words, components and file names come from the plan.
@@ -59,6 +65,10 @@ class Prep:
         self.used_sources: dict[str, dict] = {}
         self.missing: list[str] = []
         self.notes: list[str] = []
+        self.used_shots: set[str] = set()
+        self.group_field: str | None = None
+        self.media_visuals: dict[str, dict] = {}
+        self.current_beat = ""
 
     # ------------------------------------------------------------ library
     def meta(self, shot_id: str) -> dict:
@@ -71,6 +81,11 @@ class Prep:
             raise PlanError(f"shot {shot_id} cannot be used: {why}")
         self.used_sources[src["source_id"]] = src
         return m
+
+    def photo_file(self, m: dict) -> Path:
+        if self.profile == "draft" and (PROXIES / f"{m['shot_id']}.jpg").exists():
+            return PROXIES / f"{m['shot_id']}.jpg"
+        return CLIPS / m["source_id"] / "shots" / m["files"]["image"]
 
     def clip_file(self, m: dict) -> Path:
         shot_dir = CLIPS / m["source_id"] / "shots"
@@ -151,6 +166,38 @@ class Prep:
         best = max(cands, key=lambda m: m.get("pov_scores", {}).get(key, 0))
         return self.shot({"id": best["shot_id"], "in": ref.get("in", 0.0)}, min(beat_frames, int(best["duration"] * FPS)))
 
+    def group_media(self, ref: dict, beat_frames: int) -> dict | None:
+        """Best unused shot of a group (e.g. one breed) that passed that group's check. Never another group."""
+        if not self.group_field:
+            raise PlanError("the plan uses $groupMedia but has no 'groupField'")
+        group, prefer, tags = ref["group"], ref.get("prefer", "any"), ref.get("tags") or []
+        need = min(beat_frames / FPS, MAX_CLIP_SECONDS)
+        pool = [m for m in self.catalog.values() if m.get(self.group_field) == group and m["kind"] == "subject"
+                and not m.get("duplicate_of") and m["shot_id"] not in self.used_shots]
+
+        def score(m):
+            t = max([m["tags"].get(x, 0) for x in tags] or [0])
+            return t + 0.3 * ((m.get("breed_check") or {}).get("score", 0))
+
+        # A beat longer than 5 s may not show a clip at all (CLAUDE.md), so it can only take photos.
+        videos = [] if beat_frames > MAX_CLIP_SECONDS * FPS else sorted(
+            [m for m in pool if m.get("media", "video") == "video" and m["duration"] + 0.05 >= need], key=score, reverse=True)
+        photos = sorted([m for m in pool if m.get("media") == "photo"], key=score, reverse=True)
+        order = {"video": videos + photos, "photo": photos + videos, "any": sorted(videos + photos, key=score, reverse=True)}[prefer]
+        if not order:
+            return None
+        m = order[0]
+        self.used_shots.add(m["shot_id"])
+        if m.get("media") == "photo":
+            self.meta(m["shot_id"])
+            rows = (m.get("track") or {}).get("frames") or [[0.5, 0.35]]
+            return {"kind": "photo",
+                    "still": {"src": self.copy(self.photo_file(m), "photos", f"{m['shot_id']}.jpg"),
+                              "width": m["width"], "height": m["height"]},
+                    "head": [round(rows[0][0], 4), round(rows[0][1], 4)]}
+        start = max(0.0, (m["duration"] - need) / 2)
+        return {"kind": "video", "shot": self.shot({"id": m["shot_id"], "in": round(start, 2)}, int(round(need * FPS)))}
+
     # ------------------------------------------------------------ walking the plan
     def resolve(self, v, beat_frames: int):
         if isinstance(v, list):
@@ -165,14 +212,41 @@ class Prep:
             return self.cutout(v["$cutout"])
         if "$head" in v:
             return self.head(v["$head"])
-        return {k: self.resolve(x, beat_frames) for k, x in v.items()}
+        if "$groupMedia" in v:
+            got = self.group_media(v["$groupMedia"], beat_frames)
+            if got is None:
+                self.missing.append(f"{self.current_beat}: no checked shot of '{v['$groupMedia']['group']}' left; slot shown without footage")
+            return got
+        out = {k: self.resolve(x, beat_frames) for k, x in v.items()}
+        return {k: x for k, x in out.items() if x is not None}
 
     def beat(self, b: dict) -> dict:
         b = dict(b)
+        self.current_beat = b["id"]
         n = b["durationInFrames"]
         v = b["visual"]
         if v["component"] in CLIP_VISUALS and n > MAX_CLIP_SECONDS * FPS:
             raise PlanError(f"{b['id']}: {v['component']} beat is {n / FPS:.2f} s; clip segments are at most 5 s")
+        mv = self.media_visuals.get(v["component"])
+        if mv and isinstance(v.get("media"), dict) and "$groupMedia" in v["media"]:
+            ref = v["media"]["$groupMedia"]
+            got = self.group_media(ref, n)
+            rest = {k: x for k, x in v.items() if k not in ("media", "fallback", "component")}
+            if got and got["kind"] == "video":
+                v = {"component": mv["video"], **rest, "shot": got["shot"]}
+            elif got:
+                v = {"component": mv["photo"], **{k: x for k, x in rest.items() if k != "punchAtFrame"},
+                     "still": got["still"], "head": got["head"]}
+                self.notes.append(f"{b['id']}: no clip of '{ref['group']}' long enough, used a photo with motion")
+            else:
+                if not v.get("fallback"):
+                    raise PlanError(f"{b['id']}: no checked shot of '{ref['group']}' and no fallback")
+                self.missing.append(f"{b['id']}: no checked shot of '{ref['group']}' left, used {v['fallback']['component']}")
+                v = v["fallback"]
+            b["visual"] = self.resolve(v, n)
+            if "overlays" in b:
+                b["overlays"] = self.resolve(b["overlays"], n)
+            return b
         shot = v.get("shot")
         if isinstance(shot, dict) and "$pov" in shot:
             got = self.pov(shot["$pov"], n)
@@ -219,8 +293,14 @@ def _head_on_screen(visual: dict, frame: int):
     return None
 
 
-def place_captions(beats: list[dict], captions: dict) -> None:
-    """Puts each caption line beside the head (never over the eyes or mouth), unless the plan placed it."""
+def place_captions(beats: list[dict], captions: dict, mode: str = "beside_head") -> None:
+    """Puts each caption line beside the head (never over the eyes or mouth), unless the plan placed it.
+    mode "bottom": documentary subtitles in the lower band (components keep that band clear)."""
+    if mode == "bottom":
+        for line in captions["lines"]:
+            line.setdefault("anchor", {"x": 0.5, "y": 0.875})
+            line.setdefault("maxWidth", 0.8)
+        return
     starts, f = [], 0
     for b in beats:
         starts.append(f)
@@ -258,7 +338,8 @@ def script_words(script: str) -> set[str]:
     for line in script.splitlines():
         if line.lstrip().startswith("# ") and "CHAPTER:" not in line:
             continue  # comments
-        line = re.sub(r"\[[^\]]*\]", " ", line)  # cues are never shown
+        sources = " ".join(re.findall(r"\[(SOURCE:[^\]]*)\]", line, flags=re.I))  # source notes are shown
+        line = re.sub(r"\[[^\]]*\]", " ", line) + " " + sources  # other cues are never shown
         line = re.sub(r"^\s*(#\s*CHAPTER:|[A-Z][A-Z ]*:)", " ", line)  # speaker tags
         out.update(_tokens(line))
     return out
@@ -286,8 +367,28 @@ def on_screen_text(props: dict) -> list[str]:
             for x in v:
                 walk(x)
 
+    def walk_fields(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in TEXT_KEYS:
+                    if isinstance(x, str):
+                        texts.append(x)
+                    elif isinstance(x, list):
+                        texts.extend(i for i in x if isinstance(i, str))
+                walk_fields(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk_fields(x)
+
     walk(props["beats"])
+    # Only what is drawn: visuals and overlays (not sound cue names or notes).
+    walk_fields([[b["visual"], b.get("overlays", [])] for b in props["beats"]])
     return texts
+
+
+# Fields whose text is drawn on screen (all components). Must all come from the script.
+TEXT_KEYS = {"text", "title", "label", "name", "display", "heading", "items", "chips", "countryName", "breedName",
+             "vsText", "source", "words"}
 
 
 def main(argv=None):
@@ -304,6 +405,8 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     prep = Prep(a.project, a.profile)
+    prep.group_field = plan.get("groupField")
+    prep.media_visuals = plan.get("mediaVisuals", {})
     try:
         beats = [prep.beat(b) for b in plan["beats"]]
     except PlanError as e:
@@ -319,7 +422,7 @@ def main(argv=None):
             print(f"warning: sound '{name}' is not in library/sfx; it will be silent")
 
     captions = json.loads(json.dumps(plan["captions"]))
-    place_captions(beats, captions)
+    place_captions(beats, captions, plan.get("captionPlacement", "beside_head"))
     props = {"fixtureLabel": bool(plan.get("fixtureLabel")), "popSfx": plan.get("popSfx", "all"),
              "beats": beats, "captions": captions, "sfxFiles": sfx_files}
 
@@ -343,6 +446,11 @@ def main(argv=None):
     for b in beats:
         ov = ", ".join(o["component"] + (f" ({o['kind']})" if "kind" in o else "") for o in b.get("overlays", []))
         report.append(f"| {b['id']} | {b['visual']['component']} | {b['durationInFrames'] / FPS:.2f} | {ov} | {b.get('note', '')} |")
+    numbers = sorted({t for t in on_screen_text(props) if re.search(r"\d", t)})
+    notes = re.findall(r"\[SOURCE:\s*([^\]]*)\]", script, flags=re.I)
+    report += ["", "## Numbers on screen (please double-check each one)", ""]
+    report += [f"- {n}" for n in numbers] or ["- none"]
+    report += ["", "Sources given in the script: " + ("; ".join(dict.fromkeys(notes)) if notes else "none")]
     report += ["", "## Missing shots (fallbacks used)", ""] + ([f"- {m}" for m in prep.missing] or ["- none"])
     report += ["", "## Notes", ""] + ([f"- {n}" for n in prep.notes] or ["- none"])
     report += ["", "## Credits", "", "```", credits, "```"]
