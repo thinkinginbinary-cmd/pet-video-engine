@@ -23,7 +23,7 @@ The owner is not a developer. Build only what the current prompt asks, explain r
 - **Takedown on request.** A creator or URL in takedowns.json is never used again, and "remove source" re-renders affected projects without it.
 - **Watermarks are never removed, blurred or cropped out.** A clip with a watermark or burned-in text is skipped, not cleaned.
 - **Never log in to any platform and never use cookies** (no owner's account, no throwaway account, no browser cookies, no cookie files). Public posts only; a post that needs a login is skipped and listed in the report.
-- **Never bypass bot checks.** Honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, stop that source, and report it.
+- **Never bypass bot checks.** Honest user agent, paced requests. If a platform blocks, stop that platform for the run and use the manual inbox. Exception, YouTube: a bot check pauses YouTube for 30 minutes (saved in `cache/platform_pauses.json`) while every other source keeps running; YouTube is used again after that (a second bot check in the same run stops it until the next run). Never work around a bot check, Cloudflare challenge or "sign in to confirm you're not a bot" message: log it, pause or stop that source, and report it. Waiting is the only response.
 - **The right breed, the right numbers.** In breed videos a clip is used only after the breed check confirms the breed the line names; never show a different breed, even as a fallback. Every number on screen (bite force, weight, lifespan, scores) must appear in the script, and the report lists every bite-force figure for the owner to double-check.
 - **Comparisons, never fights.** Versus videos compare traits. No dog-fight, attack or injury footage, ever.
 - **Animal welfare and safety:** never use or plan anything that shows a dog hurt, scared, sick, in danger or eating something toxic, even as a joke. "Villain arc" jokes are fine; real harm is not.
@@ -64,8 +64,8 @@ Bracketed cues are visual or sound instructions and are never spoken. The parser
 | Renderer | Remotion, TypeScript, pnpm | Official Remotion agent skills installed for Claude Code |
 | Schemas | Zod | Each component's schema is its prop schema and the planner's output contract |
 | Alignment | Python 3.10+, faster-whisper | small.en for timing; medium.en if captions drift. Captions depend on this, so check sync carefully |
-| YouTube search | Official YouTube Data API v3 (free key) | Supports a Creative Commons filter |
-| Downloads | yt-dlp | Public YouTube, Instagram, TikTok and Pinterest posts; segment-only where possible; never logs in, never uses cookies; posts that need a login are skipped |
+| YouTube search | Official YouTube Data API v3 (free key) | A main source: all licenses; Creative Commons wins only when quality is equal. Downloads paced to about 1 a minute, at most 60 a run, preview then segment-only |
+| Downloads | yt-dlp (updated before every run) | Public YouTube, Instagram, TikTok, Pinterest, Reddit, Dailymotion and Facebook posts; segment-only where possible; never logs in, never uses cookies; posts that need a login are skipped |
 | Clip tagging | OpenCLIP or SigLIP on CPU | Tags each shot by action (yawn, head tilt, side-eye, lying down, running) and filters thumbnails |
 | Same-dog matching | CLIP image embeddings, clustered | Groups shots by individual dog for single-dog mode; also removes duplicate clips |
 | Dog detection and masks | torchvision Mask R-CNN (BSD license, has a "dog" class) | Dog box per frame for tracking pins and caption avoidance; one mask per freeze-frame. Avoid Ultralytics YOLO models: AGPL license |
@@ -76,7 +76,7 @@ Bracketed cues are visual or sound instructions and are never spoken. The parser
 | Stock and archives | Pexels API, Pixabay API, Wikimedia Commons, Internet Archive | POV cutaways and filler |
 | SFX | Freesound API (filter to CC0), Pixabay sound effects | License recorded per sound |
 | Music | YouTube Audio Library (manual download into the inbox), Pixabay music | Never commercial chart music |
-| Breed second check | Gemini API (free tier) | After the local CLIP checks, in many_dogs mode: confirms the breed, welfare (no aggression, injury, distress), no on-screen text, real footage, and tags. Paced, daily cap, answers cached in cache/gemini; falls back to a lighter model when one is busy |
-| Instagram, TikTok, Pinterest search | Serper API (Google search results) | site: queries per tag and per creator; cached; per-video query budget |
+| Breed second check | Gemini API (free tier), Flash-Lite models only (the main model is kept for style research) | After the local CLIP checks, in many_dogs mode: confirms the breed, welfare (no aggression, injury, distress), no on-screen text, real footage, and tags. Paced, daily cap, answers cached in cache/gemini; falls back to a lighter model when one is busy |
+| Instagram, TikTok, Pinterest, Reddit, Dailymotion, Facebook search | Serper API (Google search results) | site: queries per tag and per creator (Reddit: the breed's subreddits from the pack); cached; per-video query budget |
 
 Keys are never printed or logged. Keys live in `.env` (SERPER_API_KEY, YOUTUBE_API_KEY, PEXELS_API_KEY, PIXABAY_API_KEY, FREESOUND_API_KEY, GEMINI_API_KEY), which is always gitignored. Restrict the YouTube key in Google Cloud to the YouTube Data API only. Python environments live in `align/.venv` and `tools/.venv`, rebuilt from requirements files, never committed.

@@ -49,6 +49,9 @@ class Run:
         self.sources: list[str] = p.get("sources", [])
         self.main_dog_handles = p.get("main_dog_handles", [])
         self.no_retry = {x["url"] for x in self.skipped}
+        # YouTube is never stopped across runs: after a bot check it is paused for a fixed time
+        # (pauses.py) and a later run uses it again.
+        self.stopped.pop("youtube", None)
         if p:
             self.log(f"Resuming run '{run_id}': {len(self.sources)} sources already downloaded")
 
@@ -134,7 +137,7 @@ def fetch(c: dict, run: Run, never: NeverUse, *, kind: str = "subject", pov_key:
             web.download_file(c["extra"]["file_url"], path, gap=s.request_gap_seconds)
             info = {}
         else:
-            max_sec = 120 if platform == "vimeo" else (180 if platform in ("youtube", "other") else None)
+            max_sec = 120 if platform == "vimeo" else (180 if platform in ("youtube", "other", "reddit", "dailymotion", "facebook") else None)
             path, info = download.download_post(c["url"], d, max_seconds=max_sec)
         run.consecutive_fail[platform] = 0
     except BotCheck as e:

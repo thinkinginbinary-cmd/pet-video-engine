@@ -45,12 +45,14 @@
     "rottweiler": {
       "name": "Rottweiler",
       "query": "rottweiler",
+      "subreddits": ["Rottweiler"],
       "commons": { "categories": ["Category:Rottweilers"], "search": "rottweiler" },
       "prompts": ["a photo of a Rottweiler, a black dog with tan markings"]
     },
     "cane_corso": {
       "name": "Cane Corso",
       "query": "cane corso",
+      "subreddits": ["CaneCorso"],
       "commons": { "categories": ["Category:Cane Corso"], "search": "cane corso" },
       "prompts": ["a photo of a Cane Corso, a large Italian mastiff"]
     }
@@ -88,7 +90,10 @@
   "serper": {
     "platforms": {
       "instagram": "site:instagram.com/reel {subject} {query}",
-      "pinterest": "site:pinterest.com {subject} {query} video"
+      "pinterest": "site:pinterest.com {subject} {query} video",
+      "reddit": "site:reddit.com/r/{subreddit} {query} video",
+      "dailymotion": "site:dailymotion.com/video {subject} {query}",
+      "facebook": "site:facebook.com {subject} {query} video"
     },
     "creatorQueries": {
       "instagram": "site:instagram.com/{handle} {query}"

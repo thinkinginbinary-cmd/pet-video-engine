@@ -4,8 +4,8 @@ Rules (CLAUDE.md): public posts only. Never log in to any platform and never use
 cookies (no account, no browser cookies, no cookie files). A post that needs a
 login is skipped (LoginRequired) and listed in the report. Honest user agent,
 paced requests. A bot check / captcha / "sign in
-to confirm you're not a bot" stops that platform for the rest of the run;
-we never work around it.
+to confirm you're not a bot" stops that platform (YouTube: a 30-minute pause, pauses.py)
+while every other source keeps running; we never work around it.
 """
 from __future__ import annotations
 
@@ -57,6 +57,19 @@ def _run(args: list[str], timeout: int = 600) -> tuple[int, str, str]:
            *args]
     p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     return p.returncode, p.stdout, p.stderr
+
+
+def update_ytdlp(log) -> str:
+    """Updates yt-dlp before a run (sites change often; an old yt-dlp fails or looks unusual).
+    pip's cache follows PIP_CACHE_DIR (D:/dev-cache). Returns the version in use."""
+    p = subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "--quiet", "--disable-pip-version-check", "yt-dlp"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    v = subprocess.run([sys.executable, "-m", "yt_dlp", "--version"], capture_output=True, text=True, timeout=60).stdout.strip()
+    if p.returncode != 0:
+        log(f"  yt-dlp update failed (using {v or 'the installed version'}): {p.stderr.strip()[-200:]}")
+    else:
+        log(f"  yt-dlp is up to date: {v}")
+    return v
 
 
 def _classify(stderr: str) -> Exception:

@@ -62,8 +62,11 @@ def main(argv=None):
     fb.add_argument("breeds", nargs="+", help="breed keys from the pack, e.g. rottweiler cane_corso")
     fb.add_argument("--run", required=True)
     fb.add_argument("--target", type=int, default=12, help="good shots wanted per breed (guide: 8 to 15)")
-    fb.add_argument("--lanes", nargs="+", default=["wikimedia", "stock", "serper"], choices=["wikimedia", "stock", "serper"])
-    fb.add_argument("--max-downloads", type=int, default=30, help="per breed")
+    fb.add_argument("--lanes", nargs="+", default=["wikimedia", "stock", "serper", "youtube"],
+                    choices=["wikimedia", "stock", "serper", "youtube"],
+                    help="serper = Instagram, Pinterest, Reddit, Dailymotion, Facebook via Google results; "
+                         "youtube = official API search, paced (1 a minute, max 60 a run)")
+    fb.add_argument("--max-downloads", type=int, default=30, help="per breed, all sources except YouTube (YouTube: max 60 a run)")
 
     r = sub.add_parser("report", help="rebuild contact sheets, picks and credits for a run")
     r.add_argument("--run", required=True)

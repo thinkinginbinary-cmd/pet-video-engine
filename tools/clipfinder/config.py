@@ -66,6 +66,12 @@ class Settings:
     preview_max_seconds: int = 240
     request_gap_seconds: float = 1.5  # pacing between calls to one host
     download_gap_seconds: float = 3.0  # pacing between downloads
+    # YouTube as a main source (owner, 2026-11-25): about 1 download a minute, at most 60 per run;
+    # a bot check pauses YouTube for 30 minutes while every other source keeps running.
+    youtube_gap_seconds: float = 60.0
+    youtube_max_downloads: int = 60
+    youtube_pause_minutes: float = 30.0
+    youtube_segments_per_video: int = 3
 
 
 def load_env() -> dict[str, str]:

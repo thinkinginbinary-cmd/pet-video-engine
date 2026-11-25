@@ -6,7 +6,8 @@ from __future__ import annotations
 from collections import defaultdict
 
 PLATFORM_NAME = {"wikimedia": "Wikimedia Commons", "tiktok": "TikTok", "instagram": "Instagram", "pinterest": "Pinterest", "youtube": "YouTube",
-                 "vimeo": "Vimeo", "pixabay": "Pixabay", "coverr": "Coverr", "other": "Web"}
+                 "vimeo": "Vimeo", "pixabay": "Pixabay", "coverr": "Coverr", "reddit": "Reddit", "dailymotion": "Dailymotion",
+                 "facebook": "Facebook", "other": "Web"}
 
 
 class MissingCredit(Exception):
@@ -30,7 +31,8 @@ def build_credits(sources: list[dict], title: str = "") -> str:
         lines.append("Dog clips:")
         for (platform, handle), recs in sorted(footage, key=lambda kv: (-len(kv[1]), kv[0][1].lower())):
             name = recs[0].get("creator_name")
-            who = f"@{handle.lstrip('@')}" if platform in ("tiktok", "instagram", "pinterest") else handle
+            who = (f"@{handle.lstrip('@')}" if platform in ("tiktok", "instagram", "pinterest")
+                   else f"u/{handle.removeprefix('u/')}" if platform == "reddit" else handle)
             if name and name.lower() != handle.lower().lstrip("@"):
                 who += f" ({name})"
             lic = {r.get("license") for r in recs if r.get("license")}

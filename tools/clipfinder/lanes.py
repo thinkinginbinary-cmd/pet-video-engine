@@ -17,6 +17,9 @@ INSTA = re.compile(r"instagram\.com/(?:([\w.]+)/)?(?:reel|reels|p)/([\w\-]+)", r
 PIN = re.compile(r"pinterest\.[a-z.]+/pin/(?:[\w\-]*--)?(\d+)", re.I)
 YT = re.compile(r"(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)([\w\-]{11})", re.I)
 VIMEO = re.compile(r"vimeo\.com/(?:video/)?(\d+)", re.I)
+REDDIT = re.compile(r"reddit\.com/r/([\w]+)/comments/([a-z0-9]+)", re.I)
+DAILY = re.compile(r"(?:dailymotion\.com/video/|dai\.ly/)([a-z0-9]+)", re.I)
+FB = re.compile(r"facebook\.com/(?:(?:[\w.\-]+)/videos/(?:[\w.\-]+/)?(\d+)|watch/?\?v=(\d+)|reel/(\d+))", re.I)
 
 
 def parse_post_url(url: str, title: str = "", snippet: str = "") -> dict | None:
@@ -38,6 +41,15 @@ def parse_post_url(url: str, title: str = "", snippet: str = "") -> dict | None:
     if m := YT.search(url):
         return {"platform": "youtube", "platform_id": m.group(1), "handle": None,
                 "url": f"https://www.youtube.com/watch?v={m.group(1)}"}
+    if m := REDDIT.search(url):
+        return {"platform": "reddit", "platform_id": m.group(2), "handle": None, "subreddit": m.group(1),
+                "url": f"https://www.reddit.com/r/{m.group(1)}/comments/{m.group(2)}/"}
+    if m := DAILY.search(url):
+        return {"platform": "dailymotion", "platform_id": m.group(1), "handle": None,
+                "url": f"https://www.dailymotion.com/video/{m.group(1)}"}
+    if m := FB.search(url):
+        vid = next(g for g in m.groups() if g)
+        return {"platform": "facebook", "platform_id": vid, "handle": None, "url": url.split("&")[0]}
     if m := VIMEO.search(url):
         return {"platform": "vimeo", "platform_id": m.group(1), "handle": None, "url": f"https://vimeo.com/{m.group(1)}"}
     return None
@@ -62,11 +74,18 @@ def serper_query(q: str, env: dict, run, page: int = 1) -> list[dict]:
     return data.get("organic", []) + data.get("videos", [])
 
 
-def serper_round1(pack: dict, subject: str, env: dict, run) -> list[dict]:
+def serper_round1(pack: dict, subject: str, env: dict, run, subreddits: list[str] | None = None) -> list[dict]:
+    """One Google search per tag and platform template. A template with {subreddit} runs once per
+    subreddit in `subreddits` (breed subreddits); with none given, that platform is skipped."""
     out = []
     for tag, tv in pack["tags"].items():
+        queries = []
         for platform, tmpl in pack["serper"]["platforms"].items():
-            q = tmpl.format(subject=subject, query=tv["query"])
+            if "{subreddit}" in tmpl:
+                queries += [(platform, tmpl.format(subject=subject, query=tv["query"], subreddit=r)) for r in subreddits or []]
+            else:
+                queries.append((platform, tmpl.format(subject=subject, query=tv["query"])))
+        for platform, q in queries:
             try:
                 hits = serper_query(q, env, run)
             except SerperBudget as e:
