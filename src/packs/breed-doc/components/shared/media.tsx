@@ -1,9 +1,12 @@
 /**
  * Breed media: a checked clip or photo of one breed, filling a box ("cover"),
  * keeping the dog's head in view, with a slow push and handheld drift so it is
- * never static. Filled in before rendering by tools/render/prepare.py; only
- * shots that passed the breed check for that breed are ever used.
- * No media = an accent-coloured panel (never a different breed).
+ * never static, and the pack's one colour grade so every source looks like the
+ * same film. Filled in before rendering by tools/render/prepare.py; only shots
+ * that passed the breed check for that breed are ever used.
+ *
+ * No media: a dark graded plate with the breed's name set huge and faint (never a
+ * different breed). Photos get 2.5D motion (Photo25D).
  */
 import { Video } from "@remotion/media";
 import React from "react";
@@ -11,7 +14,8 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { z } from "zod";
 import { smoothNoise } from "../../../talking-dog/components/shared/camera";
 import { shotSchema, stillSchema, trackRow } from "../../../talking-dog/components/shared/shot";
-import { doc } from "../../theme";
+import { doc, GRADE_FILTER, labelStyle, textShadow, titleStyle } from "../../theme";
+import { WipeIn } from "./motion";
 
 export const breedMediaSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("video"), shot: shotSchema }),
@@ -38,101 +42,177 @@ const focusOf = (m: BreedMedia): [number, number] => {
   return r ? [r[0], r[1]] : [0.5, 0.4];
 };
 
+/** Split-tone and black lift over graded footage: cool shadows, warm highlights, blacks never crushed. */
+export const GradeLayers: React.FC = () => (
+  <>
+    <AbsoluteFill style={{ backgroundColor: "#1E3A44", mixBlendMode: "soft-light", opacity: 0.38, pointerEvents: "none" }} />
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(180deg, rgba(232,190,140,0.10) 0%, rgba(232,190,140,0.04) 60%, rgba(0,0,0,0) 100%)",
+        mixBlendMode: "overlay",
+        pointerEvents: "none",
+      }}
+    />
+    <AbsoluteFill style={{ backgroundColor: "#121417", mixBlendMode: "lighten", pointerEvents: "none" }} />
+  </>
+);
+
+/** The fallback when a breed has no checked clip or photo: a graded dark plate with the name set huge and faint. */
+export const NamePlate: React.FC<{ name?: string; accent: string; w: number; h: number }> = ({ name, accent, w, h }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const x = interpolate(frame, [0, 6 * fps], [0, -60]);
+  const size = Math.min(h * 0.5, (w * 0.82) / Math.max(4, (name ?? "").length * 0.46));
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: doc.bg }}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 90% 70% at 30% 35%, ${accent}26 0%, rgba(0,0,0,0) 60%), linear-gradient(180deg, #15171B 0%, ${doc.ink} 100%)`,
+        }}
+      />
+      {name ? (
+        <div
+          style={{
+            position: "absolute",
+            left: w * 0.12 + x,
+            top: h * 0.32,
+            translate: "0 -50%",
+            ...titleStyle(size, "transparent"),
+            WebkitTextStroke: `2px ${doc.text}1F`,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {name}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 export const CoverMedia: React.FC<{
   media?: BreedMedia;
   w: number;
   h: number;
   accent: string;
+  /** Breed name for the no-media plate. */
+  name?: string;
   /** Push-in over the beat (default 1.0 -> 1.08). */
   push?: [number, number];
   durationInFrames?: number;
+  /** Extra filter after the grade (blur, dimming, greyscale). */
   filter?: string;
   seed?: string;
-}> = ({ media, w, h, accent, push, durationInFrames, filter, seed }) => {
+  /** Where the head should sit in the box, as fractions (default centre, upper part). */
+  aim?: [number, number];
+}> = ({ media, w, h, accent, name, push, durationInFrames, filter, seed, aim }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  if (!media) {
-    return (
-      <AbsoluteFill
-        style={{
-          background: `linear-gradient(135deg, ${accent}55, ${doc.panel} 60%), repeating-linear-gradient(45deg, ${accent}22 0 18px, transparent 18px 36px)`,
-        }}
-      />
-    );
+  if (!media) return <NamePlate name={name} accent={accent} w={w} h={h} />;
+  if (media.kind === "photo") {
+    return <Photo25D still={media.still} head={media.head} w={w} h={h} durationInFrames={durationInFrames ?? 4 * fps} filter={filter} />;
   }
-  const sw = media.kind === "video" ? media.shot.width : media.still.width;
-  const sh = media.kind === "video" ? media.shot.height : media.still.height;
+  const sw = media.shot.width;
+  const sh = media.shot.height;
   const [fx, fy] = focusOf(media);
+  const [ax, ay] = aim ?? [0.5, 0.42];
   const [p0, p1] = push ?? [1.0, 1.08];
-  const z = interpolate(frame, [0, durationInFrames ?? 4 * fps], [p0, p1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const z = interpolate(frame, [0, durationInFrames ?? 4 * fps], [p0, p1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const s = Math.max(w / sw, h / sh) * z;
   const dw = sw * s;
   const dh = sh * s;
-  // Keep the head near the box's centre (upper third for the y), without showing an edge.
-  const left = Math.min(0, Math.max(w - dw, w / 2 - fx * dw));
-  const top = Math.min(0, Math.max(h - dh, h * 0.42 - fy * dh));
+  // Keep the head near the aim point, without showing an edge.
+  const left = Math.min(0, Math.max(w - dw, w * ax - fx * dw));
+  const top = Math.min(0, Math.max(h - dh, h * ay - fy * dh));
   const t = frame / fps;
-  const key = seed ?? (media.kind === "video" ? media.shot.src : media.still.src);
+  const key = seed ?? media.shot.src;
   const jx = 4 * smoothNoise(key, 1, t);
   const jy = 4 * smoothNoise(key, 2, t);
-  const style: React.CSSProperties = {
-    position: "absolute",
-    left: left + jx - 6,
-    top: top + jy - 6,
-    width: dw + 12,
-    height: dh + 12,
-    objectFit: "fill",
-    filter,
-  };
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000" }}>
-      {media.kind === "video" ? (
-        <Video src={staticFile(media.shot.src)} trimBefore={Math.round(media.shot.startSec * fps)} muted style={style} />
-      ) : (
-        <Img src={staticFile(media.still.src)} style={style} />
-      )}
+      <Video
+        src={staticFile(media.shot.src)}
+        trimBefore={Math.round(media.shot.startSec * fps)}
+        muted
+        style={{
+          position: "absolute",
+          left: left + jx - 6,
+          top: top + jy - 6,
+          width: dw + 12,
+          height: dh + 12,
+          objectFit: "fill",
+          filter: [GRADE_FILTER, filter].filter(Boolean).join(" "),
+        }}
+      />
+      <GradeLayers />
     </AbsoluteFill>
   );
 };
 
-/** The pack's documentary grade, laid over footage: a little contrast and a soft vignette. */
-export const DocGrade: React.FC = () => (
+/**
+ * 2.5D photo motion: the photo split into two depth layers. Far: the whole photo,
+ * softened, moving little. Near: the sharp region around the dog's head (feathered
+ * mask), pushing in and travelling more. The difference reads as parallax, so a
+ * still photo feels like a camera move.
+ */
+export const Photo25D: React.FC<{
+  still: z.infer<typeof stillSchema>;
+  head: [number, number];
+  w: number;
+  h: number;
+  durationInFrames: number;
+  filter?: string;
+}> = ({ still, head, w, h, durationInFrames, filter }) => {
+  const frame = useCurrentFrame();
+  const k = interpolate(frame, [0, durationInFrames], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const base = Math.max(w / still.width, h / still.height);
+  const layer = (scale: number, shiftX: number, extra: React.CSSProperties): React.CSSProperties => {
+    const dw = still.width * base * scale;
+    const dh = still.height * base * scale;
+    const left = Math.min(0, Math.max(w - dw, w * 0.5 - head[0] * dw)) + shiftX;
+    const top = Math.min(0, Math.max(h - dh, h * 0.44 - head[1] * dh));
+    return { position: "absolute", left, top, width: dw, height: dh, objectFit: "fill", ...extra };
+  };
+  const g = [GRADE_FILTER, filter].filter(Boolean).join(" ");
+  const mask = `radial-gradient(ellipse 34% 46% at ${head[0] * 100}% ${head[1] * 100 + 6}%, #000 55%, transparent 100%)`;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000", perspective: 1800 }}>
+      <Img src={staticFile(still.src)} style={layer(1.1 + 0.03 * k, 18 - 36 * k, { filter: `${g} blur(3px) brightness(0.9)` })} />
+      <Img
+        src={staticFile(still.src)}
+        style={layer(1.12 + 0.1 * k, 34 - 80 * k, { filter: g, WebkitMaskImage: mask, maskImage: mask, transform: `rotateY(${1.5 - 3 * k}deg)` })}
+      />
+      <GradeLayers />
+    </AbsoluteFill>
+  );
+};
+
+/** A soft bottom and top scrim so type reads over footage (neutral, not a colour wash). */
+export const DocGrade: React.FC<{ top?: number; bottom?: number }> = ({ top = 0.45, bottom = 0.6 }) => (
   <AbsoluteFill
     style={{
-      background: "radial-gradient(ellipse 75% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)",
       pointerEvents: "none",
+      background: `linear-gradient(180deg, rgba(0,0,0,${top}) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 58%, rgba(0,0,0,${bottom}) 100%)`,
     }}
   />
 );
 
-/** Small corner tag naming the breed on screen, in its accent colour. */
-export const BreedTag: React.FC<{ name: string; accent: string; side?: "left" | "right" }> = ({ name, accent, side }) => {
-  const frame = useCurrentFrame();
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: 54,
-        [side === "right" ? "right" : "left"]: 60,
-        display: "flex",
-        alignItems: "center",
-        gap: 14,
-        padding: "10px 22px 10px 16px",
-        backgroundColor: "rgba(10,11,15,0.78)",
-        borderLeft: `8px solid ${accent}`,
-        fontFamily: "Poppins",
-        fontWeight: 900,
-        fontSize: 40,
-        color: doc.text,
-        textTransform: "uppercase",
-        translate: `${interpolate(frame, [0, 6], [side === "right" ? 40 : -40, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px 0`,
-        opacity: interpolate(frame, [0, 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-      }}
-    >
-      {name}
-    </div>
-  );
-};
+/** Lower-left tag naming the breed on screen: accent rule, then the name wipes on. */
+export const BreedTag: React.FC<{ name: string; accent: string; side?: "left" | "right" }> = ({ name, accent, side }) => (
+  <div
+    style={{
+      position: "absolute",
+      bottom: 92,
+      [side === "right" ? "right" : "left"]: 96,
+      display: "flex",
+      alignItems: "center",
+      gap: 18,
+    }}
+  >
+    <WipeIn at={2}>
+      <div style={{ width: 6, height: 44, backgroundColor: accent }} />
+    </WipeIn>
+    <WipeIn at={5}>
+      <div style={{ ...labelStyle(30, doc.text), letterSpacing: "0.22em", textShadow }}>{name}</div>
+    </WipeIn>
+  </div>
+);

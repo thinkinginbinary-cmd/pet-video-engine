@@ -1,89 +1,86 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { doc, labelStyle, titleStyle } from "../../theme";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { doc, labelStyle, textShadow, titleStyle } from "../../theme";
 import { type BreedRef, CoverMedia, DocGrade } from "../shared/media";
+import { drift, EASE, LineReveal, MoBlur, prog, Rule, splitLines, TrackIn, WipeIn } from "../shared/motion";
 import type { VersusSplitProps } from "./schema";
 
-const SLANT = 140;
-const ease = Easing.bezier(0.16, 1, 0.3, 1);
+const SLANT = 120;
+const ENTER = 16;
 
-const Tick: React.FC<{ size: number; color: string }> = ({ size, color }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <circle cx={50} cy={50} r={46} fill={color} stroke="#0B0C10" strokeWidth={6} />
-    <path d="M 28 52 L 44 68 L 74 34" fill="none" stroke="#0B0C10" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
+/**
+ * Choreography: the two halves travel in from their own sides out of depth (0-16, motion-blurred
+ * while fast) -> the seam draws top to bottom (6) -> "vs" closes in from wide tracking (9)
+ * -> names rise, left then right (12 / 15) -> round title wipes on with its hairlines (18).
+ * Round result at result.atFrame: the other half drains to grey and dims, the winner's
+ * accent rule extends and its new score mark draws in.
+ */
 const Half: React.FC<{
   side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; resultK: number; durationInFrames: number;
 }> = ({ side, breed, ticks, won, lost, resultK, durationInFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const half = width / 2;
-  const clip = side === "left"
+  const L = side === "left";
+  const clip = L
     ? `polygon(0 0, ${half + SLANT / 2}px 0, ${half - SLANT / 2}px ${height}px, 0 ${height}px)`
     : `polygon(${half + SLANT / 2}px 0, ${width}px 0, ${width}px ${height}px, ${half - SLANT / 2}px ${height}px)`;
-  const enter = interpolate(frame, [0, 8], [side === "left" ? -width * 0.15 : width * 0.15, 0], {
-    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease,
-  });
-  const boxLeft = side === "left" ? 0 : half - SLANT / 2;
+  const x = (f: number) => (1 - prog(f, 0, ENTER, EASE.depth)) * (L ? -1 : 1) * width * 0.16;
+  const boxLeft = L ? 0 : half - SLANT / 2;
   const boxW = half + SLANT / 2;
+  const [tx, ty] = drift(breed.name, frame, fps, 1);
+  const nameAt = L ? 12 : 15;
+  const ruleW = 120 + (won ? 140 * resultK : 0);
   return (
-    <AbsoluteFill style={{ clipPath: clip, translate: `${enter}px 0` }}>
-      <div style={{ position: "absolute", left: boxLeft, top: 0, width: boxW, height }}>
-        <CoverMedia
-          media={breed.media}
-          w={boxW}
-          h={height}
-          accent={breed.accent}
-          durationInFrames={durationInFrames}
-          filter={lost ? `grayscale(${resultK}) brightness(${1 - 0.45 * resultK})` : undefined}
-        />
-        <DocGrade />
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(10,11,15,0.85) 0%, rgba(10,11,15,0) 32%)` }} />
-      </div>
+    <AbsoluteFill style={{ clipPath: clip }}>
+      <MoBlur vx={x(frame) - x(frame - 1)} style={{ position: "absolute", left: boxLeft, top: 0, width: boxW, height, translate: `${x(frame)}px 0` }}>
+        <div style={{ position: "absolute", inset: 0 }}>
+          <CoverMedia
+            media={breed.media}
+            name={breed.name}
+            w={boxW}
+            h={height}
+            accent={breed.accent}
+            durationInFrames={durationInFrames}
+            aim={[L ? 0.46 : 0.56, 0.4]}
+            filter={lost ? `grayscale(${0.85 * resultK}) brightness(${1 - 0.4 * resultK})` : undefined}
+          />
+          <DocGrade top={0.55} bottom={0.75} />
+        </div>
+      </MoBlur>
       <div
         style={{
           position: "absolute",
-          top: 160,
-          [side === "left" ? "left" : "right"]: 90,
+          bottom: 104 + ty,
+          [L ? "left" : "right"]: 100 - (L ? -tx : tx),
           display: "flex",
           flexDirection: "column",
-          alignItems: side === "left" ? "flex-start" : "flex-end",
-          gap: 14,
+          alignItems: L ? "flex-start" : "flex-end",
+          gap: 22,
+          opacity: lost ? 1 - 0.35 * resultK : 1,
         }}
       >
-        <div style={{ width: 110, height: 10, backgroundColor: breed.accent }} />
-        <div style={titleStyle(breed.name.length > 10 ? 84 : 100)}>{breed.name}</div>
-        <div style={{ display: "flex", gap: 10 }}>
+        <LineReveal
+          lines={splitLines(breed.name, 11)}
+          at={nameAt}
+          align={L ? "left" : "right"}
+          style={{ ...titleStyle(breed.name.length > 9 ? 118 : 132), textShadow }}
+        />
+        <div style={{ display: "flex", flexDirection: L ? "row" : "row-reverse", alignItems: "center", gap: 18 }}>
+          <Rule at={nameAt + 6} width={ruleW} height={6} color={breed.accent} style={{ transformOrigin: L ? "0 50%" : "100% 50%" }} />
+          {/* Rounds won, as marks (no digits, so no number appears that the script doesn't say). */}
           {Array.from({ length: ticks + (won ? 1 : 0) }).map((_, i) => (
-            <div
+            <Rule
               key={i}
-              style={{
-                width: 30,
-                height: 30,
-                borderRadius: "50%",
-                backgroundColor: breed.accent,
-                scale: String(won && i === ticks ? interpolate(resultK, [0, 0.6, 1], [0, 1.4, 1]) : 1),
-              }}
+              at={i === ticks ? 999999 : nameAt + 10 + i * 3}
+              width={34}
+              height={6}
+              color={doc.text}
+              style={i === ticks ? { scale: `${resultK} 1`, transformOrigin: L ? "0 50%" : "100% 50%" } : { transformOrigin: L ? "0 50%" : "100% 50%" }}
             />
           ))}
         </div>
       </div>
-      {won ? (
-        <div
-          style={{
-            position: "absolute",
-            left: side === "left" ? half / 2 - 110 : half + half / 2 - 110,
-            top: height / 2 - 80,
-            scale: String(interpolate(resultK, [0, 0.6, 1], [0.2, 1.25, 1])),
-            opacity: resultK > 0 ? 1 : 0,
-            filter: `drop-shadow(0 0 40px ${breed.accent})`,
-          }}
-        >
-          <Tick size={220} color={breed.accent} />
-        </div>
-      ) : null}
     </AbsoluteFill>
   );
 };
@@ -94,59 +91,32 @@ export const VersusSplit: React.FC<VersusSplitProps & { durationInFrames: number
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const [sl, sr] = scoreBefore ?? [0, 0];
-  const resultK = result
-    ? interpolate(frame, [result.atFrame, result.atFrame + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
-    : 0;
+  const resultK = result ? prog(frame, result.atFrame, 12, EASE.reveal) : 0;
   const winL = result?.winner === "left" && resultK > 0;
   const winR = result?.winner === "right" && resultK > 0;
+  const seam = prog(frame, 6, 14, EASE.reveal);
+  const x1 = width / 2 + SLANT / 2;
+  const x2 = width / 2 - SLANT / 2;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: doc.bg }}>
+    <AbsoluteFill style={{ backgroundColor: doc.ink }}>
       <Half side="left" breed={left} ticks={sl} won={winL} lost={winR} resultK={resultK} durationInFrames={durationInFrames} />
       <Half side="right" breed={right} ticks={sr} won={winR} lost={winL} resultK={resultK} durationInFrames={durationInFrames} />
-      {/* The dividing line. */}
-      <svg width={width} height={height} style={{ position: "absolute" }}>
-        <line x1={width / 2 + SLANT / 2} y1={0} x2={width / 2 - SLANT / 2} y2={height} stroke="#0B0C10" strokeWidth={22} />
-        <line x1={width / 2 + SLANT / 2} y1={0} x2={width / 2 - SLANT / 2} y2={height} stroke={doc.text} strokeWidth={6} />
+      {/* The seam: a dark gap with a fine light edge, drawn top to bottom. */}
+      <svg width={width} height={height} style={{ position: "absolute", filter: "drop-shadow(0 0 14px rgba(0,0,0,0.6))" }}>
+        <line x1={x1} y1={0} x2={interpolate(seam, [0, 1], [x1, x2])} y2={height * seam} stroke={doc.ink} strokeWidth={14} />
+        <line x1={x1} y1={0} x2={interpolate(seam, [0, 1], [x1, x2])} y2={height * seam} stroke={doc.text} strokeOpacity={0.85} strokeWidth={2} />
       </svg>
-      {/* VS badge. */}
-      <div
-        style={{
-          position: "absolute",
-          left: width / 2 - 95,
-          top: height / 2 - 95,
-          width: 190,
-          height: 190,
-          borderRadius: "50%",
-          backgroundColor: "#0B0C10",
-          border: `8px solid ${doc.text}`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          ...titleStyle(84),
-          scale: String(interpolate(frame, [4, 8, 10], [0, 1.2, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })),
-          rotate: `${interpolate(frame, [4, 10], [-30, -6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg`,
-        }}
-      >
-        {vsText ?? "vs"}
+      <div style={{ position: "absolute", left: width / 2, top: height / 2, translate: "-50% -50%" }}>
+        <TrackIn at={9} style={{ ...titleStyle(124), textShadow }}>{vsText ?? "vs"}</TrackIn>
       </div>
       {title ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 40,
-            left: "50%",
-            translate: "-50% 0",
-            padding: "14px 40px",
-            backgroundColor: "rgba(10,11,15,0.88)",
-            border: `3px solid ${doc.panelLine}`,
-            borderRadius: 10,
-            ...labelStyle(44, doc.text),
-            textTransform: "uppercase",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {title}
+        <div style={{ position: "absolute", top: 84, left: 0, width, display: "flex", justifyContent: "center", alignItems: "center", gap: 26 }}>
+          <Rule at={20} width={90} height={1} color={doc.text} style={{ transformOrigin: "100% 50%", opacity: 0.6 }} />
+          <WipeIn at={18}>
+            <div style={{ ...labelStyle(28, doc.text), textShadow }}>{title}</div>
+          </WipeIn>
+          <Rule at={20} width={90} height={1} color={doc.text} style={{ opacity: 0.6 }} />
         </div>
       ) : null}
     </AbsoluteFill>

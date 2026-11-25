@@ -5,10 +5,8 @@
  */
 import { z } from "zod";
 import { bigTypeSchema } from "../../talking-dog/components/big_type/schema";
-import { cartoonDogSchema } from "../../talking-dog/components/cartoon_dog/schema";
 import { chapterCardSchema } from "../../talking-dog/components/chapter_card/schema";
 import { freezeFrameSchema } from "../../talking-dog/components/freeze_frame/schema";
-import { iconSceneSchema } from "../../talking-dog/components/icon_scene/schema";
 import { popCaptionSchema } from "../../talking-dog/components/pop_caption/schema";
 import { povCutawaySchema } from "../../talking-dog/components/pov_cutaway/schema";
 import { redCircleSchema } from "../../talking-dog/components/red_circle/schema";
@@ -22,6 +20,7 @@ import { rankRevealSchema } from "../components/rank_reveal/schema";
 import { sizeCompareSchema } from "../components/size_compare/schema";
 import { statBarsSchema } from "../components/stat_bars/schema";
 import { tierBoardSchema } from "../components/tier_board/schema";
+import { typePlateSchema } from "../components/type_plate/schema";
 import { versusSplitSchema } from "../components/versus_split/schema";
 
 export const VIDEO_FPS = 30;
@@ -38,11 +37,12 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   sizeCompareSchema.extend({ component: z.literal("size_compare") }),
   checklistCardSchema.extend({ component: z.literal("checklist_card") }),
   finalBoardSchema.extend({ component: z.literal("final_board") }),
-  // Reused from talking-dog (BUILD_GUIDE section 13).
+  // Cinematic fallback: bold type over blurred footage of the breed.
+  typePlateSchema.extend({ component: z.literal("type_plate") }),
+  // Reused from talking-dog (BUILD_GUIDE section 13). cartoon_dog and icon_scene are not used in
+  // breed-doc: fallbacks are photo_motion (2.5D photo) or type_plate (type over blurred footage).
   chapterCardSchema.extend({ component: z.literal("chapter_card") }),
   bigTypeSchema.extend({ component: z.literal("big_type") }),
-  iconSceneSchema.extend({ component: z.literal("icon_scene") }),
-  cartoonDogSchema.extend({ component: z.literal("cartoon_dog") }),
   freezeFrameSchema.extend({ component: z.literal("freeze_frame") }),
   povCutawaySchema.extend({ component: z.literal("pov_cutaway") }),
 ]);

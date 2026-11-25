@@ -11,81 +11,81 @@
     {
       "id": "b01-versus-hook", "note": "Two guardians. One question. Rottweiler vs Cane Corso.", "durationInFrames": 90,
       "visual": { "component": "versus_split", "vsText": "vs",
-        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } },
-        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } } }
+        "left":  { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } },
+        "right": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } } } }
     },
     {
       "id": "b02-map-germany", "note": "The Rottweiler comes from Germany.", "durationInFrames": 60,
-      "visual": { "component": "origin_map", "countryCode": "DE", "countryName": "Germany", "breedName": "Rottweiler", "accent": "#E8A33D", "zoomFrames": 22 }
+      "visual": { "component": "origin_map", "countryCode": "DE", "countryName": "Germany", "breedName": "Rottweiler", "accent": "#C98A3E", "zoomFrames": 22 }
     },
     {
       "id": "b03-card-rottweiler", "note": "A cattle dog turned guardian.", "durationInFrames": 75,
       "visual": { "component": "breed_card",
-        "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile", "walking"] } } },
+        "breed": { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile", "walking"] } } },
         "country": { "code": "DE", "name": "Germany" },
         "rows": [{ "label": "Height", "display": "64 cm" }, { "label": "Weight", "display": "50 kg" }],
         "chips": ["Cattle dog", "Guardian"] }
     },
     {
       "id": "b04-map-italy", "note": "The Cane Corso comes from Italy,", "durationInFrames": 60,
-      "visual": { "component": "origin_map", "countryCode": "IT", "countryName": "Italy", "breedName": "Cane Corso", "accent": "#4C8DFF", "zoomFrames": 22 }
+      "visual": { "component": "origin_map", "countryCode": "IT", "countryName": "Italy", "breedName": "Cane Corso", "accent": "#7C9CB8", "zoomFrames": 22 }
     },
     {
       "id": "b05-card-cane-corso", "note": "bred to guard farms.", "durationInFrames": 75,
       "visual": { "component": "breed_card",
-        "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "guarding_alert"] } } },
+        "breed": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "guarding_alert"] } } },
         "country": { "code": "IT", "name": "Italy" },
         "rows": [{ "label": "Height", "display": "68 cm" }, { "label": "Weight", "display": "54 kg" }],
         "chips": ["Guard farms"] }
     },
     { "id": "b06-chapter-size", "note": "# CHAPTER: Round 1: Size", "durationInFrames": 30,
-      "visual": { "component": "chapter_card", "title": "Round 1: Size", "style": "doc", "accent": "#FFC93C" } },
+      "visual": { "component": "chapter_card", "title": "Round 1: Size", "style": "doc", "accent": "#D4B06A" } },
     {
       "id": "b07-size", "note": "Height at the shoulder... A human is 175 cm.", "durationInFrames": 120,
       "visual": { "component": "size_compare", "figures": [
-        { "kind": "dog", "name": "Rottweiler", "heightCm": 64, "display": "64 cm", "accent": "#E8A33D" },
-        { "kind": "dog", "name": "Cane Corso", "heightCm": 68, "display": "68 cm", "accent": "#4C8DFF" },
+        { "kind": "dog", "name": "Rottweiler", "heightCm": 64, "display": "64 cm", "accent": "#C98A3E" },
+        { "kind": "dog", "name": "Cane Corso", "heightCm": 68, "display": "68 cm", "accent": "#7C9CB8" },
         { "kind": "human", "name": "human", "heightCm": 175, "display": "175 cm", "accent": "#6B7280" } ] }
     },
     {
       "id": "b08-weight", "note": "Weight: 50 kg against 54 kg.", "durationInFrames": 75,
       "visual": { "component": "stat_bars", "title": "Weight", "source": "made-up test number", "rows": [
-        { "name": "Rottweiler", "value": 50, "display": "50 kg", "accent": "#E8A33D" },
-        { "name": "Cane Corso", "value": 54, "display": "54 kg", "accent": "#4C8DFF" } ] }
+        { "name": "Rottweiler", "value": 50, "display": "50 kg", "accent": "#C98A3E" },
+        { "name": "Cane Corso", "value": 54, "display": "54 kg", "accent": "#7C9CB8" } ] }
     },
     {
       "id": "b09-round1", "note": "Round 1 goes to the Cane Corso.", "durationInFrames": 66,
       "visual": { "component": "versus_split", "vsText": "vs", "title": "Round 1: Size", "result": { "winner": "right", "atFrame": 30 }, "scoreBefore": [0, 0],
-        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile"] } } },
-        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile"] } } } }
+        "left":  { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["standing_profile"] } } },
+        "right": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile"] } } } }
     },
     { "id": "b10-chapter-bite", "note": "# CHAPTER: Round 2: Bite force", "durationInFrames": 30,
-      "visual": { "component": "chapter_card", "title": "Round 2: Bite force", "style": "doc", "accent": "#FFC93C" } },
+      "visual": { "component": "chapter_card", "title": "Round 2: Bite force", "style": "doc", "accent": "#D4B06A" } },
     {
       "id": "b11-bite", "note": "Bite force: 328 PSI ... 700 PSI", "durationInFrames": 105,
       "visual": { "component": "stat_bars", "title": "Bite force", "source": "made-up test number", "rows": [
-        { "name": "Rottweiler", "value": 328, "display": "328 PSI", "accent": "#E8A33D" },
-        { "name": "Cane Corso", "value": 700, "display": "700 PSI", "accent": "#4C8DFF" } ] }
+        { "name": "Rottweiler", "value": 328, "display": "328 PSI", "accent": "#C98A3E" },
+        { "name": "Cane Corso", "value": 700, "display": "700 PSI", "accent": "#7C9CB8" } ] }
     },
     {
       "id": "b12-cane-corso-clip", "note": "Round 2: *Cane Corso*.", "durationInFrames": 54,
-      "visual": { "component": "breed_clip", "punchAtFrame": 33, "breed": { "name": "Cane Corso", "accent": "#4C8DFF" },
+      "visual": { "component": "breed_clip", "punchAtFrame": 33, "breed": { "name": "Cane Corso", "accent": "#7C9CB8" },
         "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["close_up_face", "guarding_alert"] } },
-        "fallback": { "component": "breed_card", "breed": { "name": "Cane Corso", "accent": "#4C8DFF" } } }
+        "fallback": { "component": "breed_card", "breed": { "name": "Cane Corso", "accent": "#7C9CB8" } } }
     },
     { "id": "b13-chapter-training", "note": "# CHAPTER: Round 3: Training", "durationInFrames": 30,
-      "visual": { "component": "chapter_card", "title": "Round 3: Training", "style": "doc", "accent": "#FFC93C" } },
+      "visual": { "component": "chapter_card", "title": "Round 3: Training", "style": "doc", "accent": "#D4B06A" } },
     {
       "id": "b14-rottweiler-clip", "note": "Trainability. The Rottweiler is eager and steady.", "durationInFrames": 81,
-      "visual": { "component": "breed_clip", "breed": { "name": "Rottweiler", "accent": "#E8A33D" },
+      "visual": { "component": "breed_clip", "breed": { "name": "Rottweiler", "accent": "#C98A3E" },
         "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["training", "sitting", "walking"] } },
-        "fallback": { "component": "breed_card", "breed": { "name": "Rottweiler", "accent": "#E8A33D" } } }
+        "fallback": { "component": "breed_card", "breed": { "name": "Rottweiler", "accent": "#C98A3E" } } }
     },
     {
       "id": "b15-round3", "note": "Round 3: *Rottweiler*.", "durationInFrames": 54,
       "visual": { "component": "versus_split", "vsText": "vs", "title": "Round 3: Training", "result": { "winner": "left", "atFrame": 21 }, "scoreBefore": [0, 2],
-        "left":  { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["training", "sitting"] } } },
-        "right": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["sitting", "walking"] } } } }
+        "left":  { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["training", "sitting"] } } },
+        "right": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["sitting", "walking"] } } } }
     },
     {
       "id": "b16-checklist", "note": "Good for... Not for...", "durationInFrames": 105,
@@ -96,26 +96,26 @@
     {
       "id": "b17-tiers", "note": "On my guard dog tier list, both land in S tier, above A and B.", "durationInFrames": 90,
       "visual": { "component": "tier_board", "title": "Guard dog tier list",
-        "tiers": [{ "label": "S", "color": "#FF5D73" }, { "label": "A", "color": "#FFC93C" }, { "label": "B", "color": "#3DDC84" }],
+        "tiers": [{ "label": "S", "color": "#FF5D73" }, { "label": "A", "color": "#D4B06A" }, { "label": "B", "color": "#3DDC84" }],
         "entries": [
-          { "tier": "S", "atFrame": 57, "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "photo", "tags": ["close_up_face"] } } } },
-          { "tier": "S", "atFrame": 63, "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "photo", "tags": ["close_up_face"] } } } } ] }
+          { "tier": "S", "atFrame": 57, "breed": { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "photo", "tags": ["close_up_face"] } } } },
+          { "tier": "S", "atFrame": 63, "breed": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "photo", "tags": ["close_up_face"] } } } } ] }
     },
     {
       "id": "b18-rank2", "note": "#2: the Rottweiler.", "durationInFrames": 60,
       "visual": { "component": "rank_reveal", "display": "#2", "revealAtFrame": 19,
-        "breed": { "name": "Rottweiler", "accent": "#E8A33D", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
+        "breed": { "name": "Rottweiler", "accent": "#C98A3E", "media": { "$groupMedia": { "group": "rottweiler", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
     },
     {
       "id": "b19-rank1", "note": "#1: the **Cane Corso**.", "durationInFrames": 75,
       "visual": { "component": "rank_reveal", "display": "#1", "revealAtFrame": 22,
-        "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
+        "breed": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["guarding_alert", "running"] } } } }
     },
     {
       "id": "b20-final", "note": "(final board)", "durationInFrames": 75,
       "visual": { "component": "final_board", "entries": [
-        { "display": "#1", "breed": { "name": "Cane Corso", "accent": "#4C8DFF", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "walking"] } } } },
-        { "display": "#2", "breed": { "name": "Rottweiler", "accent": "#E8A33D" } } ] }
+        { "display": "#1", "breed": { "name": "Cane Corso", "accent": "#7C9CB8", "media": { "$groupMedia": { "group": "cane_corso", "prefer": "video", "tags": ["standing_profile", "walking"] } } } },
+        { "display": "#2", "breed": { "name": "Rottweiler", "accent": "#C98A3E" } } ] }
     }
   ],
   "captions": {

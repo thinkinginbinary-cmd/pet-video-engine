@@ -25,3 +25,6 @@ __pycache__/
 
 # Render media copied in by tools/render/prepare.py (rebuilt any time)
 public/media/
+
+# Example videos and reference clips shipped with the motion skills (large; reinstall with npx skills)
+.claude/skills/**/*.mp4

@@ -7,6 +7,7 @@ import { fixtureCaptions, fixtureChapterCard } from "./packs/talking-dog/test/fi
 import { ThemeTest, themeTestSchema } from "./packs/talking-dog/test/ThemeTest";
 import { BreedDocVideo, calculateBreedDocMetadata } from "./packs/breed-doc/video/BreedDocVideo";
 import { type BreedDocVideoProps, breedDocVideoSchema } from "./packs/breed-doc/video/schema";
+import { STYLE_FRAMES, StyleFrame } from "./packs/breed-doc/test/StyleFrames";
 import { DogVideo, calculateDogVideoMetadata } from "./packs/talking-dog/video/DogVideo";
 import { type DogVideoProps, dogVideoSchema } from "./packs/talking-dog/video/schema";
 
@@ -37,7 +38,7 @@ const placeholderBreedDoc: BreedDocVideoProps = {
     {
       id: "b1",
       durationInFrames: 45,
-      visual: { component: "origin_map", countryCode: "DE", countryName: "Germany", accent: "#E8A33D" },
+      visual: { component: "origin_map", countryCode: "DE", countryName: "Germany", accent: "#C98A3E" },
     },
   ],
   captions: { lines: [] },
@@ -59,6 +60,20 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Folder name="style-frames">
+        {STYLE_FRAMES.map((f, i) => (
+          <Composition
+            key={f.id}
+            id={f.id}
+            component={StyleFrame}
+            durationInFrames={f.durationInFrames}
+            fps={30}
+            width={1920}
+            height={1080}
+            defaultProps={{ index: i }}
+          />
+        ))}
+      </Folder>
     </Folder>
     <Folder name="talking-dog">
       <Composition

@@ -9,10 +9,8 @@ import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import { AbsoluteFill, type CalculateMetadataFunction, Sequence, staticFile, useVideoConfig } from "remotion";
 import { BigType } from "../../talking-dog/components/big_type/BigType";
-import { CartoonDog } from "../../talking-dog/components/cartoon_dog/CartoonDog";
 import { ChapterCard } from "../../talking-dog/components/chapter_card/ChapterCard";
 import { FreezeFrame } from "../../talking-dog/components/freeze_frame/FreezeFrame";
-import { IconScene } from "../../talking-dog/components/icon_scene/IconScene";
 import { buildCaptionGroups } from "../../talking-dog/components/pop_caption/groups";
 import { PopCaption } from "../../talking-dog/components/pop_caption/PopCaption";
 import { PovCutaway } from "../../talking-dog/components/pov_cutaway/PovCutaway";
@@ -21,13 +19,17 @@ import { TestFixtureLabel } from "../../talking-dog/test/ThemeTest";
 import { SFX_LEVELS_DB } from "../../talking-dog/video/DogVideo";
 import { BreedCard } from "../components/breed_card/BreedCard";
 import { BreedClip, PhotoMotion } from "../components/breed_clip/BreedClip";
+import { DocChapter } from "../components/chapter/DocChapter";
 import { ChecklistCard } from "../components/checklist_card/ChecklistCard";
 import { FinalBoard } from "../components/final_board/FinalBoard";
 import { OriginMap } from "../components/origin_map/OriginMap";
 import { RankReveal } from "../components/rank_reveal/RankReveal";
 import { SizeCompare } from "../components/size_compare/SizeCompare";
 import { StatBars } from "../components/stat_bars/StatBars";
+import { Finish } from "../components/shared/finish";
 import { TierBoard } from "../components/tier_board/TierBoard";
+import { TypePlate } from "../components/type_plate/TypePlate";
+import { doc } from "../theme";
 import { VersusSplit } from "../components/versus_split/VersusSplit";
 import type { BreedDocVideoProps, DocBeat } from "./schema";
 
@@ -37,7 +39,7 @@ const Overlays: React.FC<{ beat: DocBeat }> = ({ beat }) => (
   <>{(beat.overlays ?? []).map((o, i) => (o.component === "red_circle" ? <RedCircle key={i} {...o} /> : null))}</>
 );
 
-const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
+export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
   const v = beat.visual;
   const d = beat.durationInFrames;
   const ov = <Overlays beat={beat} />;
@@ -54,10 +56,10 @@ const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "size_compare": return wrap(<SizeCompare {...v} />);
     case "checklist_card": return wrap(<ChecklistCard {...v} />);
     case "final_board": return wrap(<FinalBoard {...v} durationInFrames={d} />);
-    case "chapter_card": return wrap(<ChapterCard {...v} />);
+    case "chapter_card":
+      return wrap(v.style === "comic" ? <ChapterCard {...v} /> : <DocChapter title={v.title} accent={v.accent ?? doc.gold} />);
+    case "type_plate": return wrap(<TypePlate {...v} durationInFrames={d} />);
     case "big_type": return wrap(<BigType {...v} />);
-    case "icon_scene": return <IconScene {...v}>{ov}</IconScene>;
-    case "cartoon_dog": return <CartoonDog {...v}>{ov}</CartoonDog>;
     case "freeze_frame": return <FreezeFrame {...v}>{ov}</FreezeFrame>;
     case "pov_cutaway": return wrap(<PovCutaway {...v} durationInFrames={d} />);
   }
@@ -120,6 +122,7 @@ export const BreedDocVideo: React.FC<BreedDocVideoProps> = (props) => {
           </Sequence>
         );
       })}
+      <Finish />
       <PopCaption {...props.captions} />
       <SfxTrack props={props} />
       {props.fixtureLabel ? <TestFixtureLabel /> : null}
