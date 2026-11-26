@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, titleStyle } from "../../theme";
+import { Grain } from "../shared/finish";
 import { drift, EASE, InkPath, LineReveal, prog, WipeIn } from "../shared/motion";
 import type { OriginMapProps } from "./schema";
 import { type Country, WORLD } from "./world";
@@ -30,11 +31,49 @@ const mainBox = (c: Country) => {
   return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 };
 
-export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, breedName, accent, zoomFrames }) => {
+/** Where a country's name is printed: the area centroid of its largest ring, and that ring's size (map units). */
+const labelPoint = (c: Country) => {
+  let best = c.r[0];
+  let bestA = -1;
+  for (const r of c.r) {
+    const xs = r.map((p) => p[0]);
+    const ys = r.map((p) => p[1]);
+    const a = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
+    if (a > bestA) {
+      bestA = a;
+      best = r;
+    }
+  }
+  let A = 0;
+  let cx = 0;
+  let cy = 0;
+  for (let i = 0; i < best.length; i++) {
+    const x0 = X(best[i][0]);
+    const y0 = Y(best[i][1]);
+    const x1 = X(best[(i + 1) % best.length][0]);
+    const y1 = Y(best[(i + 1) % best.length][1]);
+    const f = x0 * y1 - x1 * y0;
+    A += f;
+    cx += (x0 + x1) * f;
+    cy += (y0 + y1) * f;
+  }
+  const xs = best.map((p) => X(p[0]));
+  const ys = best.map((p) => Y(p[1]));
+  const w = Math.max(...xs) - Math.min(...xs);
+  const h = Math.max(...ys) - Math.min(...ys);
+  if (Math.abs(A) < 1e-6) return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, w, h };
+  return { x: cx / (3 * A), y: cy / (3 * A), w, h };
+};
+
+/** Map place names follow Natural Earth's spelling; a few abbreviated forms are written out as atlases do. */
+const PRINT_NAME: Record<string, string> = { "Bosnia and Herz.": "Bosnia", "N. Macedonia": "Macedonia" };
+
+export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, breedName, accent, zoomFrames, neighbourLabels }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const code = countryCode.toUpperCase();
   const paths = useMemo(() => WORLD.map((c) => ({ iso: c.iso, d: c.r.map(ringPath).join("") })), []);
+  const labels = useMemo(() => WORLD.map((c) => ({ iso: c.iso, name: PRINT_NAME[c.n] ?? c.n, ...labelPoint(c) })), []);
   const target = WORLD.find((c) => c.iso === code);
   const aspect = width / height;
 
@@ -57,7 +96,9 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
     easing: EASE.camera,
   });
   // Zoom in log space so it feels like a steady camera move.
-  const vw = Math.exp(interpolate(t, [0, 1], [Math.log(world.w), Math.log(goal.w)]));
+  // After the zoom lands the camera keeps creeping in (a slow push, about 4% a second), so the map never sits dead.
+  const creep = 1 - 0.0014 * Math.max(0, frame - (4 + (zoomFrames ?? 24)));
+  const vw = Math.exp(interpolate(t, [0, 1], [Math.log(world.w), Math.log(goal.w)])) * creep;
   const cx = interpolate(t, [0, 1], [world.cx, goal.cx]);
   const cy = interpolate(t, [0, 1], [world.cy, goal.cy]);
   const vh = vw / aspect;
@@ -72,7 +113,10 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
   // Label beside the country's outline (never on top of it): right if there is room, else left.
   const halfW = halfMap / unit;
   const CARD_W = 560; // room the label needs
-  const onRight = pinX + halfW + 110 + CARD_W < width - 40;
+  // Which side gets the title card is decided from the landed camera (country centred, before the slow
+  // push), so the push never flips it mid-shot.
+  const halfWLanded = halfMap / (goal.w / width);
+  const onRight = width / 2 + halfWLanded + 80 + CARD_W < width - 30;
   const labelX = onRight ? pinX + halfW + 110 : Math.max(50, pinX - halfW - 110 - CARD_W);
   // The leader line meets the card's near edge.
   const anchorX = onRight ? labelX : labelX + CARD_W;
@@ -112,9 +156,20 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
             <rect width={7 * unit} height={7 * unit} fill={doc.land} />
             <line x1={0} y1={0} x2={0} y2={7 * unit} stroke={doc.red} strokeWidth={2.6 * unit} />
           </pattern>
-          <filter id="lift" x="-20%" y="-20%" width="140%" height="160%">
-            <feDropShadow dx={0} dy={5 * unit} stdDeviation={7 * unit} floodColor="#3B2A18" floodOpacity={0.45 * lit} />
+          {/* The country is lifted off the page: a soft cast shadow (light from top left) plus a tight contact edge. */}
+          <filter id="lift" x="-30%" y="-30%" width="170%" height="180%">
+            <feDropShadow dx={7 * unit} dy={16 * unit} stdDeviation={13 * unit} floodColor="#1E140A" floodOpacity={0.5 * lit} />
+            <feDropShadow dx={1 * unit} dy={3 * unit} stdDeviation={2.5 * unit} floodColor="#1E140A" floodOpacity={0.35 * lit} />
           </filter>
+          {/* Land sits a hair above the sea: a faint contact shadow on every coast. */}
+          <filter id="landDepth" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx={0.8 * unit} dy={1.6 * unit} stdDeviation={1.6 * unit} floodColor="#2A2016" floodOpacity={0.28} />
+          </filter>
+          {target ? (
+            <clipPath id="countryClip">
+              <path d={paths.find((p) => p.iso === code)?.d} />
+            </clipPath>
+          ) : null}
         </defs>
         {/* Graticule every 15 degrees, printed faintly. */}
         {Array.from({ length: 25 }).map((_, i) => (
@@ -123,14 +178,30 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
         {Array.from({ length: 13 }).map((_, i) => (
           <line key={`h${i}`} x1={0} y1={i * 150} x2={3600} y2={i * 150} stroke={doc.paperInk} strokeOpacity={0.09} strokeWidth={1 * unit} />
         ))}
+        {/* Water lines: the coast echoed out to sea, fainter each ring, as on printed relief maps. */}
+        {[22, 12, 5].map((wpx, i) => (
+          <g key={`wl${wpx}`} fill="none" stroke={doc.paperInk} strokeOpacity={0.035 + 0.02 * i} strokeWidth={wpx * unit} strokeLinejoin="round">
+            {paths.map((p) => (
+              <path key={p.iso + p.d.length} d={p.d} />
+            ))}
+          </g>
+        ))}
+        <g filter="url(#landDepth)">
+          {paths.filter((p) => p.iso !== code).map((p) => (
+            <path key={p.iso + p.d.length} d={p.d} fill={doc.land} />
+          ))}
+        </g>
+        {/* Terrain: Natural Earth shaded relief, multiplied into the paper (mountains darken it, plains stay clean). */}
+        <image href={staticFile("overlays/map/relief_world.jpg")} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" style={{ mixBlendMode: "multiply" }} opacity={0.85} />
         {paths.filter((p) => p.iso !== code).map((p) => (
-          <path key={p.iso + p.d.length} d={p.d} fill={doc.land} stroke={doc.landLine} strokeWidth={0.9 * unit} strokeLinejoin="round" />
+          <path key={`b${p.iso}${p.d.length}`} d={p.d} fill="none" stroke={doc.landLine} strokeWidth={0.9 * unit} strokeLinejoin="round" />
         ))}
         {/* The country: hatched in archive red, its border inked, lifted a little off the page. */}
         {paths.filter((p) => p.iso === code).map((p) => (
-          <g key={p.iso} filter="url(#lift)">
+          <g key={p.iso} filter="url(#lift)" transform={`translate(${-3 * unit * lit} ${-6 * unit * lit})`}>
             <path d={p.d} fill={doc.land} />
-            <path d={p.d} fill="url(#hatch)" fillOpacity={lit} />
+            <image href={staticFile("overlays/map/relief_world.jpg")} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" clipPath="url(#countryClip)" style={{ mixBlendMode: "multiply" }} opacity={0.85} />
+            <path d={p.d} fill="url(#hatch)" fillOpacity={0.85 * lit} style={{ mixBlendMode: "multiply" }} />
             <path d={p.d} fill="none" stroke={doc.red} strokeOpacity={0.3 + 0.7 * lit} strokeWidth={2.2 * unit} strokeLinejoin="round" />
           </g>
         ))}
@@ -138,6 +209,68 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
       {/* Printed on paper: texture multiplied over the whole map, warm worn edges. */}
       <Img src={staticFile("overlays/paper/paper_0.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply" }} />
       <AbsoluteFill style={{ mixBlendMode: "multiply", background: "radial-gradient(ellipse 75% 70% at 50% 48%, rgba(255,255,255,0) 50%, rgba(110,82,52,0.32) 100%)" }} />
+      <Grain opacity={0.2} blend="multiply" seed="map" />
+      {neighbourLabels !== false && target
+        ? (() => {
+            // Printed place names for the countries around the target, at a fixed readable size (screen space,
+            // so they do not balloon during the zoom). They fade in as the camera arrives, only for countries
+            // big enough on screen, never over the target or its title card, never over each other.
+            const appear = prog(frame, zEnd - 6, 14, EASE.reveal);
+            if (appear <= 0) return null;
+            const placed = [{ x0: labelX - 30, x1: labelX + CARD_W + 30, y0: labelY - 30, y1: labelY + 230 }];
+            const out: React.ReactNode[] = [];
+            for (const l of labels) {
+              if (l.iso === code) continue;
+              const sx = (l.x - (cx - vw / 2)) / unit + mx;
+              const sy = (l.y - (cy - vh / 2)) / unit + my;
+              if (l.w / unit < 170 || l.h / unit < 70) continue;
+              const name = l.name.toUpperCase();
+              const tw = name.length * (30 * 0.6 + 30 * 0.3) + 36; // Plex Mono advance + 0.3em tracking, plus air
+              // Never across the ring (an ellipse a little wider than the country): if the name's box would
+              // cut it, slide the name outward, away from the country, but only as far as its own land reaches.
+              const rx = halfW + 76;
+              const ry = halfH + 64;
+              const inRing = (x: number, y: number) => ((x - pinX) / rx) ** 2 + ((y - pinY) / ry) ** 2 < 1;
+              const dx0 = sx - pinX;
+              const dy0 = sy - pinY;
+              const dl = Math.hypot(dx0, dy0) || 1;
+              let box: { x0: number; x1: number; y0: number; y1: number } | null = null;
+              for (let step = 0; step <= 8; step++) {
+                const px = sx + (dx0 / dl) * step * 32;
+                const py = sy + (dy0 / dl) * step * 32;
+                if (Math.abs(px - sx) > (l.w / unit) * 0.45 || Math.abs(py - sy) > (l.h / unit) * 0.45) break;
+                const b = { x0: px - tw / 2, x1: px + tw / 2, y0: py - 26, y1: py + 26 };
+                const corners: [number, number][] = [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1], [px, b.y0], [px, b.y1]];
+                if (corners.some(([x, y]) => inRing(x, y))) continue;
+                if (b.x0 < 40 || b.x1 > width - 40 || b.y0 < 60 || b.y1 > height - 40) continue;
+                if (placed.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
+                box = b;
+                break;
+              }
+              if (!box) continue;
+              placed.push(box);
+              out.push(
+                <div
+                  key={l.iso}
+                  style={{
+                    position: "absolute",
+                    left: (box.x0 + box.x1) / 2,
+                    top: (box.y0 + box.y1) / 2,
+                    translate: "-50% -50%",
+                    ...labelStyle(30, doc.paperMuted),
+                    letterSpacing: "0.3em",
+                    whiteSpace: "nowrap",
+                    opacity: 0.9 * appear,
+                    mixBlendMode: "multiply",
+                  }}
+                >
+                  {name}
+                </div>,
+              );
+            }
+            return out;
+          })()
+        : null}
       {target ? (
         <>
           <svg width={width} height={height} style={{ position: "absolute", translate: `${mx}px ${my}px`, overflow: "visible" }}>
@@ -157,7 +290,7 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
             <LineReveal lines={[countryName]} at={zEnd + 9} align={onRight ? "left" : "right"} style={{ ...titleStyle(112, doc.paperInk), fontStyle: "italic" }} />
             {breedName ? (
               <WipeIn at={zEnd + 15} style={{ marginTop: 18 }}>
-                <div style={labelStyle(22, doc.red)}>{breedName}</div>
+                <div style={labelStyle(38, doc.red)}>{breedName}</div>
               </WipeIn>
             ) : null}
           </div>

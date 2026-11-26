@@ -17,17 +17,21 @@ import { doc } from "../../theme";
 const TILE = 512;
 const GRAIN_TILES = 8;
 
-export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.075 }) => {
+/**
+ * Film grain: subtle, but visible at full screen (owner's note on the v3 frames, where 0.075 was lost).
+ * `blend` multiply is for grain printed into paper, which overlay barely shows on light stock.
+ */
+export const Grain: React.FC<{ opacity?: number; blend?: "overlay" | "multiply"; seed?: string }> = ({ opacity = 0.16, blend = "overlay", seed = "g" }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   // A new tile and offset every frame, like film; deterministic per frame.
-  const src = staticFile(`overlays/grain/grain_${Math.floor(random(`g${frame}`) * GRAIN_TILES)}.png`);
-  const ox = -Math.floor(random(`gx${frame}`) * TILE);
-  const oy = -Math.floor(random(`gy${frame}`) * TILE);
+  const src = staticFile(`overlays/grain/grain_${Math.floor(random(`${seed}${frame}`) * GRAIN_TILES)}.png`);
+  const ox = -Math.floor(random(`${seed}x${frame}`) * TILE);
+  const oy = -Math.floor(random(`${seed}y${frame}`) * TILE);
   const cols = Math.ceil(width / TILE) + 1;
   const rows = Math.ceil(height / TILE) + 1;
   return (
-    <AbsoluteFill style={{ mixBlendMode: "overlay", opacity, pointerEvents: "none", overflow: "hidden" }}>
+    <AbsoluteFill style={{ mixBlendMode: blend, opacity, pointerEvents: "none", overflow: "hidden" }}>
       {Array.from({ length: rows * cols }).map((_, i) => (
         <Img
           key={i}
@@ -116,6 +120,8 @@ export const Paper: React.FC<{ tone?: string; edge?: number; children?: React.Re
         background: `radial-gradient(ellipse 75% 70% at 50% 48%, rgba(255,255,255,0) 55%, rgba(120,92,60,${edge}) 100%)`,
       }}
     />
+    {/* Grain in the stock itself (multiplied), on top of the frame-wide film grain. */}
+    <Grain opacity={0.15} blend="multiply" seed="paper" />
   </AbsoluteFill>
 );
 
@@ -123,13 +129,18 @@ export const Paper: React.FC<{ tone?: string; edge?: number; children?: React.Re
  * A printed sheet lying on a dark table, filling most of the frame: the data scenes'
  * frame. Slightly turned, with a soft contact shadow; the camera drifts over it.
  */
-export const Sheet: React.FC<{ inset?: number; tilt?: number; drift?: [number, number]; children: React.ReactNode }> = ({
-  inset = 64, tilt = -0.35, drift = [0, 0], children,
-}) => {
+export const Sheet: React.FC<{
+  inset?: number;
+  tilt?: number;
+  drift?: [number, number];
+  /** Footage behind the card (already blurred and darkened by the caller); a dark table if absent. */
+  backdrop?: React.ReactNode;
+  children: React.ReactNode;
+}> = ({ inset = 64, tilt = -0.35, drift = [0, 0], backdrop, children }) => {
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 70% at 40% 35%, rgba(255,240,215,0.06) 0%, rgba(0,0,0,0) 70%)" }} />
+      {backdrop ?? <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 70% at 40% 35%, rgba(255,240,215,0.06) 0%, rgba(0,0,0,0) 70%)" }} />}
       <div
         style={{
           position: "absolute",
@@ -139,7 +150,11 @@ export const Sheet: React.FC<{ inset?: number; tilt?: number; drift?: [number, n
           height: height - 2 * inset,
           rotate: `${tilt}deg`,
           translate: `${drift[0]}px ${drift[1]}px`,
-          boxShadow: "0 1px 1px rgba(0,0,0,0.5), 0 14px 30px rgba(0,0,0,0.55), 0 40px 90px rgba(0,0,0,0.45)",
+          // A real sheet's shadow: a tight contact edge, a soft cast shadow offset down and right (one
+          // light from top left), and a wide ambient falloff. Neutral black, never coloured.
+          boxShadow: backdrop
+            ? "0 1px 1px rgba(0,0,0,0.6), 6px 18px 26px rgba(0,0,0,0.55), 14px 46px 90px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.25)"
+            : "0 1px 1px rgba(0,0,0,0.5), 0 14px 30px rgba(0,0,0,0.55), 0 40px 90px rgba(0,0,0,0.45)",
         }}
       >
         <Paper>{children}</Paper>

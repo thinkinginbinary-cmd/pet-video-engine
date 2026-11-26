@@ -13,6 +13,7 @@
  *     rows: [{ name: "Rottweiler", value: 328, display: "328 PSI", accent: "#E8A33D" }] }
  */
 import { z } from "zod";
+import { breedMediaSchema } from "../shared/media";
 
 export const statBarsSchema = z.object({
   title: z.string().min(1),
@@ -24,6 +25,8 @@ export const statBarsSchema = z.object({
   max: z.number().positive().optional(),
   /** Shown small in the corner, from the script's [SOURCE: ...] note. */
   source: z.string().optional(),
+  /** Footage behind the paper card, blurred and darkened: a clip of a breed in the chart (never another breed). */
+  backdrop: breedMediaSchema.optional(),
 });
 
 export type StatBarsProps = z.infer<typeof statBarsSchema>;

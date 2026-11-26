@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, powerStyle, punchScale, textShadow } from "../../theme";
-import { type BreedRef, CoverMedia, DocGrade } from "../shared/media";
+import { type BreedRef, CoverMedia, DocGrade, Scrim } from "../shared/media";
 import { splitLines } from "../shared/motion";
 import type { VersusSplitProps } from "./schema";
 
@@ -43,7 +43,9 @@ const PowerHalf: React.FC<{
       <DocGrade top={0.45} bottom={0.8} />
       {/* Winner's band: archive red, full half-width, slammed in on the hit (hard cut). */}
       {won ? <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 290, backgroundColor: doc.red }} /> : null}
-      <div
+      <Scrim
+        spread={[130, 90]}
+        strength={won ? 0 : 0.7}
         style={{
           position: "absolute",
           bottom: 92,
@@ -52,7 +54,7 @@ const PowerHalf: React.FC<{
           flexDirection: "column",
           alignItems: L ? "flex-start" : "flex-end",
           gap: 22,
-          opacity: lost ? 0.45 : 1,
+          opacity: lost ? 0.62 : 1,
         }}
       >
         <div style={{ ...powerStyle(size), textShadow, textAlign: L ? "left" : "right" }}>
@@ -65,7 +67,7 @@ const PowerHalf: React.FC<{
             <div key={i} style={{ width: 8, height: 44, backgroundColor: doc.text, rotate: "10deg" }} />
           ))}
         </div>
-      </div>
+      </Scrim>
     </div>
   );
 };
@@ -103,7 +105,7 @@ export const PowerVersus: React.FC<VersusSplitProps & { durationInFrames: number
       </div>
       {title ? (
         <div style={{ position: "absolute", top: 78, left: 0, width, display: "flex", justifyContent: "center" }}>
-          <div style={{ ...labelStyle(24, doc.text), letterSpacing: "0.28em", padding: "12px 26px", backgroundColor: doc.ink }}>{title}</div>
+          <div style={{ ...labelStyle(38, doc.text), letterSpacing: "0.24em", padding: "16px 32px", backgroundColor: doc.ink }}>{title}</div>
         </div>
       ) : null}
     </AbsoluteFill>

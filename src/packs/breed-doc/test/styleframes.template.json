@@ -56,7 +56,13 @@
      "display": "700 PSI",
      "accent": "#3F6275"
     }
-   ]
+   ],
+   "backdrop": {
+    "$shot_media": {
+     "id": "pixabay-106729_01",
+     "in": 0.5
+    }
+   }
   }
  },
  {
@@ -110,8 +116,8 @@
     "accent": "#B23A28",
     "media": {
      "$shot_media": {
-      "id": "pixabay-106736_00",
-      "in": 1.5
+      "id": "pixabay-106736_04",
+      "in": 0.5
      }
     }
    },
@@ -139,7 +145,13 @@
    "component": "chapter_card",
    "title": "Round 1: Size",
    "style": "doc",
-   "accent": "#B23A28"
+   "accent": "#B23A28",
+   "media": {
+    "$shot_media": {
+     "id": "pixabay-106735_00",
+     "in": 0.3
+    }
+   }
   }
  },
  {
@@ -163,8 +175,8 @@
     "accent": "#B23A28",
     "media": {
      "$shot_media": {
-      "id": "pixabay-106736_00",
-      "in": 1.5
+      "id": "pixabay-106732_00",
+      "in": 0.5
      }
     }
    },

@@ -19,6 +19,12 @@ export const originMapSchema = z.object({
   accent: z.string(),
   /** Frames the zoom takes (default 24). */
   zoomFrames: z.number().int().positive().optional(),
+  /**
+   * Print neighbouring countries' names on the map, as a reference map would (default true). These are
+   * map place names from the bundled Natural Earth data, not script words; set false to show only the
+   * script's own words.
+   */
+  neighbourLabels: z.boolean().optional(),
 });
 
 export type OriginMapProps = z.infer<typeof originMapSchema>;

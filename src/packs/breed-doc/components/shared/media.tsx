@@ -106,7 +106,9 @@ export const CoverMedia: React.FC<{
   seed?: string;
   /** Where the head should sit in the box, as fractions (default centre, upper part). */
   aim?: [number, number];
-}> = ({ media, w, h, accent, name, push, durationInFrames, filter, seed, aim }) => {
+  /** Playback speed; 0.5 = slow motion (chapter cards). */
+  rate?: number;
+}> = ({ media, w, h, accent, name, push, durationInFrames, filter, seed, aim, rate }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!media) return <NamePlate name={name} accent={accent} w={w} h={h} />;
@@ -134,6 +136,7 @@ export const CoverMedia: React.FC<{
       <Video
         src={staticFile(media.shot.src)}
         trimBefore={Math.round(media.shot.startSec * fps)}
+        playbackRate={rate ?? 1}
         muted
         style={{
           position: "absolute",
@@ -216,5 +219,33 @@ export const BreedTag: React.FC<{ name: string; accent: string; side?: "left" | 
     <WipeIn at={5}>
       <div style={{ ...labelStyle(30, doc.text), letterSpacing: "0.22em", textShadow }}>{name}</div>
     </WipeIn>
+  </div>
+);
+
+/**
+ * A soft dark pool behind type placed over footage, so names and numbers read on any shot. Neutral
+ * warm black, feathered to nothing at its edge (closest-side ellipse): a shadow, never a glow or a box.
+ */
+export const Scrim: React.FC<{
+  children: React.ReactNode;
+  /** How far the pool reaches past the type, in px (x, y). */
+  spread?: [number, number];
+  strength?: number;
+  style?: React.CSSProperties;
+}> = ({ children, spread = [120, 80], strength = 0.62, style }) => (
+  <div style={{ position: "relative", isolation: "isolate", ...style }}>
+    <div
+      style={{
+        position: "absolute",
+        left: -spread[0],
+        right: -spread[0],
+        top: -spread[1],
+        bottom: -spread[1],
+        zIndex: -1,
+        pointerEvents: "none",
+        background: `radial-gradient(closest-side, rgba(12,10,8,${strength}) 0%, rgba(12,10,8,${strength * 0.72}) 50%, rgba(12,10,8,0) 100%)`,
+      }}
+    />
+    {children}
   </div>
 );

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, powerStyle, punchScale, textShadow } from "../../theme";
-import { CoverMedia } from "../shared/media";
+import { CoverMedia, Scrim } from "../shared/media";
 import { splitLines } from "../shared/motion";
 import type { RankRevealProps } from "./schema";
 
@@ -42,15 +42,15 @@ export const PowerRank: React.FC<RankRevealProps & { durationInFrames: number }>
       </div>
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(15,13,10,0.9) 0%, rgba(15,13,10,0.6) 34%, rgba(15,13,10,0) 60%)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(15,13,10,0.7) 0%, rgba(15,13,10,0) 40%)" }} />
-      <div style={{ position: "absolute", left: 110, top: 96 }}>{rank(520)}</div>
-      <div style={{ position: "absolute", left: 118, bottom: 100 }}>
+      <Scrim spread={[150, 60]} strength={0.55} style={{ position: "absolute", left: 110, top: 96 }}>{rank(520)}</Scrim>
+      <Scrim spread={[140, 90]} strength={0.6} style={{ position: "absolute", left: 118, bottom: 100 }}>
         <div style={{ width: 200, height: 14, backgroundColor: doc.red, marginBottom: 30 }} />
         <div style={{ ...powerStyle(nameLines.length > 1 ? 150 : 190), textShadow }}>
           {nameLines.map((ln, i) => (
             <div key={i}>{ln}</div>
           ))}
         </div>
-      </div>
+      </Scrim>
     </AbsoluteFill>
   );
 };

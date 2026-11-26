@@ -48,7 +48,7 @@ export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "breed_clip": return <BreedClip {...v}>{ov}</BreedClip>;
     case "photo_motion": return <PhotoMotion {...v} durationInFrames={d}>{ov}</PhotoMotion>;
     case "breed_card": return wrap(<BreedCard {...v} durationInFrames={d} />);
-    case "stat_bars": return wrap(<StatBars {...v} />);
+    case "stat_bars": return wrap(<StatBars {...v} durationInFrames={d} />);
     case "versus_split": return wrap(<VersusSplit {...v} durationInFrames={d} />);
     case "rank_reveal": return wrap(<RankReveal {...v} durationInFrames={d} />);
     case "tier_board": return wrap(<TierBoard {...v} />);
@@ -57,7 +57,7 @@ export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "checklist_card": return wrap(<ChecklistCard {...v} />);
     case "final_board": return wrap(<FinalBoard {...v} durationInFrames={d} />);
     case "chapter_card":
-      return wrap(v.style === "comic" ? <ChapterCard {...v} /> : <DocChapter title={v.title} accent={v.accent ?? doc.gold} />);
+      return wrap(v.style === "comic" ? <ChapterCard {...v} /> : <DocChapter title={v.title} accent={v.accent ?? doc.gold} media={v.media} />);
     case "type_plate": return wrap(<TypePlate {...v} durationInFrames={d} />);
     case "big_type": return wrap(<BigType {...v} />);
     case "freeze_frame": return <FreezeFrame {...v}>{ov}</FreezeFrame>;

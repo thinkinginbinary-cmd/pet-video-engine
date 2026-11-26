@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, numberStyle, splitUnit, textShadow, titleStyle } from "../../theme";
 import { Flag, hasFlag } from "../shared/flags";
-import { CoverMedia, DocGrade } from "../shared/media";
+import { CoverMedia, DocGrade, Scrim } from "../shared/media";
 import { drift, LineReveal, NumberLock, Rule, splitLines, WipeIn } from "../shared/motion";
 import type { BreedCardProps } from "./schema";
 
@@ -42,15 +42,15 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
       <AbsoluteFill
         style={{ background: "linear-gradient(90deg, rgba(15,13,10,0.86) 0%, rgba(15,13,10,0.55) 30%, rgba(15,13,10,0) 56%)" }}
       />
-      <div style={{ position: "absolute", left: 128 + tx, top: 300 + ty, display: "flex", flexDirection: "column" }}>
+      <Scrim spread={[140, 110]} style={{ position: "absolute", left: 128 + tx, top: 270 + ty, display: "flex", flexDirection: "column" }}>
         {country ? (
           <WipeIn at={3} style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 26 }}>
             {hasFlag(country.code) ? (
               <div style={{ lineHeight: 0, outline: "1px solid rgba(255,255,255,0.2)", filter: "saturate(0.75) brightness(0.95)" }}>
-                <Flag code={country.code} height={20} />
+                <Flag code={country.code} height={30} />
               </div>
             ) : null}
-            <div style={{ ...labelStyle(21, doc.text), letterSpacing: "0.24em", textShadow }}>{country.name}</div>
+            <div style={{ ...labelStyle(36, doc.text), letterSpacing: "0.22em", textShadow }}>{country.name}</div>
           </WipeIn>
         ) : null}
         <LineReveal lines={nameLines} at={5} style={{ ...titleStyle(nameSize), textShadow }} />
@@ -61,7 +61,7 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
         </div>
         {(chips ?? []).length ? (
           <WipeIn at={26} style={{ marginTop: 22 }}>
-            <div style={{ ...labelStyle(19, doc.muted), letterSpacing: "0.2em", textShadow, display: "flex", gap: 18 }}>
+            <div style={{ ...labelStyle(32, doc.text), letterSpacing: "0.18em", textShadow, display: "flex", gap: 22 }}>
               {(chips ?? []).map((c, i) => (
                 <span key={i} style={{ display: "flex", gap: 18 }}>
                   {i ? <span style={{ color: doc.dim }}>/</span> : null}
@@ -71,9 +71,9 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
             </div>
           </WipeIn>
         ) : null}
-      </div>
+      </Scrim>
       {facts.length ? (
-        <div style={{ position: "absolute", left: 128 + tx * 1.3, bottom: 112 + ty * 1.3, display: "flex" }}>
+        <Scrim spread={[120, 70]} style={{ position: "absolute", left: 128 + tx * 1.3, bottom: 100 + ty * 1.3, display: "flex" }}>
           {facts.map((r, i) => {
             const [fig, unit] = splitUnit(r.display);
             return (
@@ -89,17 +89,17 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
                 }}
               >
                 <WipeIn at={16 + i * 5}>
-                  <div style={{ ...labelStyle(17, doc.muted), textShadow }}>{r.label}</div>
+                  <div style={{ ...labelStyle(32, doc.text), textShadow }}>{r.label}</div>
                 </WipeIn>
                 {/* The unit is part of the figure's move (it locks with it), not a separate entrance. */}
                 <NumberLock at={19 + i * 5} style={{ ...numberStyle(112), textShadow }}>
                   {fig}
-                  {unit ? <span style={{ ...labelStyle(22, doc.text), marginLeft: 12, letterSpacing: "0.16em" }}>{unit}</span> : null}
+                  {unit ? <span style={{ ...labelStyle(40, doc.text), marginLeft: 14, letterSpacing: "0.12em" }}>{unit}</span> : null}
                 </NumberLock>
               </div>
             );
           })}
-        </div>
+        </Scrim>
       ) : null}
     </AbsoluteFill>
   );

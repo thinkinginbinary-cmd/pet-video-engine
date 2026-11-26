@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, textShadow, titleStyle } from "../../theme";
 import { Paper } from "../shared/finish";
-import { type BreedRef, CoverMedia, DocGrade } from "../shared/media";
+import { type BreedRef, CoverMedia, DocGrade, Scrim } from "../shared/media";
 import { DepthIn, drift, EASE, LineReveal, MoBlur, prog, Rule, splitLines, WipeIn } from "../shared/motion";
 import { PowerVersus } from "./PowerVersus";
 import type { VersusSplitProps } from "./schema";
@@ -49,7 +49,8 @@ const Half: React.FC<{
           <DocGrade top={0.5} bottom={0.75} />
         </div>
       </MoBlur>
-      <div
+      <Scrim
+        spread={[130, 90]}
         style={{
           position: "absolute",
           bottom: 100 + ty,
@@ -58,7 +59,7 @@ const Half: React.FC<{
           flexDirection: "column",
           alignItems: L ? "flex-start" : "flex-end",
           gap: 24,
-          opacity: lost ? 1 - 0.35 * resultK : 1,
+          opacity: lost ? 1 - 0.18 * resultK : 1,
         }}
       >
         <LineReveal lines={splitLines(breed.name, 12)} at={nameAt} align={L ? "left" : "right"} style={{ ...titleStyle(breed.name.length > 9 ? 112 : 124), textShadow }} />
@@ -78,7 +79,7 @@ const Half: React.FC<{
             );
           })}
         </div>
-      </div>
+      </Scrim>
     </div>
   );
 };
@@ -115,7 +116,7 @@ const ArchiveVersus: React.FC<VersusSplitProps & { durationInFrames: number }> =
       {title ? (
         <div style={{ position: "absolute", top: 82, left: 0, width, display: "flex", justifyContent: "center" }}>
           <WipeIn at={18}>
-            <div style={{ ...labelStyle(22, doc.text), letterSpacing: "0.26em", textShadow, padding: "10px 22px", backgroundColor: "rgba(15,13,10,0.72)" }}>{title}</div>
+            <div style={{ ...labelStyle(36, doc.text), letterSpacing: "0.24em", textShadow, padding: "14px 30px", backgroundColor: "rgba(15,13,10,0.78)" }}>{title}</div>
           </WipeIn>
         </div>
       ) : null}

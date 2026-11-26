@@ -21,6 +21,7 @@ import { sizeCompareSchema } from "../components/size_compare/schema";
 import { statBarsSchema } from "../components/stat_bars/schema";
 import { tierBoardSchema } from "../components/tier_board/schema";
 import { typePlateSchema } from "../components/type_plate/schema";
+import { breedMediaSchema } from "../components/shared/media";
 import { versusSplitSchema } from "../components/versus_split/schema";
 
 export const VIDEO_FPS = 30;
@@ -41,7 +42,8 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   typePlateSchema.extend({ component: z.literal("type_plate") }),
   // Reused from talking-dog (BUILD_GUIDE section 13). cartoon_dog and icon_scene are not used in
   // breed-doc: fallbacks are photo_motion (2.5D photo) or type_plate (type over blurred footage).
-  chapterCardSchema.extend({ component: z.literal("chapter_card") }),
+  // media: darkened slow-motion footage behind the doc-style card (a breed the video is about).
+  chapterCardSchema.extend({ component: z.literal("chapter_card"), media: breedMediaSchema.optional() }),
   bigTypeSchema.extend({ component: z.literal("big_type") }),
   freezeFrameSchema.extend({ component: z.literal("freeze_frame") }),
   povCutawaySchema.extend({ component: z.literal("pov_cutaway") }),
