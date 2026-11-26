@@ -68,13 +68,23 @@ const labelPoint = (c: Country) => {
 /** Map place names follow Natural Earth's spelling; a few abbreviated forms are written out as atlases do. */
 const PRINT_NAME: Record<string, string> = { "Bosnia and Herz.": "Bosnia", "N. Macedonia": "Macedonia" };
 
-export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, breedName, accent, zoomFrames, neighbourLabels }) => {
+export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, breedName, accent, zoomFrames, neighbourLabels, places, lit: litCountry }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const code = countryCode.toUpperCase();
   const paths = useMemo(() => WORLD.map((c) => ({ iso: c.iso, d: c.r.map(ringPath).join("") })), []);
   const labels = useMemo(() => WORLD.map((c) => ({ iso: c.iso, name: PRINT_NAME[c.n] ?? c.n, ...labelPoint(c) })), []);
-  const target = WORLD.find((c) => c.iso === code);
+  const target = litCountry === false ? undefined : WORLD.find((c) => c.iso === code);
+  const hasPlaces = (places ?? []).length > 0;
+  // The country drawn lit (hatched, lifted): none when lit is false.
+  const litCode = target ? code : "";
+  // The hatch's ink sweep covers the whole country (every island), whatever the camera frames.
+  const hbox = (() => {
+    if (!target) return { x0: 0, x1: 1, y0: 0, y1: 1 };
+    const xs = target.r.flat().map((p) => X(p[0]));
+    const ys = target.r.flat().map((p) => Y(p[1]));
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  })();
   const aspect = width / height;
 
   // Camera: whole world (cropped to the inhabited latitudes) -> the country, padded.
@@ -83,8 +93,20 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
   let halfMap = 0; // half the country's width, in map units
   let halfMapY = 0;
   let box = { x0: 0, x1: 1, y0: 0, y1: 1 };
-  if (target) {
-    const b = mainBox(target);
+  if (target || hasPlaces) {
+    // With places, the camera and the ring frame the places (a town, a coast); the country is still lit.
+    const b = hasPlaces
+      ? (() => {
+          const ps = places ?? [];
+          const r = (p: (typeof ps)[number]) => (p.r ?? 0.8) * 10;
+          return {
+            x0: Math.min(...ps.map((p) => X(p.lon) - r(p))),
+            x1: Math.max(...ps.map((p) => X(p.lon) + r(p))),
+            y0: Math.min(...ps.map((p) => Y(p.lat) - r(p))),
+            y1: Math.max(...ps.map((p) => Y(p.lat) + r(p))),
+          };
+        })()
+      : mainBox(target!);
     box = b;
     halfMap = (b.x1 - b.x0) / 2;
     halfMapY = (b.y1 - b.y0) / 2;
@@ -114,7 +136,7 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
   const [lx, ly] = drift(code, frame, fps, 1);
   // Label beside the country's outline (never on top of it): right if there is room, else left.
   const halfW = halfMap / unit;
-  const CARD_W = 560; // room the label needs
+  const CARD_W = Math.max(560, countryName.length * 50, (breedName ?? "").length * 25); // room the label needs
   // Which side gets the title card is decided from the landed camera (country centred, before the slow
   // push), so the push never flips it mid-shot.
   const halfWLanded = halfMap / (goal.w / width);
@@ -174,12 +196,12 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
                 const e = lit * (1 + soft) - soft;
                 return (
                   <>
-                    <linearGradient id="inkSweep" gradientUnits="userSpaceOnUse" x1={box.x0} y1={box.y0} x2={box.x1} y2={box.y1}>
+                    <linearGradient id="inkSweep" gradientUnits="userSpaceOnUse" x1={hbox.x0} y1={hbox.y0} x2={hbox.x1} y2={hbox.y1}>
                       <stop offset={Math.max(0, Math.min(1, e))} stopColor="#fff" />
                       <stop offset={Math.max(0, Math.min(1, e + soft))} stopColor="#000" />
                     </linearGradient>
-                    <mask id="inkMask" maskUnits="userSpaceOnUse" x={box.x0 - 50} y={box.y0 - 50} width={box.x1 - box.x0 + 100} height={box.y1 - box.y0 + 100}>
-                      <rect x={box.x0 - 50} y={box.y0 - 50} width={box.x1 - box.x0 + 100} height={box.y1 - box.y0 + 100} fill="url(#inkSweep)" />
+                    <mask id="inkMask" maskUnits="userSpaceOnUse" x={hbox.x0 - 50} y={hbox.y0 - 50} width={hbox.x1 - hbox.x0 + 100} height={hbox.y1 - hbox.y0 + 100}>
+                      <rect x={hbox.x0 - 50} y={hbox.y0 - 50} width={hbox.x1 - hbox.x0 + 100} height={hbox.y1 - hbox.y0 + 100} fill="url(#inkSweep)" />
                     </mask>
                   </>
                 );
@@ -187,7 +209,7 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
             : null}
           {target ? (
             <clipPath id="countryClip">
-              <path d={paths.find((p) => p.iso === code)?.d} />
+              <path d={paths.find((p) => p.iso === litCode)?.d} />
             </clipPath>
           ) : null}
         </defs>
@@ -207,17 +229,17 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
           </g>
         ))}
         <g filter="url(#landDepth)">
-          {paths.filter((p) => p.iso !== code).map((p) => (
+          {paths.filter((p) => p.iso !== litCode).map((p) => (
             <path key={p.iso + p.d.length} d={p.d} fill={doc.land} />
           ))}
         </g>
         {/* Terrain: Natural Earth shaded relief, multiplied into the paper (mountains darken it, plains stay clean). */}
         <image href={staticFile("overlays/map/relief_world.jpg")} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" style={{ mixBlendMode: "multiply" }} opacity={0.85} />
-        {paths.filter((p) => p.iso !== code).map((p) => (
+        {paths.filter((p) => p.iso !== litCode).map((p) => (
           <path key={`b${p.iso}${p.d.length}`} d={p.d} fill="none" stroke={doc.landLine} strokeWidth={0.9 * unit} strokeLinejoin="round" />
         ))}
         {/* The country: hatched in archive red, its border inked, lifted a little off the page. */}
-        {paths.filter((p) => p.iso === code).map((p) => (
+        {paths.filter((p) => p.iso === litCode).map((p) => (
           <g key={p.iso} filter="url(#lift)" transform={`translate(${-3 * unit * lit} ${-6 * unit * lit})`}>
             <path d={p.d} fill={doc.land} />
             <image href={staticFile("overlays/map/relief_world.jpg")} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" clipPath="url(#countryClip)" style={{ mixBlendMode: "multiply" }} opacity={0.85} />
@@ -240,7 +262,7 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
             const placed = [{ x0: labelX - 30, x1: labelX + CARD_W + 30, y0: labelY - 30, y1: labelY + 230 }];
             const out: React.ReactNode[] = [];
             for (const l of labels) {
-              if (l.iso === code) continue;
+              if (l.iso === litCode) continue;
               const sx = (l.x - (cx - vw / 2)) / unit + mx;
               const sy = (l.y - (cy - vh / 2)) / unit + my;
               if (l.w / unit < 170 || l.h / unit < 70) continue;
@@ -291,9 +313,16 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
             return out;
           })()
         : null}
-      {target ? (
+      {target || hasPlaces ? (
         <>
           <svg width={width} height={height} style={{ position: "absolute", translate: `${mx}px ${my}px`, overflow: "visible" }}>
+            {/* Places: an ink dot each, printed as the camera lands. */}
+            {(places ?? []).map((p, i) => {
+              const k = prog(frame, zEnd - 4 + i * 3, 8, EASE.reveal);
+              return (
+                <circle key={i} cx={(X(p.lon) - (cx - vw / 2)) / unit} cy={(Y(p.lat) - (cy - vh / 2)) / unit} r={9 * k} fill={doc.paperInk} opacity={0.85} />
+              );
+            })}
             {/* A pen accelerates then slows, so the ring uses the in-out camera ease, not the UI reveal ease. */}
             <InkPath d={ring.d} at={zEnd - 2} dur={16} length={ring.len} width={4} opacity={0.9} ease={EASE.camera} />
             <InkPath
@@ -306,6 +335,11 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
               opacity={0.75}
             />
           </svg>
+          {(places ?? []).filter((p) => p.label).map((p, i) => (
+            <WipeIn key={`pl${i}`} at={zEnd + 2 + i * 3} style={{ position: "absolute", left: (X(p.lon) - (cx - vw / 2)) / unit + mx + 20, top: (Y(p.lat) - (cy - vh / 2)) / unit + my - 18 }}>
+              <div style={{ ...labelStyle(30, doc.paperInk), letterSpacing: "0.16em", whiteSpace: "nowrap", mixBlendMode: "multiply" }}>{p.label}</div>
+            </WipeIn>
+          ))}
           <div style={{ position: "absolute", left: labelX + lx, top: labelY + ly, width: CARD_W, display: "flex", flexDirection: "column", alignItems: onRight ? "flex-start" : "flex-end" }}>
             <LineReveal lines={[countryName]} at={zEnd + 9} align={onRight ? "left" : "right"} style={{ ...titleStyle(112, doc.paperInk), fontStyle: "italic" }} />
             {breedName ? (

@@ -25,6 +25,13 @@ export const originMapSchema = z.object({
    * script's own words.
    */
   neighbourLabels: z.boolean().optional(),
+  /**
+   * Places to mark (towns, a coast, an island): an ink dot each, optionally a printed name. When given, the
+   * camera and the ring frame the places instead of the whole country. r = radius to frame, in degrees.
+   */
+  places: z.array(z.object({ lat: z.number(), lon: z.number(), label: z.string().optional(), r: z.number().positive().optional() })).optional(),
+  /** false: don't light a country (a region spanning a border); the places carry the map. */
+  lit: z.boolean().optional(),
 });
 
 export type OriginMapProps = z.infer<typeof originMapSchema>;

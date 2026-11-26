@@ -1,0 +1,504 @@
+"""breed-doc planner: script cues + word timings -> the video's beats (BreedDocVideo props).
+
+  tools/.venv/Scripts/python -I src/packs/breed-doc/plan/plan.py --project extinct-breeds [--profile final|draft]
+
+The model plans, code draws: this reads only data (the parsed script, the voiceover's word timings, the
+checked archive picks, the verified quotes, the clip library and the project's plan.config.json) and writes
+out/<project>/plan/props.json plus plan.json (every beat with why it is there) and judgement.json (every
+decision the planner made on its own, for the report's "Judgement calls").
+
+Each script cue becomes a visual anchored to the word where the cue sits:
+  # CHAPTER -> chapter card in the chapter's silence (not on the cold open: no intro)
+  [MAP: place] -> origin_map with the place (coordinates from plan.config.json)
+  [CARD: ...] -> breed_card over the breed's archive photo; fields marked "no reliable record" are dropped, and a
+                 number is shown only if a [SOURCE:] in the same chapter backs the same number
+  [NEWSPAPER: ...] -> newspaper_clip with the verified wording (projects/<p>/quotes.json)
+  [STAT: ...] -> timeline (dates and words), stat_bars (shares), or size_compare by weight (huge gaps)
+  [ARCHIVE: ...] -> archive_photo (2.5D, depth layers), held until the next cue
+  [BREED: living breed] -> that breed's checked clips, only while the line names it (plan.config mentions)
+Time between cues is filled with more archive images of the chapter's own breed (never another breed).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "tools" / "render"))
+sys.path.insert(0, str(ROOT / "tools" / "script"))
+import parse  # noqa: E402
+from prepare import FPS, SFX_DIR, Prep  # noqa: E402
+
+MAX_CLIP = 5.0
+NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+
+
+def load(p: Path, default=None):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+# ---------------------------------------------------------------- timing
+
+
+def word_times(project: str) -> tuple[list[dict], float, str]:
+    """Every spoken line with its words' start times. WhisperX timings when present, else spread by length."""
+    vdir = ROOT / "out" / project / "voice"
+    meta = load(vdir / "voiceover.lines.json")
+    if meta is None:
+        raise SystemExit("no voiceover yet (tools/voice/voice.py)")
+    words = load(vdir / "voiceover.words.json")
+    lines = []
+    if words:
+        for ln, wl in zip(meta["lines"], words["lines"]):
+            ws = [w["start"] for w in wl["words"]]
+            if len(ws) != len(ln["text"].split()):
+                ws = _spread(ln)
+            lines.append({**ln, "wordStarts": ws})
+        src = "whisperx"
+    else:
+        lines = [{**ln, "wordStarts": _spread(ln)} for ln in meta["lines"]]
+        src = "estimated from line timings (no WhisperX timings yet)"
+    return lines, meta["durationSeconds"], src
+
+
+def _spread(ln: dict) -> list[float]:
+    ws = ln["text"].split()
+    total = sum(len(w) + 1 for w in ws)
+    t, out = ln["start"], []
+    for w in ws:
+        out.append(round(t, 3))
+        t += (ln["end"] - ln["start"]) * (len(w) + 1) / total
+    return out
+
+
+def find_phrase(lines: list[dict], chapter: int, phrase: str, end: bool) -> float | None:
+    """Time of a phrase's first word (or the end of its last word) in a chapter."""
+    norm = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("’", "'"))
+    target = norm(phrase).split()
+    for ln in lines:
+        if ln["chapter"] != chapter:
+            continue
+        ws = [norm(w) for w in ln["text"].split()]
+        for i in range(len(ws) - len(target) + 1):
+            if ws[i:i + len(target)] == target:
+                if not end:
+                    return ln["wordStarts"][i]
+                j = i + len(target)
+                return ln["wordStarts"][j] if j < len(ws) else ln["end"]
+    return None
+
+
+# ---------------------------------------------------------------- cue helpers
+
+
+def sources_in_chapter(doc: dict, ci: int) -> list[tuple[list[str], str]]:
+    """(numbers in the cue a [SOURCE:] follows, source text) for a chapter."""
+    out = []
+    for par in doc["chapters"][ci]["paragraphs"]:
+        prev = None
+        for it in par["items"]:
+            if it["kind"] == "cue" and it["name"] == "SOURCE":
+                if prev is not None:
+                    out.append((NUM_RE.findall(" ".join(prev["args"])), " | ".join(it["args"])))
+            elif it["kind"] == "cue":
+                prev = it
+    return out
+
+
+def source_after(par_items: list[dict], cue: dict) -> str | None:
+    seen = False
+    for it in par_items:
+        if it is cue:
+            seen = True
+            continue
+        if seen and it["kind"] == "cue":
+            return " | ".join(it["args"]) if it["name"] == "SOURCE" else None
+    return None
+
+
+def kv(arg: str) -> tuple[str, str]:
+    k, _, v = arg.partition(":")
+    return k.strip(), v.strip()
+
+
+class Planner:
+    def __init__(self, project: str, profile: str):
+        self.project = project
+        self.pdir = ROOT / "projects" / project
+        self.cfg = load(self.pdir / "plan.config.json")
+        self.picks = load(self.pdir / "archive.picks.json", {"items": {}})["items"]
+        self.quotes = load(self.pdir / "quotes.json", {"clips": []})["clips"]
+        self.p = Prep(project, profile)
+        self.p.group_field = "breed"
+        self.judgement: list[str] = []
+        self.missing: list[str] = []
+        self.used_images: dict[str, int] = {}
+        self.focus_cache = load(self.pdir / "focus.json", {}) or {}
+
+    # ------------------------------------------------------------ archive images
+    def images(self, item_id: str) -> list[dict]:
+        it = self.picks.get(item_id) or {}
+        return [im for im in it.get("images", []) if (ROOT / im["file"]).exists()]
+
+    def archive_visual(self, item_id: str, variant: int = 0, focus=None, push=None) -> dict | None:
+        ims = self.images(item_id)
+        if not ims:
+            return None
+        im = ims[variant % len(ims)]
+        name = Path(im["file"]).name
+        image = {"src": self.p.copy(ROOT / im["file"], "archive", name), "width": im["width"], "height": im["height"]}
+        layers = None
+        if im.get("layers"):
+            layers = {k: self.p.copy(ROOT / v, "archive", Path(v).name) for k, v in im["layers"].items()}
+        g = im.get("gemini") or {}
+        f = focus or [min(0.9, max(0.1, g.get("subject_x", 0.5))), min(0.9, max(0.1, g.get("subject_y", 0.45)))]
+        # Alternate moves on repeats: the subject push, then a wider drift across the other side.
+        n = self.used_images.get(im["file"], 0)
+        self.used_images[im["file"]] = n + 1
+        if n % 2 == 1 and not focus:
+            f = [1 - f[0] * 0.6 - 0.2, f[1]]
+        cover_scale = max(1920 / im["width"], 1080 / im["height"])
+        framing = "full" if cover_scale <= 1.6 else "print"
+        mono = g.get("image_kind") in ("photograph", "engraving_or_print", "drawing") and self._is_mono(ROOT / im["file"])
+        v = {"component": "archive_photo", "image": image, "focus": [round(f[0], 3), round(f[1], 3)],
+             "push": push or ([1.0, 1.12] if n % 2 == 0 else [1.1, 1.02]), "framing": framing, "archiveId": item_id, "mono": mono}
+        if layers and framing == "full":
+            v["layers"] = layers
+        return v
+
+    @staticmethod
+    def _is_mono(path: Path) -> bool:
+        from PIL import Image, ImageStat
+
+        im = Image.open(path).convert("RGB").resize((64, 64))
+        r, g, b = ImageStat.Stat(im).mean
+        hsv = Image.open(path).convert("HSV").resize((64, 64))
+        return ImageStat.Stat(hsv).mean[1] < 40
+
+    def breed_photo(self, breed: str) -> dict | None:
+        """The breed's best archive image as breed media (for cards)."""
+        for item, it in self.picks.items():
+            if it.get("breed") == breed:
+                for im in self.images(item):
+                    g = im.get("gemini") or {}
+                    return {"kind": "photo", "still": {"src": self.p.copy(ROOT / im["file"], "archive", Path(im["file"]).name),
+                                                       "width": im["width"], "height": im["height"]},
+                            "head": [round(g.get("subject_x", 0.5), 3), round(g.get("subject_y", 0.4), 3)]}
+        return None
+
+    # ------------------------------------------------------------ cue -> visual
+    def newspaper(self, cue: dict) -> dict | None:
+        raw = " | ".join(cue["args"])
+        for q in self.quotes:
+            if _norm(q["cue"]) == _norm(raw):
+                if q["status"] != "verified":
+                    self.missing.append(f"newspaper quote not verified: {raw}")
+                    return None
+                return {"component": "newspaper_clip", **{k: v for k, v in q["onScreen"].items() if v}}
+        self.missing.append(f"newspaper cue has no checked wording in quotes.json: {raw}")
+        return None
+
+    def card(self, cue: dict, ci: int) -> dict:
+        name = cue["args"][0]
+        b = self.cfg["breeds"].get(name.lower(), {"name": name.title(), "accent": "#8A5A2B"})
+        sourced = sources_in_chapter(self.doc, ci)
+        rows = []
+        for arg in cue["args"][1:]:
+            k, v = kv(arg)
+            if "no reliable record" in v.lower():
+                self.judgement.append(f"{b['name']} card: '{k}' left off (the script marks it 'no reliable record').")
+                continue
+            nums = NUM_RE.findall(v)
+            if nums and not any(set(nums) <= set(sn) for sn, _ in sourced):
+                self.judgement.append(f"{b['name']} card: '{k}: {v}' left off: no [SOURCE:] in this chapter backs that number "
+                                      f"(add a [SOURCE:] after the [CARD:] to show it).")
+                continue
+            rows.append({"label": k[:1].upper() + k[1:], "display": v})
+        if len(rows) > 4:
+            self.judgement.append(f"{b['name']} card: {len(rows)} fields, showing the first 4 ({', '.join(r['label'] for r in rows[4:])} left off).")
+            rows = rows[:4]
+        media = self.breed_photo(name.lower())
+        v = {"component": "breed_card", "breed": {"name": b["name"], "accent": b["accent"], **({"media": media} if media else {})}, "rows": rows}
+        if media and media["still"]["width"] < 1300:
+            v["blurBackground"] = True
+        return v
+
+    def stat(self, cue: dict, src: str | None, ci: int) -> dict:
+        title, *rows = cue["args"]
+        title = title[:1].upper() + title[1:]
+        parsed = []
+        for r in rows:
+            m = re.match(r"^(.*?)\s*(~?\d[\d.,]*(?:-\d[\d.,]*)?\s*(?:%|kg|cm)?)\s*(\(.*\))?$", r.strip())
+            parsed.append((r, m))
+        years = [re.match(r"^(\d{3,4})\s+(.+)$", r.strip()) for r in rows]
+        if all(years):
+            return {"component": "timeline", "title": title, "steps": [{"when": y.group(1), "text": y.group(2)} for y in years],
+                    **({"source": src} if src else {})}
+        if all(m and "%" in m.group(2) for _, m in parsed):
+            return {"component": "stat_bars", "title": title, "max": 100, **({"source": src} if src else {}),
+                    "rows": [{"name": (m.group(1) + (" " + m.group(3) if m.group(3) else "")).strip(), "value": float(NUM_RE.findall(m.group(2))[0]),
+                              "display": m.group(2).strip(), "accent": "#B23A28" if i == 0 else "#6A6052"} for i, (_, m) in enumerate(parsed)]}
+        if all(m and "kg" in m.group(2) for _, m in parsed):
+            figs = []
+            for _, m in parsed:
+                nums = [float(x) for x in NUM_RE.findall(m.group(2))]
+                kind = "bear" if "bear" in m.group(1).lower() and "dog" not in m.group(1).lower() else "dog"
+                figs.append({"kind": kind, "name": m.group(1).strip(), "weightKg": sum(nums) / len(nums), "display": m.group(2).strip(),
+                             "accent": "#3F6275" if kind == "dog" else "#5A4632"})
+            ws = [f["weightKg"] for f in figs]
+            if max(ws) / min(ws) >= 10:
+                self.judgement.append(f"'{title}' stat: weights differ {max(ws) / min(ws):.0f}x, so shown as silhouettes sized by weight "
+                                      "(each grows with the cube root of its mid-range weight) instead of bars.")
+                return {"component": "size_compare", "scaleBy": "weight", "title": title, "figures": figs, **({"source": src} if src else {})}
+        raise SystemExit(f"STAT cue the planner can't draw: {cue['args']}")
+
+    def map(self, cue: dict) -> dict:
+        place = cue["args"][0]
+        m = self.cfg["maps"].get(place)
+        if not m:
+            raise SystemExit(f"no map settings for '{place}' in plan.config.json")
+        return {"component": "origin_map", "accent": "#B23A28", **m}
+
+    # ------------------------------------------------------------ the plan
+    def build(self) -> dict:
+        self.lines, total, self.timing_src = word_times(self.project)
+        _, self.doc = parse.load(self.pdir / load(self.pdir / "project.json")["script"])
+        self.judgement.append(f"Timings: {self.timing_src}.")
+        total_f = int(round(total * FPS))
+        reqs = []  # {t, dur (s) or None = hold, visual, why, chapter, kind}
+        line_by_chapter = {}
+        for ln in self.lines:
+            line_by_chapter.setdefault(ln["chapter"], []).append(ln)
+
+        # chapter cards
+        for ci, ch in enumerate(self.doc["chapters"]):
+            first = line_by_chapter[ci][0]
+            if ci == 0:
+                self.judgement.append("No chapter card on the cold open (the guide: no intro; the video opens straight on the story).")
+                continue
+            t0 = max(0.0, first["start"] - 1.0)
+            reqs.append({"t": t0, "dur": 2.0, "chapter": ci, "kind": "chapter", "why": f"# CHAPTER: {ch['title']}",
+                         "visual": {"component": "chapter_card", "title": ch["title"], "accent": "#B23A28",
+                                    **({"media": m} if (m := self.breed_photo(self.cfg["chapterBreed"][ci])) else {})}})
+
+        # cues, anchored at their word
+        for ln in self.lines:
+            ci = ln["chapter"]
+            par = self.doc["chapters"][ci]["paragraphs"][ln["paragraph"]]
+            cues = [(c, False) for c in ln["cues"]] + [(c, True) for c in ln.get("cuesAfter", [])]
+            for c, after in cues:
+                at = ln["end"] if after or c["atWord"] >= len(ln["wordStarts"]) else ln["wordStarts"][c["atWord"]]
+                item = next((it for it in par["items"] if it.get("kind") == "cue" and it["name"] == c["name"] and it["args"] == c["args"]), None)
+                src = source_after(par["items"], item) if item else None
+                name = c["name"]
+                why = f"[{name}: {' | '.join(c['args'])}]"
+                if name == "MAP":
+                    reqs.append({"t": at, "dur": 4.2, "chapter": ci, "kind": "map", "why": why, "visual": self.map(c)})
+                elif name == "CARD":
+                    reqs.append({"t": at, "dur": 5.0, "chapter": ci, "kind": "card", "why": why, "visual": self.card(c, ci)})
+                elif name == "NEWSPAPER":
+                    v = self.newspaper(c)
+                    if v:
+                        nlines = len(v.get("quote", v["headline"])) // 40 + 1
+                        reqs.append({"t": at, "dur": max(5.5, 2.4 + nlines * 0.6 + 1.6), "chapter": ci, "kind": "newspaper", "why": why, "visual": v})
+                elif name == "STAT":
+                    reqs.append({"t": at, "dur": 6.0, "chapter": ci, "kind": "stat", "why": why + (f" [SOURCE: {src}]" if src else ""), "visual": self.stat(c, src, ci)})
+                elif name == "ARCHIVE":
+                    reqs.append({"t": at, "dur": None, "chapter": ci, "kind": "archive", "why": why, "cue": c["args"][0]})
+                elif name in ("BREED", "SOURCE"):
+                    pass  # BREED: extinct breeds set the chapter's subject (plan.config chapterBreed); living ones go by mentions
+                else:
+                    self.judgement.append(f"Unknown cue [{name}] ignored.")
+
+        # mentions: living-breed clips and named archive items, only while the line names them
+        for m in self.cfg.get("mentions", []):
+            t0 = find_phrase(self.lines, m["chapter"], m["from"], end=False)
+            t1 = find_phrase(self.lines, m["chapter"], m["to"], end=True)
+            if t0 is None or t1 is None:
+                raise SystemExit(f"mention not found in chapter {m['chapter']}: {m['from']} .. {m['to']}")
+            reqs.append({"t": t0, "dur": max(1.5, t1 - t0 + 0.25), "chapter": m["chapter"], "kind": "breed" if "breed" in m else "mention",
+                         "why": f"line names {m.get('breed') or m.get('item')}: '{m['from']} ... {m['to']}'", "mention": m})
+
+        reqs.sort(key=lambda r: (r["t"], 0 if r["kind"] == "chapter" else 1))
+        return self.layout(reqs, total, total_f)
+
+    def layout(self, reqs: list[dict], total: float, total_f: int) -> dict:
+        beats: list[dict] = []
+        cursor = 0  # frames
+        chapter_of = lambda t: max([ln["chapter"] for ln in self.lines if ln["start"] - 1.05 <= t] or [0])
+        pools: dict[int, int] = {}
+
+        def add(visual: dict, frames: int, why: str, ci: int):
+            nonlocal cursor
+            if frames <= 0:
+                return
+            beats.append({"id": f"b{len(beats) + 1:03d}", "durationInFrames": frames, "visual": visual, "note": why, "chapter": ci})
+            cursor += frames
+
+        def filler(until: int, ci: int, why: str):
+            """Archive images of the chapter's own subjects, 3.5..6.5 s each, until the frame `until`."""
+            while until - cursor >= 1:
+                left = until - cursor
+                n = left if left <= int(6.5 * FPS) else (left // 2 if left < 9 * FPS else int(5.5 * FPS))
+                if n < int(1.2 * FPS) and beats:
+                    beats[-1]["durationInFrames"] += n  # too short to cut to: the previous shot holds
+                    cursor_add(n)
+                    return
+                items = [i for i in self.cfg["chapterItems"][str(ci)] if self.images(i)]
+                if not items:
+                    raise SystemExit(f"chapter {ci} has no archive images at all")
+                k = pools.get(ci, 0)
+                pools[ci] = k + 1
+                item = items[k % len(items)]
+                v = self.archive_visual(item, variant=k // len(items))
+                add(v, n, f"between cues: archive '{item}' ({why})", ci)
+
+        def cursor_add(n):
+            nonlocal cursor
+            cursor += n
+
+        def cur():
+            return cursor
+
+        for i, r in enumerate(reqs):
+            start = int(round(r["t"] * FPS))
+            nxt = int(round(reqs[i + 1]["t"] * FPS)) if i + 1 < len(reqs) else total_f
+            ci = r["chapter"]
+            if start > cursor:
+                filler(start, chapter_of(r["t"]) if r["kind"] != "chapter" else max(0, ci - 1), "before " + r["why"][:60])
+            if cursor >= total_f:
+                break
+            if r["kind"] == "archive":
+                end = max(nxt, cursor + int(3.0 * FPS))
+                cue = r["cue"]
+                item = self.item_for_cue(cue)
+                hint = self.cfg.get("focusHints", {}).get(cue)
+                if not item:
+                    self.missing.append(f"[ARCHIVE: {cue}] no checked image; used the chapter's other archive images")
+                    filler(min(end, total_f), ci, "missing " + cue[:40])
+                    continue
+                focus = self.focus_for(item, hint["target"]) if hint else None
+                first = min(end, total_f) - cursor
+                n1 = first if first <= int(7 * FPS) else int(5.5 * FPS)
+                add(self.archive_visual(item, 0, focus=focus, push=hint.get("push") if hint else None), n1, r["why"], ci)
+                if min(end, total_f) > cursor:
+                    filler(min(end, total_f), ci, "after " + cue[:40])
+            elif r["kind"] == "breed":
+                frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                self.breed_clips(r, frames, ci, add, filler, cur)
+            elif r["kind"] == "mention":
+                frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                v = self.archive_visual(r["mention"]["item"])
+                if v:
+                    add(v, frames, r["why"], ci)
+            else:
+                frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                add(r["visual"], frames, r["why"], ci)
+        if cursor < total_f:
+            filler(total_f, self.lines[-1]["chapter"], "end")
+        # trim any overshoot
+        while cursor > total_f and beats:
+            over = cursor - total_f
+            cut = min(over, beats[-1]["durationInFrames"] - 1)
+            beats[-1]["durationInFrames"] -= cut
+            cursor -= cut
+            if cut == 0:
+                break
+        return {"beats": beats, "totalFrames": total_f}
+
+    def breed_clips(self, r: dict, frames: int, ci: int, add, filler, cur):
+        name = r["mention"]["breed"]
+        b = self.cfg["breeds"][name]
+        left = frames
+        k = 0
+        while left > 0:
+            n = min(left, int(MAX_CLIP * FPS))
+            if left - n < int(1.2 * FPS) and left > n:
+                n = left // 2
+            got = self.p.group_media({"group": b["clipKey"], "prefer": "video"}, n)
+            if not got:
+                self.missing.append(f"no checked clip of {b['name']} for '{r['mention']['from']}...': used {self.cfg['chapterBreed'][ci]} archive instead")
+                filler(cur() + left, ci, "no clip of " + b["name"])
+                return
+            if got["kind"] == "video":
+                add({"component": "breed_clip", "shot": got["shot"], "breed": {"name": b["name"], "accent": b["accent"]}, "showTag": k == 0}, n, r["why"], ci)
+            else:
+                add({"component": "photo_motion", "still": got["still"], "head": got["head"], "breed": {"name": b["name"], "accent": b["accent"]},
+                     "showTag": k == 0}, n, r["why"] + " (photo)", ci)
+            left -= n
+            k += 1
+
+    def item_for_cue(self, cue: str) -> str | None:
+        base = cue.split(" - slow push-in")[0].strip()
+        for item, it in self.picks.items():
+            if it.get("kind") == "cue" and _norm(it["cue"]) == _norm(base) and self.images(item):
+                return item
+        return None
+
+    def focus_for(self, item: str, target: str) -> list[float] | None:
+        """Where a named detail sits in the item's first image (asked once, cached in focus.json)."""
+        key = f"{item}:{target}"
+        if key in self.focus_cache:
+            return self.focus_cache[key]
+        im = self.images(item)[0]
+        sys.path.insert(0, str(ROOT / "tools"))
+        from clipfinder.gemini import Gemini
+        import io
+        from PIL import Image
+
+        sys.path.insert(0, str(ROOT / "tools" / "archive"))
+        import sources
+
+        pil = Image.open(ROOT / im["file"]).convert("RGB")
+        pil.thumbnail((900, 900))
+        buf = io.BytesIO()
+        pil.save(buf, "JPEG", quality=88)
+        g = Gemini(sources.env("GEMINI_API_KEY"), ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], 8, 400)
+        ans = g.ask([buf.getvalue()], f"Where is the centre of the {target} in this image? Answer x and y as fractions of width and height (0..1).",
+                    {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}}, "required": ["x", "y"]}, cache_salt="focus-1")
+        f = [round(min(0.95, max(0.05, ans["x"])), 3), round(min(0.95, max(0.05, ans["y"])), 3)]
+        self.focus_cache[key] = f
+        (self.pdir / "focus.json").write_text(json.dumps(self.focus_cache, indent=1), encoding="utf-8")
+        return f
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", s.lower().replace("’", "'")).strip()
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--project", required=True)
+    ap.add_argument("--profile", default="final")
+    a = ap.parse_args()
+    pl = Planner(a.project, a.profile)
+    plan = pl.build()
+    out = ROOT / "out" / a.project / "plan"
+    out.mkdir(parents=True, exist_ok=True)
+    # sounds the beats cue
+    meta = load(SFX_DIR / "sfx.json", {})
+    sfx = {n: pl.p.copy(SFX_DIR / meta[n]["file"], "sfx", meta[n]["file"]) for n in
+           ["whoosh_soft", "paper_slide", "pen_scratch", "marker_squeak", "type_thud", "bass_hit"] if n in meta}
+    vo = pl.p.copy(ROOT / "out" / a.project / "voice" / "voiceover.wav", "voice", "voiceover.wav")
+    beats = [{k: v for k, v in b.items() if k not in ("chapter", "note")} | {"note": b["note"][:300]} for b in plan["beats"]]
+    props = {"fixtureLabel": False, "popSfx": "emphasis", "beats": beats, "captions": {"lines": []}, "sfxFiles": sfx, "voiceover": vo}
+    (out / "props.json").write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+    (out / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    credits = {sid: s for sid, s in pl.p.used_sources.items()}
+    (out / "judgement.json").write_text(json.dumps({"judgement": pl.judgement, "missing": pl.missing + pl.p.missing,
+                                                    "clipSources": credits}, ensure_ascii=False, indent=1), encoding="utf-8")
+    kinds = {}
+    for b in plan["beats"]:
+        kinds[b["visual"]["component"]] = kinds.get(b["visual"]["component"], 0) + 1
+    print(f"plan: {len(beats)} beats, {plan['totalFrames']} frames ({plan['totalFrames'] / FPS:.1f} s): {kinds}")
+    for m in pl.missing + pl.p.missing:
+        print("MISSING:", m)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

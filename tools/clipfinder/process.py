@@ -226,7 +226,7 @@ def _breed_check(cand: dict, emb, pack: dict) -> str | None:
         return f"breed '{key}' is not in the pack's breed list"
     bc = pack.get("breedCheck", {})
     others = {k: v["prompts"] for k, v in breeds.items() if k != key}
-    others.update({c: [c] for c in bc.get("contrast", [])})
+    others.update({c: [c] for c in bc.get("contrast", []) if c not in breeds[key].get("excludeContrast", [])})
     r = vision.breed_check(emb, breeds[key]["prompts"], others)
     cand["breed_check"] = r
     if not r["top"] or r["score"] < bc.get("minScore", 0.45):
@@ -363,7 +363,8 @@ def _stage_gemini(cand: dict, cdir: Path, pack: dict, log) -> None:
     breeds = pack["breeds"]
     key = cand["breed"]
     others = [v["name"] for k, v in breeds.items() if k != key] + [
-        c.replace("a photo of an ", "").replace("a photo of a ", "") for c in pack["breedCheck"].get("contrast", [])]
+        c.replace("a photo of an ", "").replace("a photo of a ", "") for c in pack["breedCheck"].get("contrast", [])
+        if c not in breeds[key].get("excludeContrast", [])]
     tags = {t: v["prompts"][0] for t, v in pack["tags"].items()}
     ans = g.check(pick, breeds[key]["name"], others, tags)  # GeminiQuota / GeminiError go to the driver
     cand["gemini_check"] = ans

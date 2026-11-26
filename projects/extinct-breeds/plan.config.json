@@ -1,0 +1,46 @@
+{
+  "_about": "Planner settings for this video (src/packs/breed-doc/plan/plan.py). Facts the script implies but doesn't spell out (map coordinates, which archive items belong to which chapter, which sentence names a living breed). Coordinates are not shown on screen.",
+  "breeds": {
+    "turnspit dog": { "name": "Turnspit dog", "accent": "#8A5A2B", "extinct": true },
+    "salish woolly dog": { "name": "Salish woolly dog", "accent": "#6E7F4E", "extinct": true },
+    "tahltan bear dog": { "name": "Tahltan bear dog", "accent": "#3F6275", "extinct": true },
+    "st. john's water dog": { "name": "St. John's water dog", "accent": "#2F6B63", "extinct": true },
+    "moscow water dog": { "name": "Moscow water dog", "accent": "#5B4E7A", "extinct": true },
+    "welsh corgi": { "name": "Welsh corgi", "accent": "#8A5A2B", "clipKey": "welsh_corgi" },
+    "labrador retriever": { "name": "Labrador retriever", "accent": "#2F6B63", "clipKey": "labrador_retriever" },
+    "newfoundland": { "name": "Newfoundland", "accent": "#2F6B63", "clipKey": "newfoundland" },
+    "black russian terrier": { "name": "Black Russian Terrier", "accent": "#5B4E7A", "clipKey": "black_russian_terrier" }
+  },
+  "maps": {
+    "Abergavenny, Wales": { "countryCode": "GB", "countryName": "Abergavenny, Wales", "places": [{ "lat": 51.824, "lon": -3.017, "r": 0.5 }] },
+    "Great Britain": { "countryCode": "GB", "countryName": "Great Britain" },
+    "Salish Sea - Seattle and Vancouver, Pacific Northwest": { "countryCode": "CA", "lit": false, "countryName": "Salish Sea", "breedName": "Pacific Northwest",
+      "places": [{ "lat": 47.606, "lon": -122.332, "label": "Seattle" }, { "lat": 49.283, "lon": -123.121, "label": "Vancouver" }] },
+    "Atlin, British Columbia and Carcross, Yukon": { "countryCode": "CA", "countryName": "Atlin, British Columbia", "breedName": "Carcross, Yukon",
+      "places": [{ "lat": 59.578, "lon": -133.689, "label": "Atlin" }, { "lat": 60.167, "lon": -134.706, "label": "Carcross" }] },
+    "Newfoundland": { "countryCode": "CA", "countryName": "Newfoundland", "places": [{ "lat": 48.9, "lon": -55.9, "r": 2.6 }] },
+    "Moscow, USSR": { "countryCode": "RU", "countryName": "Moscow, USSR", "neighbourLabels": false, "places": [{ "lat": 55.756, "lon": 37.617, "r": 0.8 }] }
+  },
+  "chapterBreed": ["turnspit dog", "turnspit dog", "salish woolly dog", "tahltan bear dog", "st. john's water dog", "moscow water dog", "turnspit dog"],
+  "chapterItems": {
+    "0": ["whiskey_case", "turnspit_extra", "wheel_newcastle_1869"],
+    "1": ["wheel_engraving_1800", "wheel_newcastle_1869", "turnspit_extra", "kitchen_spit", "clock_jack", "whiskey_case"],
+    "2": ["kane_weaving", "salish_blanket", "salish_extra", "mutton_pelt", "mutton_reconstruction"],
+    "3": ["tahltan_man", "tahltan_extra"],
+    "4": ["nell_1856", "la_poile_1971", "sjwd_extra", "newfoundland_fishing"],
+    "5": ["red_star", "moscow_extra"],
+    "6": ["whiskey_case"]
+  },
+  "_mentions": "Spans where a line names something specific: shown from the first word of 'from' to the last word of 'to'. 'breed' = a living breed's clips (only while the line names it); 'item' = an archive item.",
+  "mentions": [
+    { "chapter": 0, "from": "One of them, a Soviet rescue dog", "to": "We'll get to that.", "item": "moscow_extra" },
+    { "chapter": 0, "from": "And one of them is,", "to": "near you right now.", "item": "nell_1856" },
+    { "chapter": 1, "from": "Bondeson suspects", "to": "Nobody can prove it.", "breed": "welsh corgi" },
+    { "chapter": 4, "from": "That something new is the", "to": "Labrador retriever.", "breed": "labrador retriever" },
+    { "chapter": 4, "from": "The Newfoundland too,", "to": "you've ever met.", "breed": "newfoundland" },
+    { "chapter": 5, "from": "One project was a water rescue dog,", "to": "drag a person back.", "breed": "newfoundland" },
+    { "chapter": 5, "from": "The program was dropped,", "to": "Black Russian Terrier.", "breed": "black russian terrier" }
+  ],
+  "_focusHints": "Archive cue extras: where the camera pushes for a cue that names a detail.",
+  "focusHints": { "Whiskey taxidermy turnspit, Abergavenny Museum display case - slow push-in on the flowers": { "target": "flowers", "push": [1.0, 1.32] } }
+}

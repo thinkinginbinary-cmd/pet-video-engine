@@ -74,9 +74,12 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
         ) : null}
       </Scrim>
       {facts.length ? (
+        // Figures are big; worded facts ("short-legged, long-bodied") shrink so the row always fits the frame.
         <Scrim spread={[120, 70]} style={{ position: "absolute", left: 128 + tx * 1.3, bottom: 100 + ty * 1.3, display: "flex" }}>
           {facts.map((r, i) => {
             const [fig, unit] = splitUnit(r.display);
+            const chars = facts.reduce((n, f) => n + f.display.length, 0);
+            const valueSize = Math.max(56, Math.min(112, Math.floor((1600 - 96 * facts.length) / (chars * 0.5))));
             return (
               <div
                 key={i}
@@ -93,7 +96,7 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
                   <div style={{ ...labelStyle(32, doc.text), textShadow }}>{r.label}</div>
                 </WipeIn>
                 {/* The unit is part of the figure's move (it locks with it), not a separate entrance. */}
-                <NumberLock at={19 + i * 5} style={{ ...numberStyle(112), textShadow }}>
+                <NumberLock at={19 + i * 5} style={{ ...numberStyle(valueSize), textShadow }}>
                   {fig}
                   {unit ? <span style={{ ...labelStyle(40, doc.text), marginLeft: 14, letterSpacing: "0.12em" }}>{unit}</span> : null}
                 </NumberLock>

@@ -121,12 +121,23 @@ class Gemini:
 
     # -------------------------------------------------------- the call
     def check(self, frames: list[np.ndarray], breed: str, others: list[str], tags: dict[str, str]) -> dict:
-        """Asks the first model in the list; if it is overloaded or rate-limited, the next one.
+        """Breed / welfare / text check of one shot (see _prompt)."""
+        ans = self.ask([_jpeg(f) for f in frames], _prompt(breed, others, tags, len(frames)), _schema(list(tags)),
+                       cache_salt=str(PROMPT_VERSION), hash_schema=False)  # keeps earlier cached answers
+        cached = ans.pop("cached")
+        model = ans.get("model")
+        ans = {k: ans.get(k) for k in ("is_breed", "breed_seen", "breed_confidence", "aggression_or_injury",
+                                       "welfare_notes", "on_screen_text", "real_footage", "tags")}
+        ans["tags"] = [t for t in (ans.get("tags") or []) if t in tags]
+        ans["model"] = model
+        return {**ans, "cached": cached}
+
+    def ask(self, jpgs: list[bytes], prompt: str, schema: dict, cache_salt: str = "", hash_schema: bool = True) -> dict:
+        """One question about some JPEG images, answered as JSON matching schema. Asks the first model in
+        the list; if it is overloaded or rate-limited, the next one. Cached by models, salt, prompt and images.
         The answer records which model gave it."""
-        jpgs = [_jpeg(f) for f in frames]
-        prompt = _prompt(breed, others, tags, len(jpgs))
         h = hashlib.sha1()
-        for part in ("|".join(self.models), str(PROMPT_VERSION), prompt):
+        for part in ("|".join(self.models), cache_salt, prompt) + ((json.dumps(schema, sort_keys=True),) if hash_schema else ()):
             h.update(part.encode())
         for j in jpgs:
             h.update(j)
@@ -137,8 +148,7 @@ class Gemini:
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}] + [
                 {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(j).decode()}} for j in jpgs]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                 "responseSchema": _schema(list(tags))},
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": schema},
         }
         busy = []
         for model in self.models:
@@ -191,9 +201,6 @@ class Gemini:
                     reason = (data.get("promptFeedback") or {}).get("blockReason") or \
                              ((data.get("candidates") or [{}])[0].get("finishReason"))
                     raise GeminiError(f"{model}: no usable answer ({reason})") from None
-                ans = {k: ans.get(k) for k in ("is_breed", "breed_seen", "breed_confidence", "aggression_or_injury",
-                                               "welfare_notes", "on_screen_text", "real_footage", "tags")}
-                ans["tags"] = [t for t in (ans.get("tags") or []) if t in tags]
                 ans["model"] = model
                 write_json(cache_file, ans)
                 return {**ans, "cached": False}

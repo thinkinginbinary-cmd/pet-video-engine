@@ -55,6 +55,35 @@
       "subreddits": ["CaneCorso"],
       "commons": { "categories": ["Category:Cane Corso"], "search": "cane corso" },
       "prompts": ["a photo of a Cane Corso, a large Italian mastiff"]
+    },
+    "welsh_corgi": {
+      "name": "Welsh Corgi",
+      "query": "welsh corgi",
+      "subreddits": ["corgi"],
+      "commons": { "categories": ["Category:Pembroke Welsh Corgi", "Category:Cardigan Welsh Corgi"], "search": "welsh corgi" },
+      "prompts": ["a photo of a Welsh Corgi, a short-legged herding dog with big upright ears"]
+    },
+    "labrador_retriever": {
+      "name": "Labrador Retriever",
+      "query": "labrador retriever",
+      "subreddits": ["labrador"],
+      "commons": { "categories": ["Category:Labrador Retriever"], "search": "labrador retriever" },
+      "prompts": ["a photo of a Labrador Retriever"],
+      "excludeContrast": ["a photo of a Black Labrador Retriever"]
+    },
+    "newfoundland": {
+      "name": "Newfoundland",
+      "query": "newfoundland dog",
+      "subreddits": ["Newfoundlander"],
+      "commons": { "categories": ["Category:Newfoundland (dog)"], "search": "newfoundland dog" },
+      "prompts": ["a photo of a Newfoundland dog, a giant long-haired water dog"]
+    },
+    "black_russian_terrier": {
+      "name": "Black Russian Terrier",
+      "query": "black russian terrier",
+      "subreddits": ["BlackRussianTerrier"],
+      "commons": { "categories": ["Category:Black Russian Terrier"], "search": "black russian terrier" },
+      "prompts": ["a photo of a Black Russian Terrier, a large black shaggy terrier"]
     }
   },
 
@@ -74,6 +103,13 @@
       "a photo of a Great Dane",
       "a photo of a Kangal Shepherd Dog",
       "a photo of a Bernese Mountain Dog",
+      "a photo of a Golden Retriever",
+      "a photo of a Saint Bernard",
+      "a photo of a Leonberger",
+      "a photo of a Giant Schnauzer",
+      "a photo of a Bouvier des Flandres",
+      "a photo of a Shiba Inu",
+      "a photo of a Dachshund",
       "a photo of a mixed-breed dog"
     ],
     "gemini": {

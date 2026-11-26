@@ -15,6 +15,8 @@ Everything about breeds (names, searches, look-alikes) comes from the pack.
 """
 from __future__ import annotations
 
+import hashlib
+
 import html
 import re
 import time
@@ -32,7 +34,8 @@ from .run import Run, _write_run_json, fetch
 from .youtube_breed import YtGate, fetch_youtube, youtube_breed_candidates
 from .sheets import contact_sheet
 
-COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+COMMONS_API = "https://en.wikipedia.org/w/api.php"  # Commons files via the shared repository
+COMMONS_SEARCH = "https://api.wikimedia.org/core/v1/commons/search/page"
 FREE_LICENSE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by(-sa)?( [\d.]+)?$)", re.I)
 VIDEO_MIME = ("video/webm", "video/ogg", "video/mp4")
 PHOTO_MIME = ("image/jpeg", "image/png", "image/webp")
@@ -46,6 +49,8 @@ def _plain(htmltext: str) -> str:
 
 # ---------------------------------------------------------------- Wikimedia Commons
 def _commons_query(params: dict, run: Run) -> list[dict]:
+    """File details (imageinfo) for Commons files. commons.wikimedia.org does not answer on this network, so
+    details come from en.wikipedia.org's API, which serves Commons files as its shared repository."""
     full = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|mime|size|extmetadata", "iiurlwidth": "1920", **params}
 
@@ -54,22 +59,38 @@ def _commons_query(params: dict, run: Run) -> list[dict]:
 
     data, cached = web.cached_call("wikimedia", full, call)
     run.count("wikimedia", cached)
-    return list((data.get("query") or {}).get("pages", {}).values())
+    pages = list((data.get("query") or {}).get("pages", {}).values())
+    for p in pages:  # shared-repository files have no local page id: use a stable id from the title
+        p.setdefault("pageid", int(hashlib.sha1(p.get("title", "").encode()).hexdigest()[:12], 16))
+    return pages
+
+
+def _commons_titles(q: str, run: Run, limit: int) -> list[str]:
+    """File titles from Commons' search, through Wikimedia's public API gateway (api.wikimedia.org)."""
+    params = {"q": q, "limit": str(min(100, limit))}
+
+    def call():
+        return web.get_json(COMMONS_SEARCH, params=params)
+
+    data, cached = web.cached_call("wikimedia", {"gateway": 1, **params}, call)
+    run.count("wikimedia", cached)
+    return [p["title"] for p in (data or {}).get("pages", []) if p.get("title", "").startswith("File:")]
 
 
 def commons_search(breed_key: str, breed: dict, run: Run, limit: int = 60) -> list[dict]:
     """Free-license photos and videos of a breed from its Commons categories and a file search."""
     cfg = breed.get("commons", {})
-    pages: dict[int, dict] = {}
+    titles: list[str] = []
     for cat in cfg.get("categories", []):
-        for p in _commons_query({"generator": "categorymembers", "gcmtitle": cat, "gcmtype": "file",
-                                 "gcmlimit": str(limit)}, run):
-            pages[p["pageid"]] = p
+        titles += _commons_titles("incategory:" + cat.removeprefix("Category:").replace(" ", "_"), run, limit)
     if cfg.get("search"):
         for ft in ("video", "bitmap"):
-            for p in _commons_query({"generator": "search", "gsrsearch": f"{cfg['search']} filetype:{ft}",
-                                     "gsrnamespace": "6", "gsrlimit": str(limit)}, run):
-                pages[p["pageid"]] = p
+            titles += _commons_titles(f"{cfg['search']} filetype:{ft}", run, limit)
+    titles = list(dict.fromkeys(titles))
+    pages: dict[int, dict] = {}
+    for i in range(0, len(titles), 40):
+        for p in _commons_query({"titles": "|".join(titles[i:i + 40])}, run):
+            pages[p["pageid"]] = p
     out, skipped = [], Counter()
     for p in pages.values():
         ii = (p.get("imageinfo") or [{}])[0]
@@ -94,7 +115,7 @@ def commons_search(breed_key: str, breed: dict, run: Run, limit: int = 60) -> li
             skipped[f"file type {mime}"] += 1
             continue
         out.append({"lane": "wikimedia", "platform": "wikimedia", "platform_id": str(p["pageid"]),
-                    "url": ii.get("descriptionurl") or f"https://commons.wikimedia.org/?curid={p['pageid']}",
+                    "url": "https://commons.wikimedia.org/wiki/" + p.get("title", "").replace(" ", "_"),
                     "handle": artist[:80], "creator_name": artist[:80], "creator_url": None,
                     "title": p.get("title", ""), "description": _plain(meta.get("ImageDescription", {}).get("value", ""))[:500],
                     "license": lic, "license_url": _plain(meta.get("LicenseUrl", {}).get("value", "")) or None,

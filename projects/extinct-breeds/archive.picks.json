@@ -1,0 +1,43 @@
+{
+ "items": {
+  "whiskey_case": {
+   "kind": "cue",
+   "cue": "Whiskey taxidermy turnspit, Abergavenny Museum display case",
+   "breed": "turnspit dog",
+   "status": "missing",
+   "images": [],
+   "checked": 10,
+   "closest_rejected": {
+    "title": "Whiskey\" is the last surviving taxidermied specimen of the extinct turnspit  dog, a small cooking canine that was bred to run in a wheel that turned a  roasting spit in cavernous kitchen",
+    "page": "https://www.reddit.com/r/interestingasfuck/comments/uregls/whiskey_is_the_last_surviving_taxidermied/",
+    "depicts": "A taxidermied small dog inside a display case with a blue background and artificial flowers."
+   }
+  },
+  "wheel_engraving_1800": {
+   "kind": "cue",
+   "cue": "dog wheel engraving, \"Remarks on a Tour to North and South Wales\" 1800",
+   "breed": "turnspit dog",
+   "status": "missing",
+   "images": [],
+   "checked": 8,
+   "closest_rejected": {
+    "title": "Langollen, from Remarks on a Tour to North and South Wales, in the year 1797 MET DP884257.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Langollen,_from_Remarks_on_a_Tour_to_North_and_South_Wales,_in_the_year_1797_MET_DP884257.jpg",
+    "depicts": "An engraving of a landscape scene in Llangollen featuring a bridge, river, and cattle."
+   }
+  },
+  "wheel_newcastle_1869": {
+   "kind": "cue",
+   "cue": "turnspit dog in wheel, inn at Newcastle, Carmarthen, Wales, 1869",
+   "breed": "turnspit dog",
+   "status": "missing",
+   "images": [],
+   "checked": 8,
+   "closest_rejected": {
+    "title": "19th century turnspits.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:19th_century_turnspits.jpg",
+    "depicts": "A modern photograph of two antique metal roasting jacks or clockwork spit mechanisms on a floor."
+   }
+  }
+ }
+}

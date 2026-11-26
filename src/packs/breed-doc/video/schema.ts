@@ -23,6 +23,9 @@ import { tierBoardSchema } from "../components/tier_board/schema";
 import { typePlateSchema } from "../components/type_plate/schema";
 import { breedMediaSchema } from "../components/shared/media";
 import { versusSplitSchema } from "../components/versus_split/schema";
+import { archivePhotoSchema } from "../components/archive_photo/ArchivePhoto";
+import { newspaperClipSchema } from "../components/newspaper_clip/NewspaperClip";
+import { timelineSchema } from "../components/timeline/Timeline";
 
 export const VIDEO_FPS = 30;
 
@@ -40,6 +43,10 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   finalBoardSchema.extend({ component: z.literal("final_board") }),
   // Cinematic fallback: bold type over blurred footage of the breed.
   typePlateSchema.extend({ component: z.literal("type_plate") }),
+  // Archive layer (BUILD_GUIDE section 14): 2.5D archive stills, press clippings, dated timelines.
+  archivePhotoSchema.extend({ component: z.literal("archive_photo") }),
+  newspaperClipSchema.extend({ component: z.literal("newspaper_clip") }),
+  timelineSchema.extend({ component: z.literal("timeline") }),
   // Reused from talking-dog (BUILD_GUIDE section 13). cartoon_dog and icon_scene are not used in
   // breed-doc: fallbacks are photo_motion (2.5D photo) or type_plate (type over blurred footage).
   // media: darkened slow-motion footage behind the doc-style card (a breed the video is about).
@@ -89,6 +96,8 @@ export const breedDocVideoSchema = z.object({
   captions: popCaptionSchema,
   sfxFiles: z.record(z.string(), z.string()),
   popSfx: z.enum(["all", "emphasis", "hook_only"]).optional(),
+  /** The narration (loudness-normalized voiceover), path under public/. Plays from frame 0. */
+  voiceover: z.string().optional(),
 });
 
 export type DocBeat = z.infer<typeof docBeatSchema>;

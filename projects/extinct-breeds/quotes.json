@@ -1,0 +1,55 @@
+{
+  "_about": "Every [NEWSPAPER:] cue checked word for word against its source on 2026-11-26. 'onScreen' is exactly what the clipping prints (source wording and casing; the same words as the script). The planner takes outlet/date/headline/quote from here only when status is 'verified'.",
+  "clips": [
+    {
+      "cue": "NPR, May 2014 | \"Turnspit Dogs: The Rise And Fall Of The Vernepator Cur\" | HIGHLIGHT: \"pieces of machinery rather than as dogs\"",
+      "url": "https://www.npr.org/sections/thesalt/2014/05/13/311127237/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur",
+      "checkedVia": "the article page itself",
+      "status": "verified",
+      "onScreen": { "outlet": "NPR", "date": "May 2014", "headline": "Turnspit Dogs: The Rise And Fall Of The Vernepator Cur", "quote": "pieces of machinery rather than as dogs", "highlight": "quote" },
+      "context": "\"Turnspit dogs were viewed as kitchen utensils, as pieces of machinery rather than as dogs,\" says Bondeson. (Published May 13, 2014, by The Kitchen Sisters.)",
+      "note": "The quote is part of a sentence spoken by historian Jan Bondeson, quoted by NPR."
+    },
+    {
+      "cue": "NPR, May 2014 | \"Turnspit Dogs: The Rise And Fall Of The Vernepator Cur\" | HIGHLIGHT: \"In 1750 there were Turnspits everywhere. By 1850 they had become scarce, and by 1900 they had disappeared.\"",
+      "url": "https://www.npr.org/sections/thesalt/2014/05/13/311127237/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur",
+      "checkedVia": "the article page itself",
+      "status": "verified",
+      "onScreen": { "outlet": "NPR", "date": "May 2014", "headline": "Turnspit Dogs: The Rise And Fall Of The Vernepator Cur", "quote": "In 1750 there were turnspits everywhere. By 1850 they had become scarce, and by 1900 they had disappeared.", "highlight": "quote" },
+      "note": "The article writes 'turnspits' in lower case; the script capitalised it. Printed as the article has it. (The same page also has a longer version: 'In 1750 there were turnspits everywhere in Great Britain. But by 1850...')."
+    },
+    {
+      "cue": "Smithsonian, Dec 2023 | \"Woolly dog mystery unlocked\" | HIGHLIGHT: \"Eventually, there were no more Coast Salish woolly dogs.\"",
+      "url": "https://www.si.edu/stories/woolly-dog-mystery-unlocked",
+      "checkedVia": "Internet Archive copy (web.archive.org, May 2026); the live page refuses automated reads",
+      "status": "verified",
+      "onScreen": { "outlet": "Smithsonian", "date": "Dec 2023", "headline": "Woolly Dog Mystery Unlocked", "quote": "Eventually, there were no more Coast Salish woolly dogs.", "highlight": "quote" },
+      "note": "Published December 15, 2023. The page's headline is title case ('Woolly Dog Mystery Unlocked')."
+    },
+    {
+      "cue": "Scientific American, Dec 2023 | \"Lost woolly dog genetics highlight Indigenous science\" | HIGHLIGHT: \"Only one known woolly dog pelt exists today.\"",
+      "url": "https://www.scientificamerican.com/article/lost-woolly-dog-genetics-highlight-indigenous-science/",
+      "checkedVia": "the article page itself",
+      "status": "verified",
+      "onScreen": { "outlet": "Scientific American", "date": "Dec 2023", "headline": "Lost 'Woolly Dog' Genetics Highlight Indigenous Science", "quote": "Only one known woolly dog pelt exists today.", "highlight": "quote" },
+      "note": "Published December 18, 2023. The headline has 'Woolly Dog' in quotation marks; printed as the article has it."
+    },
+    {
+      "cue": "Canadian Kennel Club, The Dish, July 2020 | \"Remembering Canada's extinct dog breed\" | HIGHLIGHT: \"the world's most recently extinct breed of dog\"",
+      "url": "https://www.ckc.ca/en/The-Dish/July-2020/The-Tahltan-Bear-Dog",
+      "checkedVia": "Internet Archive copy (web.archive.org, June 2026); the live page now returns 'not found'",
+      "status": "verified",
+      "onScreen": { "outlet": "Canadian Kennel Club", "date": "The Dish, July 2020", "headline": "Remembering Canada's extinct dog breed", "quote": "the world's most recently extinct breed of dog", "highlight": "quote" },
+      "context": "And with this, the courageous little Tahltan Bear Dog - the world's most recently extinct breed of dog - vanished.",
+      "note": "Article 'The Tahltan Bear Dog' by Ian Lynch, July 21, 2020; 'Remembering Canada's extinct dog breed' is its subtitle."
+    },
+    {
+      "cue": "CBC News | \"This extinct N.L. dog is the ancestor of all modern retrievers\" | HIGHLIGHT: headline",
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/st-johns-water-dogs-history-ainsley-hawthorn-1.5632541",
+      "checkedVia": "the article page itself",
+      "status": "verified",
+      "onScreen": { "outlet": "CBC News", "headline": "This extinct N.L. dog is the ancestor of all modern retrievers", "highlight": "headline" },
+      "note": "Published August 2, 2020 (the script gives no date, so none is printed)."
+    }
+  ]
+}

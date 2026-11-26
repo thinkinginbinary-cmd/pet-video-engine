@@ -19,11 +19,13 @@ export const sizeCompareSchema = z.object({
   figures: z
     .array(
       z.object({
-        kind: z.enum(["dog", "human"]),
+        kind: z.enum(["dog", "human", "bear"]),
         name: z.string().optional(),
         /** Height in cm: shoulder height for dogs, standing height for people. Sets the drawing scale. */
-        heightCm: z.number().positive(),
-        /** The height as written in the script, e.g. "64 cm". */
+        heightCm: z.number().positive().optional(),
+        /** Weight in kg (middle of the script's range); sets the scale when scaleBy is "weight". */
+        weightKg: z.number().positive().optional(),
+        /** The height (or weight) as written in the script, e.g. "64 cm", "4.5-8 kg". */
         display: z.string().min(1),
         accent: z.string(),
       }),
@@ -31,6 +33,15 @@ export const sizeCompareSchema = z.object({
     .min(2)
     .max(5),
   title: z.string().optional(),
+  /**
+   * "height" (default): drawn to the heights. "weight": for huge weight gaps, each silhouette's size grows with
+   * the cube root of its weight (same build, so the bulk on screen is in proportion to the weight).
+   */
+  scaleBy: z.enum(["height", "weight"]).optional(),
+  /** Where the numbers come from (the script's [SOURCE:] note). */
+  source: z.string().optional(),
 });
+// Every figure needs heightCm (scaleBy height) or weightKg (scaleBy weight): checked by the validator
+// (tools/plan/validate.py), not here, so the schema can still be extended into the video's union.
 
 export type SizeCompareProps = z.infer<typeof sizeCompareSchema>;

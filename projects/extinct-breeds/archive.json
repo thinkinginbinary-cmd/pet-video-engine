@@ -1,0 +1,323 @@
+{
+ "_about": "Archive images for this video (tools/archive/find.py). 'cue' items are the script's [ARCHIVE:] cues, word for word; 'extra' items are more archive images of the same subjects for the lines between cues. 'breed' is the breed the image shows (checked against the narration); 'show' is what Gemini must see for the image to count as a match.",
+ "items": [
+  {
+   "id": "whiskey_case",
+   "kind": "cue",
+   "cue": "Whiskey taxidermy turnspit, Abergavenny Museum display case",
+   "breed": "turnspit dog",
+   "show": "a taxidermied (stuffed) small, long-bodied dog with short legs inside a wooden glass-fronted display case; the case may have a painted blue background and artificial flowers",
+   "queries": {
+    "commons": [
+     "Abergavenny Museum turnspit",
+     "Whiskey turnspit"
+    ],
+    "serper": [
+     "Whiskey turnspit dog Abergavenny Museum",
+     "Abergavenny Museum stuffed turnspit dog Whiskey case"
+    ]
+   }
+  },
+  {
+   "id": "wheel_engraving_1800",
+   "kind": "cue",
+   "cue": "dog wheel engraving, \"Remarks on a Tour to North and South Wales\" 1800",
+   "breed": "turnspit dog",
+   "show": "an old engraving or print of a kitchen where a small dog runs inside a wheel mounted on the wall, driving a roasting spit by the fire",
+   "queries": {
+    "commons": [
+     "Remarks on a Tour to North and South Wales",
+     "incategory:Turnspit_dog"
+    ],
+    "serper": [
+     "Remarks on a Tour to North and South Wales 1800 turnspit dog wheel engraving"
+    ]
+   }
+  },
+  {
+   "id": "wheel_newcastle_1869",
+   "kind": "cue",
+   "cue": "turnspit dog in wheel, inn at Newcastle, Carmarthen, Wales, 1869",
+   "breed": "turnspit dog",
+   "show": "a 19th-century illustration of a turnspit dog inside a wooden wheel on a wall, driving a roasting spit",
+   "queries": {
+    "commons": [
+     "Turnspit Dog Working",
+     "turnspit"
+    ],
+    "serper": [
+     "turnspit dog at work Newcastle Carmarthen 1869 illustration"
+    ]
+   },
+   "prefer": [
+    "turnspit dog working"
+   ]
+  },
+  {
+   "id": "clock_jack",
+   "kind": "cue",
+   "cue": "18th-century clock jack / roasting jack mechanism",
+   "breed": null,
+   "show": "a mechanical roasting jack or clock jack: a weight-driven or clockwork gear mechanism used to turn a roasting spit (an antique object, a museum photo or an old engraving)",
+   "queries": {
+    "commons": [
+     "clock jack",
+     "roasting jack",
+     "spit jack",
+     "weight jack roasting"
+    ],
+    "met": [
+     "roasting jack",
+     "spit jack"
+    ],
+    "serper": [
+     "18th century clock jack roasting spit mechanism museum"
+    ]
+   },
+   "prefer": [
+    "clock jack",
+    "roasting jack",
+    "spit jack"
+   ]
+  },
+  {
+   "id": "salish_blanket",
+   "kind": "cue",
+   "cue": "Coast Salish classic-style blanket with dog wool, Smithsonian",
+   "breed": null,
+   "show": "a woven Coast Salish blanket (twill or twined, geometric pattern) of the classic style",
+   "queries": {
+    "si": [
+     "Salish blanket",
+     "Coast Salish blanket dog hair"
+    ],
+    "commons": [
+     "Salish blanket",
+     "Coast Salish weaving blanket"
+    ],
+    "serper": [
+     "Coast Salish classic style blanket dog wool Smithsonian"
+    ]
+   }
+  },
+  {
+   "id": "kane_weaving",
+   "kind": "cue",
+   "cue": "Paul Kane painting, Coast Salish woman weaving with woolly dog, 1840s",
+   "breed": "salish woolly dog",
+   "show": "a 19th-century painting of a Coast Salish woman weaving a blanket on a loom, with a white woolly dog nearby",
+   "queries": {
+    "commons": [
+     "PaulKane Woman Weaving a Blanket",
+     "incategory:Salish_Wool_Dog"
+    ]
+   }
+  },
+  {
+   "id": "mutton_pelt",
+   "kind": "cue",
+   "cue": "Mutton's pelt with handwritten tag, Smithsonian collection",
+   "breed": "salish woolly dog",
+   "show": "a museum specimen: the dried pelt (skin with fur) of a dog, laid flat or in a drawer, with a handwritten paper tag",
+   "queries": {
+    "si": [
+     "Mutton woolly dog",
+     "woolly dog pelt"
+    ],
+    "serper": [
+     "Mutton woolly dog pelt Smithsonian tag",
+     "Mutton Salish woolly dog pelt photo"
+    ]
+   }
+  },
+  {
+   "id": "mutton_reconstruction",
+   "kind": "cue",
+   "cue": "Smithsonian forensic reconstruction of Mutton",
+   "breed": "salish woolly dog",
+   "show": "a lifelike painted or illustrated reconstruction of a small white long-haired woolly dog",
+   "queries": {
+    "serper": [
+     "Mutton woolly dog reconstruction illustration Smithsonian",
+     "Karen Carr Mutton woolly dog reconstruction"
+    ]
+   }
+  },
+  {
+   "id": "tahltan_man",
+   "kind": "cue",
+   "cue": "Tahltan man with bear dog, early 1900s photo",
+   "breed": "tahltan bear dog",
+   "show": "an old black-and-white photograph of a man (Tahltan) with a small dog",
+   "queries": {
+    "commons": [
+     "Tahltan bear dog",
+     "Tahltan"
+    ],
+    "serper": [
+     "Tahltan man with bear dog early 1900s photograph"
+    ]
+   },
+   "prefer": [
+    "tahltan"
+   ]
+  },
+  {
+   "id": "nell_1856",
+   "kind": "cue",
+   "cue": "\"Nell,\" St. John's water dog photograph, c.1856",
+   "breed": "st. john's water dog",
+   "show": "an early photograph of a black dog with a white chest patch (the St. John's water dog Nell)",
+   "queries": {
+    "commons": [
+     "St Johns dog",
+     "Nell St Johns water dog"
+    ],
+    "serper": [
+     "Nell St. John's water dog 1856 photograph"
+    ]
+   },
+   "prefer": [
+    "st johns",
+    "st. john"
+   ]
+  },
+  {
+   "id": "la_poile_1971",
+   "kind": "cue",
+   "cue": "outport fisherman with young St. John's water dog, La Poile, Newfoundland, 1971",
+   "breed": "st. john's water dog",
+   "show": "a photograph of a man (fisherman) with a young black dog with a white chest patch",
+   "queries": {
+    "commons": [
+     "incategory:St._John's_water_dog",
+     "St Johns water dog"
+    ],
+    "serper": [
+     "St. John's water dog La Poile Newfoundland 1971 photo"
+    ]
+   },
+   "prefer": [
+    "st johns",
+    "st. john"
+   ]
+  },
+  {
+   "id": "red_star",
+   "kind": "cue",
+   "cue": "Soviet Red Star Kennel, post-war military working dogs",
+   "breed": null,
+   "show": "a historical photograph of Soviet soldiers or handlers with military working dogs",
+   "queries": {
+    "commons": [
+     "Soviet military dogs",
+     "Red Star kennel dogs",
+     "Soviet army dog handler"
+    ],
+    "serper": [
+     "Red Star Kennel Soviet military working dogs historical photo"
+    ]
+   },
+   "prefer": [
+    "dog"
+   ]
+  },
+  {
+   "id": "turnspit_extra",
+   "kind": "extra",
+   "cue": "more turnspit dog archive images",
+   "breed": "turnspit dog",
+   "show": "an old illustration, engraving or photograph of a turnspit dog (a small, long-bodied, short-legged dog), possibly in or near a wheel",
+   "queries": {
+    "commons": [
+     "incategory:Turnspit_dog",
+     "turnspit"
+    ]
+   }
+  },
+  {
+   "id": "kitchen_spit",
+   "kind": "extra",
+   "cue": "a big old kitchen roasting meat on a spit in front of an open fire",
+   "breed": null,
+   "show": "an old painting, engraving or photo of a large historic kitchen with meat roasting on a spit in front of an open fire",
+   "queries": {
+    "commons": [
+     "kitchen spit roasting fire engraving",
+     "roasting spit open fire kitchen"
+    ],
+    "met": [
+     "kitchen roasting spit"
+    ],
+    "aic": [
+     "kitchen fire spit"
+    ]
+   }
+  },
+  {
+   "id": "salish_extra",
+   "kind": "extra",
+   "cue": "more Coast Salish woolly dog archive images",
+   "breed": "salish woolly dog",
+   "show": "an old photograph or illustration of a Coast Salish woolly dog (small white long-haired dog)",
+   "queries": {
+    "commons": [
+     "incategory:Salish_Wool_Dog"
+    ]
+   }
+  },
+  {
+   "id": "tahltan_extra",
+   "kind": "extra",
+   "cue": "more Tahltan bear dog archive images",
+   "breed": "tahltan bear dog",
+   "show": "an old photograph or drawing of a Tahltan bear dog (small black and white dog with large upright ears)",
+   "queries": {
+    "commons": [
+     "Tahltan bear dog"
+    ]
+   }
+  },
+  {
+   "id": "sjwd_extra",
+   "kind": "extra",
+   "cue": "more St. John's water dog archive images",
+   "breed": "st. john's water dog",
+   "show": "an old photograph or illustration of a St. John's water dog (black dog, white chest patch)",
+   "queries": {
+    "commons": [
+     "incategory:St._John's_water_dog",
+     "St Johns water dog"
+    ]
+   }
+  },
+  {
+   "id": "newfoundland_fishing",
+   "kind": "extra",
+   "cue": "old Newfoundland fishing outport",
+   "breed": null,
+   "show": "a historical photograph of a Newfoundland fishing village or fishermen with boats",
+   "queries": {
+    "commons": [
+     "Newfoundland outport fishing historical",
+     "Newfoundland fishermen 1900"
+    ],
+    "loc": [
+     "Newfoundland fishing"
+    ]
+   }
+  },
+  {
+   "id": "moscow_extra",
+   "kind": "extra",
+   "cue": "Moscow water dog archive image",
+   "breed": "moscow water dog",
+   "show": "a photograph of a large dark shaggy dog (Moscow water dog)",
+   "queries": {
+    "commons": [
+     "Moscow water dog"
+    ]
+   }
+  }
+ ]
+}

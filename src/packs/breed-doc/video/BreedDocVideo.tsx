@@ -32,6 +32,9 @@ import { TierBoard } from "../components/tier_board/TierBoard";
 import { TypePlate } from "../components/type_plate/TypePlate";
 import { doc } from "../theme";
 import { VersusSplit } from "../components/versus_split/VersusSplit";
+import { ArchivePhoto } from "../components/archive_photo/ArchivePhoto";
+import { clipTiming, NewspaperClip } from "../components/newspaper_clip/NewspaperClip";
+import { stepFrames, Timeline } from "../components/timeline/Timeline";
 import type { BreedDocVideoProps, DocBeat } from "./schema";
 
 const SFX_SECONDS = 2.5;
@@ -60,6 +63,9 @@ export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "chapter_card":
       return wrap(v.style === "comic" ? <ChapterCard {...v} /> : <DocChapter title={v.title} accent={v.accent ?? doc.gold} media={v.media} />);
     case "type_plate": return wrap(<TypePlate {...v} durationInFrames={d} />);
+    case "archive_photo": return <ArchivePhoto {...v} durationInFrames={d}>{ov}</ArchivePhoto>;
+    case "newspaper_clip": return wrap(<NewspaperClip {...v} durationInFrames={d} />);
+    case "timeline": return wrap(<Timeline {...v} />);
     case "big_type": return wrap(<BigType {...v} />);
     case "freeze_frame": return <FreezeFrame {...v}>{ov}</FreezeFrame>;
     case "pov_cutaway": return wrap(<PovCutaway {...v} durationInFrames={d} />);
@@ -111,6 +117,17 @@ export const collectDocCues = (props: BreedDocVideoProps, fps: number): Cue[] =>
       }
     }
     if (v.component === "breed_clip" && v.punchAtFrame !== undefined) add("whoosh_soft", v.punchAtFrame);
+    if (v.component === "newspaper_clip") {
+      const t = clipTiming(v);
+      add("paper_slide", 0, -16); // the clipping lands on the table
+      for (let i = 0; i < t.markLines; i++) add("marker_squeak", t.markAt + i * t.perLine, -21); // one stroke per line
+    }
+    if (v.component === "timeline") {
+      stepFrames(v.steps.length).forEach((f, i) => add("type_thud", f + 10, -20)); // each date locks
+      add("pen_scratch", 10, -24); // the pen starts the line
+      if (v.markLast !== false) add("pen_scratch", stepFrames(v.steps.length)[v.steps.length - 1] + 12, -18); // the red underline
+    }
+    if (v.component === "size_compare" && v.scaleBy === "weight") v.figures.forEach((_, i) => add("type_thud", 6 + i * 14 + 12, -19));
     if (v.component === "versus_split") {
       if (v.mode === "power") {
         if (v.result) add("bass_hit", v.result.atFrame);
@@ -166,6 +183,7 @@ export const BreedDocVideo: React.FC<BreedDocVideoProps> = (props) => {
       <Finish />
       <PopCaption {...props.captions} />
       <SfxTrack props={props} />
+      {props.voiceover ? <Audio src={staticFile(props.voiceover)} /> : null}
       {props.fixtureLabel ? <TestFixtureLabel /> : null}
     </AbsoluteFill>
   );
