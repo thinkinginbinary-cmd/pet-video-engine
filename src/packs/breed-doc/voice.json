@@ -1,0 +1,17 @@
+{
+  "_about": "The channel voice, locked: every breed-doc video uses exactly this voice and these settings (tools/voice). Changing anything here regenerates every line (the cache key includes all of it).",
+  "provider": "deepgram",
+  "endpoint": "https://api.deepgram.com/v2/speak",
+  "model": "flux-miles-en",
+  "_model": "Miles (American, masculine). Deepgram's /v1/models list does not show it; it is served by the v2 speak endpoint.",
+  "params": { "speed": 1, "expressivity": null },
+  "_expressivity": "Deepgram range -2..2. null = not chosen yet: the owner picks 0, 1 or 2 from the cold-open samples.",
+  "audio": { "encoding": "linear16", "sample_rate": 48000, "container": "wav" },
+  "pauseSeconds": 0.8,
+  "_pause": "[PAUSE] in the script becomes this much real silence.",
+  "paragraphGapSeconds": 0.45,
+  "chapterGapSeconds": 1.0,
+  "trimSilenceDb": -50,
+  "loudness": { "integratedLufs": -16, "truePeakDb": -1.5, "lra": 11 },
+  "_loudness": "The voice stem is normalized to -16 LUFS; the final mix is checked against YouTube's level by the quality gates."
+}
