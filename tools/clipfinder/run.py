@@ -509,3 +509,41 @@ def recheck(pack_name: str, lanes_sel: list[str], run_id: str) -> Run:
     process_pending(ids, pack, run.settings, run.log)
     _write_run_json(run, pack_name, "(recheck)", lanes_sel)
     return run
+
+
+def recheck_rejected(pack_name: str, from_runs: list[str], reason: str, run_id: str) -> Run:
+    """Re-runs every check on just the shots that earlier runs rejected for `reason` (for example 'safety'
+    after the safety rule changed). No downloads; shots kept earlier stay as they are."""
+    import re
+
+    from .process import cut_source
+
+    pack = load_pack(pack_name)
+    run = Run(run_id, Settings())
+    pat = re.compile(r"\s(\S+_\d\d): rejected \(" + re.escape(reason))
+    shots: dict[str, set[str]] = {}
+    for r in from_runs:
+        for line in (OUT / "clipfinder" / r / "run.log").read_text(encoding="utf-8").splitlines():
+            m = pat.search(line)
+            if m:
+                shots.setdefault(m[1].rsplit("_", 1)[0], set()).add(m[1])
+    run.log(f"Recheck: {sum(map(len, shots.values()))} shots rejected for '{reason}' in {', '.join(from_runs)} "
+            f"({len(shots)} sources); no downloads")
+    ids = []
+    for sid, only in sorted(shots.items()):
+        rec = load_source(sid)
+        if not rec or rec.get("removed") or not rec.get("process"):
+            run.log(f"  {sid}: removed or no saved record, skipped")
+            continue
+        if not all(Path(f).exists() for f, _o, _i in rec["process"]["files"]):
+            run.log(f"  {sid}: saved file missing, skipped")
+            continue
+        if sid not in run.sources:  # not yet cut in this (possibly resumed) recheck
+            rec["cut_ok"] = False
+            rec["processed_ok"] = False
+            cut_source(rec, run.settings, run.log, only=only)
+            run.add_source(sid)
+        ids.append(sid)
+    process_pending(ids, pack, run.settings, run.log)
+    _write_run_json(run, pack_name, f"(recheck of '{reason}' rejects)", [])
+    return run

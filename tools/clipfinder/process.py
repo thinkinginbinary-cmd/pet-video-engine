@@ -70,8 +70,9 @@ def mark_for_processing(rec: dict, files: list[tuple[str, float, int]], kind: st
     save_source(rec)
 
 
-def cut_source(rec: dict, s: Settings, log) -> None:
-    """Split files into candidates; save 2/s sample frames (512 px) and 3 OCR frames (720 px)."""
+def cut_source(rec: dict, s: Settings, log, only: set[str] | None = None) -> None:
+    """Split files into candidates; save 2/s sample frames (512 px) and 3 OCR frames (720 px).
+    only: cut just these shot ids (a targeted recheck); the other shots keep their earlier result."""
     if rec.get("cut_ok"):
         return
     pd = _pending_dir(rec["source_id"])
@@ -85,6 +86,9 @@ def cut_source(rec: dict, s: Settings, log) -> None:
             log(f"    {rec['source_id']}: file missing ({path.name}), skipped")
             continue
         if path.suffix.lower() in PHOTO_EXT:
+            if only is not None and f"{rec['source_id']}_{start_index:02d}" not in only:
+                n += 1
+                continue
             _cut_photo(rec, path, pd, n, start_index, kind, log)
             n += 1
             continue
@@ -95,6 +99,9 @@ def cut_source(rec: dict, s: Settings, log) -> None:
                 break
             memsafe.wait_for_memory(log)
             shot_id = f"{rec['source_id']}_{start_index + k:02d}"
+            if only is not None and shot_id not in only:
+                n += 1
+                continue
             cdir = pd / shot_id
             cdir.mkdir(parents=True, exist_ok=True)
             times = _sample_times(a, b, 2, 10)
@@ -160,7 +167,13 @@ def _stage_clip(cand: dict, cdir: Path, pack: dict, log) -> None:
         if sub.get("safetyRejectPrompts"):
             why = _safety_check(cand, emb, sub)
             if why:
-                return _reject(cand, cdir, why, log)
+                # CLIP cannot tell play, training or a leash walk from an attack (it flagged 25 harmless
+                # Cane Corso shots). When Gemini checks this shot it makes the welfare call with the
+                # precise rule; CLIP rejects on its own only when no Gemini check will run.
+                if _gemini_will_check(cand, pack, log):
+                    cand["safety"]["flag_only"] = True
+                else:
+                    return _reject(cand, cdir, why, log)
         if cand.get("breed"):
             why = _breed_check(cand, emb, pack)
             if why:
@@ -318,6 +331,10 @@ def _stage_appear(cand: dict, cdir: Path, pack: dict, log) -> None:
 _GEMINI: dict[str, Gemini] = {}
 
 
+def _gemini_will_check(cand: dict, pack: dict, log) -> bool:
+    return bool(cand.get("breed")) and cand["kind"] == "subject" and _gemini_client(pack, log) is not None
+
+
 def _gemini_client(pack: dict, log) -> Gemini | None:
     """The Gemini checker, or None when there is no key or the pack switches it off."""
     cfg = (pack.get("breedCheck") or {}).get("gemini") or {}
@@ -340,7 +357,8 @@ def _stage_gemini(cand: dict, cdir: Path, pack: dict, log) -> None:
         write_json(cdir / "cand.json", cand)
         return
     frames = _load_frames(cdir, "f")
-    pick = [frames[0]] if len(frames) < 3 else [frames[0], frames[len(frames) // 2]]
+    # start, middle and end, so aggression late in a shot is seen too
+    pick = frames if len(frames) <= 3 else [frames[0], frames[len(frames) // 2], frames[-1]]
     breeds = pack["breeds"]
     key = cand["breed"]
     others = [v["name"] for k, v in breeds.items() if k != key] + [
@@ -395,6 +413,10 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
                     key=lambda c: c["order"])
     kept = []
     rejected = load_rejects()
+    # Shots kept earlier stay (a targeted recheck only adds shots); they count toward the cap.
+    redo = {c["shot_id"] for c, _ in _cands([sid])}
+    earlier = [x for x in rec.get("shots") or [] if x not in redo and (shots_dir / f"{x}.json").exists()]
+    cap = max(0, cap - len(earlier))
     for cand in passed:
         if cand["shot_id"] in rejected:
             log(f"    {cand['shot_id']}: rejected (rejected by hand: {rejected[cand['shot_id']]})")
@@ -439,7 +461,7 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
         write_json(shots_dir / f"{shot_id}.json", meta)
         kept.append(meta)
         log(f"    {shot_id}: kept ({b - a:.1f}s, {', '.join(meta.get('top_tags', [])) or cand['pov_key']})")
-    rec["shots"] = [m["shot_id"] for m in kept]
+    rec["shots"] = earlier + [m["shot_id"] for m in kept]
     rec["processed_ok"] = True
     save_source(rec)
     shutil.rmtree(_pending_dir(sid), ignore_errors=True)

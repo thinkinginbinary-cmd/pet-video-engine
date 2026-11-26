@@ -6,6 +6,7 @@
   tools/.venv/Scripts/python -m clipfinder compare-creators tiktok:@one tiktok:@two --run compare-1
   tools/.venv/Scripts/python -m clipfinder find-creator tiktok:@one --run one-1 --target 80
   tools/.venv/Scripts/python -m clipfinder import-links
+  tools/.venv/Scripts/python -m clipfinder --pack breed-doc recheck --rejected-for safety --from-run cc-1 --run cc-1-safety
   tools/.venv/Scripts/python -m clipfinder credits --sources tiktok-123 youtube-abc
   tools/.venv/Scripts/python -m clipfinder reject pinterest-123_01 --reason "text on screen"
   tools/.venv/Scripts/python -m clipfinder remove-source "@somecreator" --note "asked by email"
@@ -74,6 +75,9 @@ def main(argv=None):
     rc = sub.add_parser("recheck", help="re-run the current checks on saved downloads (after rules change)")
     rc.add_argument("--lanes", nargs="*", default=[], help="e.g. pixabay coverr serper (default: all)")
     rc.add_argument("--run", default="recheck")
+    rc.add_argument("--rejected-for", default=None,
+                    help="only shots an earlier run rejected for this reason, e.g. safety (kept shots stay)")
+    rc.add_argument("--from-run", nargs="+", default=[], help="the earlier runs to take those shots from")
 
     sub.add_parser("import-links", help="import the URLs in clips-inbox/links.txt")
 
@@ -133,7 +137,12 @@ def main(argv=None):
         from .report import build_report
         from .run import recheck
 
-        recheck(a.pack, a.lanes, a.run)
+        if a.rejected_for:
+            from .run import recheck_rejected
+
+            recheck_rejected(a.pack, a.from_run, a.rejected_for, a.run)
+        else:
+            recheck(a.pack, a.lanes, a.run)
         print("Report:", build_report(a.run, a.pack, Settings()))
     elif a.cmd == "import-links":
         from .report import build_report

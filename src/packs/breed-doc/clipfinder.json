@@ -17,7 +17,7 @@
       "a video game",
       "a drawing or illustration"
     ],
-    "_safety": "Separate safety check (BUILD_GUIDE section 13): a shot is rejected if any unsafe prompt scores 0.5 or more against the safe ones. Kept apart from the real-dog check so it does not drag down normal dog shots.",
+    "_safety": "Separate safety check (BUILD_GUIDE section 13). CLIP cannot tell play, training or a leash walk from an attack, so when the Gemini second check runs (breed searches with a key) a CLIP hit is only a flag and Gemini decides with the precise rule: reject biting a person or animal, fighting, snarling/teeth bared at someone, protection bite work, injury, sickness or distress; pass play, wrestling with the owner, training, happy jumping, barking and a serious stare. Without Gemini, a shot is rejected if any unsafe prompt below scores 0.5 or more (strict on purpose).",
     "safetyOkPrompts": ["a photo of a calm dog", "a photo of a happy dog playing", "a photo of a dog walking or running"],
     "safetyRejectPrompts": [
       "a photo of an aggressive dog snarling and baring its teeth",

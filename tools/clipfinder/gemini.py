@@ -28,7 +28,7 @@ import requests
 from .config import CACHE, USER_AGENT, read_json, write_json
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2  # 2: precise aggression rule; start, middle and end frames
 BUSY_SKIP_SECONDS = 600
 CACHE_DIR = CACHE / "gemini"
 USAGE_FILE = CACHE_DIR / "usage.json"
@@ -70,15 +70,22 @@ def _schema(tags: list[str]) -> dict:
 def _prompt(breed: str, others: list[str], tags: dict[str, str], n: int) -> str:
     tag_lines = "\n".join(f"- {k}: {v}" for k, v in tags.items())
     return (
-        f"You check footage for a dog breed documentary channel. These are {n} frame(s) from ONE short shot "
+        f"You check footage for a dog breed documentary channel. These are {n} frame(s) (start, middle, end) from ONE short shot "
         f"(or one photo). It was found by searching for the breed: {breed}.\n"
         f"Answer only about the main dog in the frames.\n"
         f"- is_breed: true ONLY if the main dog is clearly a purebred {breed}. False for mixes, puppies too young "
         f"to tell, or look-alikes such as: {', '.join(others)}.\n"
         f"- breed_seen: your best guess of the main dog's breed. breed_confidence: 0 to 1.\n"
-        f"- aggression_or_injury: true if any animal is snarling or baring teeth aggressively, fighting, attacking, "
-        f"injured, bleeding, sick, scared, or locked in a cage in distress. Normal play, barking at a door and "
-        f"calm guarding are fine. welfare_notes: one short sentence.\n"
+        f"- aggression_or_injury: true ONLY for real aggression or harm: a dog biting a person or another animal; "
+        f"dogs fighting; a dog snarling or baring its teeth at someone (lips pulled back, wrinkled nose); "
+        f"protection-sport bite work (a dog biting a bite sleeve, bite suit or a padded decoy); or any animal that "
+        f"is injured, bleeding, sick, scared or in distress. These are NOT aggression, answer false: playing, "
+        f"wrestling or play-biting with the owner, dogs playing or chasing each other with loose bouncy bodies, tug "
+        f"of war with a toy, obedience training, walking or running on a leash or beside a bike, jumping up happily "
+        f"on a person, barking, an open mouth while panting or yawning, a serious or alert stare, calm guarding, "
+        f"standing behind a fence or gate, eating. A person and a dog in the same frame is not an attack. Only if "
+        f"you truly cannot tell rough play from a fight, answer true. welfare_notes: one short sentence on what "
+        f"the dog is doing.\n"
         f"- on_screen_text: true if any text, caption, subtitle, watermark, logo or social media handle is burned "
         f"into the image (ignore text that is naturally part of the scene far in the background, like a street sign).\n"
         f"- real_footage: true for a real camera photo or video frame (old photographs count); false for drawings, "
