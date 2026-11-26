@@ -2,5 +2,11 @@
   "title": "The Dog Breeds That Went Extinct (And Why)",
   "pack": "breed-doc",
   "script": "script.pdf",
-  "_script": "Copied from the owner's Downloads. script.txt is the same text, one paragraph per block (made by tools/script/parse.py)."
+  "_script": "Copied from the owner's Downloads. script.txt is the same text, one paragraph per block (made by tools/script/parse.py).",
+  "voiceLocked": {
+    "approved": "2026-11-26",
+    "durationSeconds": 485.0,
+    "sha1": "8a746b38ec8d2ac00587490b18421c34eef596bf",
+    "_note": "Owner approved the voiceover at 8:05. tools/voice/voice.py will not rebuild it unless this block is removed."
+  }
 }

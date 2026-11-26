@@ -276,6 +276,8 @@ def main() -> int:
         for o in outs:
             print(o)
         return 0
+    if pc.get("voiceLocked"):
+        raise SystemExit(f"The voiceover is locked (approved {pc['voiceLocked']['approved']}). Remove 'voiceLocked' from project.json to rebuild it.")
     if vc.get("params", {}).get("expressivity", 0) is None:
         raise SystemExit("Pick the expressivity first (voice.json params.expressivity is null).")
     print(f"Voiceover: {len(lines)} lines in {len(doc['chapters'])} chapters, voice {vc['model']}")
