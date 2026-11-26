@@ -268,7 +268,7 @@ def main() -> int:
         pick[0] = {**pick[0], "gapBefore": "start"}
         outs = []
         for e in (a.expressivity or "").split(",") if a.expressivity else [None]:
-            ov = {} if e is None else {"expressivity": float(e)}
+            ov = {} if e is None else {"expressivity": int(float(e)) if float(e).is_integer() else float(e)}  # same cache key as voice.json
             nm = "sample" + ("" if e is None else f"_expressivity_{e}")
             m = build(pick, vc, ov, out / "samples", nm)
             outs.append(out / "samples" / m["file"])
