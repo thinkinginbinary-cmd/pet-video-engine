@@ -17,7 +17,7 @@ const GUTTER = 10; // the dark gap between the two halves
  * rounds won as tally strokes (no digits, so no number the script doesn't say).
  *
  * Choreography: halves slide in from their own sides (0-16, blurred while fast) -> tag comes
- * forward out of depth (9) -> names rise, left then right (12 / 15) -> round title wipes on (18).
+ * forward out of depth (9) -> both names rise together (12) -> round title wipes on (18).
  * Round result at result.atFrame: the other half drains to grey and dims; the winner's hairline
  * turns red and its new tally stroke draws.
  */
@@ -30,7 +30,7 @@ const Half: React.FC<{
   const boxW = width / 2 - GUTTER / 2;
   const x = (f: number) => (1 - prog(f, 0, ENTER, EASE.depth)) * (L ? -1 : 1) * width * 0.12;
   const [tx, ty] = drift(breed.name, frame, fps, 1);
-  const nameAt = L ? 12 : 15;
+  const nameAt = 12; // both names land together (motion audit): the dogs, not the type, carry the moment
   const origin = L ? "0 50%" : "100% 50%";
   return (
     <div style={{ position: "absolute", top: 0, height, width: boxW, left: L ? 0 : width / 2 + GUTTER / 2, overflow: "hidden" }}>

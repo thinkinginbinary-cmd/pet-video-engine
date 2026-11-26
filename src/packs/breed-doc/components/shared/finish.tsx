@@ -11,7 +11,7 @@
  * vignette and light leaks are drawn in code. No third-party overlay files are used.
  */
 import React from "react";
-import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc } from "../../theme";
 
 const TILE = 512;
@@ -135,9 +135,16 @@ export const Sheet: React.FC<{
   drift?: [number, number];
   /** Footage behind the card (already blurred and darkened by the caller); a dark table if absent. */
   backdrop?: React.ReactNode;
+  /** Frames the card takes to slide in from below (0: already in place). Paired with the paper_slide sound. */
+  slideIn?: number;
   children: React.ReactNode;
-}> = ({ inset = 64, tilt = -0.35, drift = [0, 0], backdrop, children }) => {
+}> = ({ inset = 64, tilt = -0.35, drift = [0, 0], backdrop, slideIn = 0, children }) => {
   const { width, height } = useVideoConfig();
+  const frame = useCurrentFrame();
+  // A sheet pushed across a table: it decelerates into place (no overshoot) and its turn settles as it lands.
+  const k = slideIn > 0 ? interpolate(frame, [0, slideIn], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }) : 1;
+  const slideY = (1 - k) * height * 0.55;
+  const slideTilt = tilt + (1 - k) * 2.2;
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
       {backdrop ?? <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 70% at 40% 35%, rgba(255,240,215,0.06) 0%, rgba(0,0,0,0) 70%)" }} />}
@@ -148,8 +155,8 @@ export const Sheet: React.FC<{
           top: inset,
           width: width - 2 * inset,
           height: height - 2 * inset,
-          rotate: `${tilt}deg`,
-          translate: `${drift[0]}px ${drift[1]}px`,
+          rotate: `${slideTilt}deg`,
+          translate: `${drift[0]}px ${drift[1] + slideY}px`,
           // A real sheet's shadow: a tight contact edge, a soft cast shadow offset down and right (one
           // light from top left), and a wide ambient falloff. Neutral black, never coloured.
           boxShadow: backdrop

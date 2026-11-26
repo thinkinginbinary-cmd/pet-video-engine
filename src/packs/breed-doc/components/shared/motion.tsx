@@ -43,12 +43,12 @@ export const prog = (frame: number, at: number, dur: number, ease: (t: number) =
   interpolate(frame, [at, at + dur], [0, 1], { ...clamp, easing: ease });
 
 /** Directional motion blur (SVG Gaussian blur, separate x and y) from a move's speed in px per frame. */
-export const MoBlur: React.FC<{ vx?: number; vy?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({
-  vx = 0, vy = 0, style, children,
+export const MoBlur: React.FC<{ vx?: number; vy?: number; cap?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({
+  vx = 0, vy = 0, cap = 30, style, children,
 }) => {
   const id = "mb" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const sx = Math.min(30, Math.abs(vx) * 0.4);
-  const sy = Math.min(30, Math.abs(vy) * 0.4);
+  const sx = Math.min(cap, Math.abs(vx) * 0.4);
+  const sy = Math.min(cap, Math.abs(vy) * 0.4);
   if (sx < 0.35 && sy < 0.35) return <div style={style}>{children}</div>;
   return (
     <>
@@ -61,6 +61,9 @@ export const MoBlur: React.FC<{ vx?: number; vy?: number; style?: React.CSSPrope
     </>
   );
 };
+
+/** Blur cap for a type style: thin serif strokes (weight under 500) smear sooner, so they get a lower cap. */
+const blurCap = (style: React.CSSProperties) => (Number(style.fontWeight ?? 400) < 500 ? 7 : 30);
 
 /** Splits a script line into lines of about `maxChars` (whole words only). */
 export const splitLines = (text: string, maxChars: number): string[] => {
@@ -95,7 +98,7 @@ export const LineReveal: React.FC<{
         return (
           // The mask: padded so ascenders, descenders and the text shadow are not cut.
           <div key={i} style={{ overflow: "hidden", padding: "0.06em 0.12em 0.1em", margin: "-0.06em -0.12em -0.1em" }}>
-            <MoBlur vy={((y(frame) - y(frame - 1)) / 100) * fontSize}>
+            <MoBlur vy={((y(frame) - y(frame - 1)) / 100) * fontSize} cap={blurCap(style)}>
               <div style={{ ...style, whiteSpace: "nowrap", translate: `0 ${y(frame)}%` }}>{ln}</div>
             </MoBlur>
           </div>
@@ -122,7 +125,7 @@ export const NumberLock: React.FC<{ at: number; style: React.CSSProperties; chil
   const fontSize = Number(style.fontSize ?? 100);
   return (
     <div style={{ overflow: "hidden", padding: "0.08em 0.1em 0.06em", margin: "-0.08em -0.1em -0.06em" }}>
-      <MoBlur vy={((y(frame) - y(frame - 1)) / 100) * fontSize}>
+      <MoBlur vy={((y(frame) - y(frame - 1)) / 100) * fontSize} cap={blurCap(style)}>
         <div style={{ ...style, whiteSpace: "nowrap", translate: `0 ${y(frame)}%`, letterSpacing: `${0.07 - 0.06 * k}em` }}>{children}</div>
       </MoBlur>
     </div>

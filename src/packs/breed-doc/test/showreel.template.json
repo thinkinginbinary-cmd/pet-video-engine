@@ -1,0 +1,210 @@
+[
+ {
+  "id": "StyleBreedCard",
+  "durationInFrames": 120,
+  "visual": {
+   "component": "breed_card",
+   "breed": {
+    "name": "Rottweiler",
+    "accent": "#B23A28",
+    "media": {
+     "$shot_media": {
+      "id": "pixabay-106736_02",
+      "in": 1.0
+     }
+    }
+   },
+   "country": {
+    "code": "DE",
+    "name": "Germany"
+   },
+   "rows": [
+    {
+     "label": "Height",
+     "display": "64 cm"
+    },
+    {
+     "label": "Weight",
+     "display": "50 kg"
+    }
+   ],
+   "chips": [
+    "Cattle dog",
+    "Guardian"
+   ]
+  }
+ },
+ {
+  "id": "StyleStatBars",
+  "durationInFrames": 120,
+  "visual": {
+   "component": "stat_bars",
+   "title": "Bite force",
+   "source": "made-up test number",
+   "rows": [
+    {
+     "name": "Rottweiler",
+     "value": 328,
+     "display": "328 PSI",
+     "accent": "#B23A28"
+    },
+    {
+     "name": "Cane Corso",
+     "value": 700,
+     "display": "700 PSI",
+     "accent": "#3F6275"
+    }
+   ],
+   "backdrop": {
+    "$shot_media": {
+     "id": "pixabay-106729_01",
+     "in": 0.5
+    }
+   }
+  }
+ },
+ {
+  "id": "StyleVersusSplit",
+  "durationInFrames": 105,
+  "visual": {
+   "component": "versus_split",
+   "vsText": "vs",
+   "title": "Round 3: Training",
+   "result": {
+    "winner": "left",
+    "atFrame": 45
+   },
+   "scoreBefore": [
+    0,
+    2
+   ],
+   "left": {
+    "name": "Rottweiler",
+    "accent": "#B23A28",
+    "media": {
+     "$shot_media": {
+      "id": "pixabay-106729_00",
+      "in": 0.3
+     }
+    }
+   },
+   "right": {
+    "name": "Cane Corso",
+    "accent": "#3F6275",
+    "media": {
+     "$groupMedia": {
+      "group": "cane_corso",
+      "prefer": "video"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "StyleRankReveal",
+  "durationInFrames": 105,
+  "visual": {
+   "component": "rank_reveal",
+   "display": "#2",
+   "revealAtFrame": 24,
+   "breed": {
+    "name": "Rottweiler",
+    "accent": "#B23A28",
+    "media": {
+     "$shot_media": {
+      "id": "pixabay-106736_04",
+      "in": 0.5
+     }
+    }
+   },
+   "mode": "archive"
+  }
+ },
+ {
+  "id": "StyleOriginMap",
+  "durationInFrames": 120,
+  "visual": {
+   "component": "origin_map",
+   "countryCode": "DE",
+   "countryName": "Germany",
+   "breedName": "Rottweiler",
+   "accent": "#B23A28",
+   "zoomFrames": 22
+  }
+ },
+ {
+  "id": "StyleChapterCard",
+  "durationInFrames": 60,
+  "visual": {
+   "component": "chapter_card",
+   "title": "Round 1: Size",
+   "style": "doc",
+   "accent": "#B23A28",
+   "media": {
+    "$shot_media": {
+     "id": "pixabay-106735_00",
+     "in": 0.3
+    }
+   }
+  }
+ },
+ {
+  "id": "PowerVersusRound",
+  "durationInFrames": 135,
+  "visual": {
+   "component": "versus_split",
+   "vsText": "vs",
+   "title": "Round 2: Bite force",
+   "result": {
+    "winner": "right",
+    "atFrame": 40
+   },
+   "scoreBefore": [
+    1,
+    0
+   ],
+   "left": {
+    "name": "Rottweiler",
+    "accent": "#B23A28",
+    "media": {
+     "$shot_media": {
+      "id": "pixabay-106732_00",
+      "in": 0.3
+     }
+    }
+   },
+   "right": {
+    "name": "Cane Corso",
+    "accent": "#3F6275",
+    "media": {
+     "$groupMedia": {
+      "group": "cane_corso",
+      "prefer": "video",
+      "hero": true
+     }
+    }
+   },
+   "mode": "power"
+  }
+ },
+ {
+  "id": "PowerRankReveal",
+  "durationInFrames": 135,
+  "visual": {
+   "component": "rank_reveal",
+   "display": "#1",
+   "revealAtFrame": 30,
+   "breed": {
+    "name": "Cane Corso",
+    "accent": "#3F6275",
+    "media": {
+     "$shot_media": {
+      "id": "pinterest-4574037116883194_00",
+      "in": 0.3
+     }
+    }
+   },
+   "mode": "power"
+  }
+ }
+]

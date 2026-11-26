@@ -123,7 +123,13 @@
     "vine_boom":      { "synth": "boom",    "freesound": "cinematic boom hit" },
     "ding":           { "synth": "ding",    "freesound": "ding bell" },
     "cartoon_boing":  { "synth": "boing",   "freesound": "cartoon boing" },
-    "heartbeat":      { "synth": "heartbeat", "freesound": "heartbeat" }
+    "heartbeat":      { "synth": "heartbeat", "freesound": "heartbeat" },
+    "_fieldArchive": "One sound per Field Archive move (motion audit): sheets slide, pen strokes draw rings and rules, the highlighter squeaks, figures lock with a soft thud, power mode hits with a bass punch.",
+    "paper_slide":    { "synth": "slide",   "freesound": "paper slide table" },
+    "pen_scratch":    { "synth": "pen",     "freesound": "pen writing paper" },
+    "marker_squeak":  { "synth": "marker",  "freesound": "marker highlighter" },
+    "type_thud":      { "synth": "thud",    "freesound": "soft wood knock" },
+    "bass_hit":       { "synth": "hit",     "freesound": "sub bass hit" }
   },
 
   "musicMoods": ["dramatic", "epic", "calm", "tense"]

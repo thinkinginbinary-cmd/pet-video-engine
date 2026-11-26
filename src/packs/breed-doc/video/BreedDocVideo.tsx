@@ -77,16 +77,47 @@ export const collectDocCues = (props: BreedDocVideoProps, fps: number): Cue[] =>
   for (const b of props.beats) {
     const v = b.visual;
     const add = (name: string, at: number, db?: number) => cues.push({ name, frame: start + at, db: db ?? level(name) });
-    if (v.component === "chapter_card") add("whoosh_soft", 0);
+    // One sound per move (motion audit): sheets slide (paper_slide), pen strokes draw rings, rules and
+    // tally marks (pen_scratch), the highlighter squeaks (marker_squeak), figures lock with a soft thud
+    // (type_thud), power mode hits with a bass punch (bass_hit). Frames match each component's choreography.
+    // Repeated graphics (breed cards, charts) stay quiet: their sounds sit low under the voice.
+    if (v.component === "chapter_card") {
+      add("whoosh_soft", 0);
+      if (v.style !== "comic") add("pen_scratch", 11, -20); // underline draws 11-21
+    }
+    if (v.component === "breed_card") {
+      add("pen_scratch", 12, -24); // index rule
+      (v.rows ?? []).forEach((_, i) => add("type_thud", 19 + i * 5 + 10, -20)); // each figure settles 10 frames into its lock
+    }
+    if (v.component === "stat_bars") {
+      if (v.backdrop) add("paper_slide", 0, -14); // the card slides onto the footage
+      v.rows.forEach((_, i) => add("type_thud", 14 + i * 10 + 24 - 8 + 10, -19)); // value settles 10 frames into its lock
+      if (v.rows.length > 1) add("marker_squeak", 14 + (v.rows.length - 1) * 10 + 24 + 6, -17); // highlighter on the lead
+    }
+    if (v.component === "origin_map") {
+      const zEnd = 4 + (v.zoomFrames ?? 24);
+      add("whoosh_soft", 4, -20); // world -> country
+      add("pen_scratch", zEnd - 2, -14); // the ring
+      add("pen_scratch", zEnd + 8, -22); // the leader line
+    }
     if (v.component === "rank_reveal") {
-      // Power mode (the default) is a hard cut: no whoosh, just the bass hit on the reveal.
-      if (v.mode === "archive") add("whoosh_soft", 0);
-      add("bass_drop", v.revealAtFrame ?? 14);
+      const rv = v.revealAtFrame ?? 14;
+      if (v.mode === "archive") {
+        add("type_thud", 4 + 10, -17); // the rank settles
+        add("whoosh_soft", rv, -18); // the footage panel opens
+        add("pen_scratch", rv + 8, -22); // index rule
+      } else {
+        add("bass_hit", rv); // power mode: hard cut and a bass punch on the reveal
+      }
     }
     if (v.component === "breed_clip" && v.punchAtFrame !== undefined) add("whoosh_soft", v.punchAtFrame);
-    if (v.component === "versus_split" && v.result) {
-      if (v.mode === "power") add("bass_drop", v.result.atFrame);
-      else add("ding", v.result.atFrame, -12);
+    if (v.component === "versus_split") {
+      if (v.mode === "power") {
+        if (v.result) add("bass_hit", v.result.atFrame);
+      } else {
+        add("paper_slide", 9, -20); // the paper "vs" tag
+        if (v.result) add("pen_scratch", v.result.atFrame, -16); // the winner's tally stroke
+      }
     }
     for (const s of b.sfx ?? []) add(s.name, s.atFrame, s.volumeDb);
     start += b.durationInFrames;

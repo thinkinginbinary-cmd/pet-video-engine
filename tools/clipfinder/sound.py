@@ -91,10 +91,56 @@ def synth(kind: str, rng=np.random.default_rng(7)) -> np.ndarray:
             i = int(start * SR)
             s[i:i + len(th)] += th
         s = np.tanh(1.8 * s)
+    # ---- Field Archive moves (breed-doc): paper, pen, marker, type, and the power-mode hit.
+    elif kind == "slide":
+        # A sheet pushed across a table: broadband friction, bright at first and darkening as it slows.
+        n = int(0.5 * SR)
+        t = np.arange(n) / SR
+        noise = rng.normal(0, 1, n)
+        cut = 3800 * np.exp(-t / 0.22) + 700
+        band = _lp3(noise, cut) - _lp3(noise, 300)
+        grain = 1 + 0.35 * _lowpass(rng.normal(0, 1, n), 40) * 6  # uneven paper fibres
+        s = band * grain * np.minimum(1, t / 0.012) * np.exp(-t / 0.16)
+    elif kind == "pen":
+        # Felt-tip / pen nib on paper: high, scratchy, with the stroke's own stutter, slowing at the end.
+        n = int(0.55 * SR)
+        t = np.arange(n) / SR
+        noise = rng.normal(0, 1, n)
+        hi = noise - _lp3(noise, 2200)
+        hi = _lp3(hi, 6500)
+        stutter = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (28 - 14 * t / t[-1]) * t + rng.uniform(0, 3)))
+        s = hi * stutter * np.minimum(1, t / 0.02) * np.minimum(1, (t[-1] - t) / 0.08)
+    elif kind == "marker":
+        # Highlighter squeak: a narrow, slightly pitched band that rises as the marker drags.
+        n = int(0.42 * SR)
+        t = np.arange(n) / SR
+        noise = rng.normal(0, 1, n)
+        band = _lp3(noise, 3000) - _lp3(noise, 1900)
+        f = 1900 + 500 * t / t[-1]
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.25 + 0.15 * np.sin(2 * np.pi * 9 * t))
+        s = (band + tone) * np.minimum(1, t / 0.03) * np.minimum(1, (t[-1] - t) / 0.06)
+    elif kind == "thud":
+        # A figure locking into place: a soft, short low knock (felt, not a click).
+        n = int(0.2 * SR)
+        body = _sweep(125, 70, 0.2) * _env(n, 0.001, 0.045)
+        tap = _lp3(rng.normal(0, 1, n), 700) * _env(n, 0.0005, 0.006)
+        s = _lp3(np.tanh(1.4 * (body + 0.6 * tap)), 900)
+    elif kind == "hit":
+        # Power-mode bass hit: a tight sub punch with a short transient; shorter and tighter than "drop".
+        n = int(0.9 * SR)
+        body = _sweep(58, 38, 0.9) * _env(n, 0.002, 0.28)
+        sub = _sweep(36, 30, 0.9) * _env(n, 0.004, 0.4) * 0.6
+        snap = _lp3(rng.normal(0, 1, n), 1000) * _env(n, 0.0005, 0.012)
+        s = _lp3(np.tanh(2.2 * (body + sub + 0.7 * snap)), 450)
     else:
         raise ValueError(kind)
     s = s / (np.max(np.abs(s)) + 1e-9) * 0.89  # about -1 dBFS peak
     return s.astype(np.float32)
+
+
+def _lp3(x, cutoff):
+    """Three one-pole low-passes in a row: a steeper cut (18 dB/octave) for the Field Archive sounds."""
+    return _lowpass(_lowpass(_lowpass(x, cutoff), cutoff), cutoff)
 
 
 def write_wav(path, x: np.ndarray) -> None:
@@ -161,7 +207,9 @@ def build_sfx(pack_name: str, log=print) -> dict:
         rec["date"] = today()
         records[name] = rec
         log(f"  {name}: {rec['source']} -> library/sfx/{rec['file']}")
-    write_json(SFX_DIR / "sfx.json", records)
+    # library/sfx is shared by every pack: keep the other packs' sounds in the index.
+    merged = {**(read_json(SFX_DIR / "sfx.json", {}) or {}), **records}
+    write_json(SFX_DIR / "sfx.json", merged)
     return records
 
 

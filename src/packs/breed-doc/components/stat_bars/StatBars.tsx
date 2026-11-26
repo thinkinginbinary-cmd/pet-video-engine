@@ -10,6 +10,7 @@ const GROW = 24; // frames a bar takes to grow
 const GAP = 10; // frames between bars starting (they overlap)
 const TICKS = 10; // unlabelled scale ticks (no numbers the script doesn't say)
 const INSET = 104; // footage shows around the card when there is a backdrop
+export const SLIDE = 12; // frames the card takes to slide onto the footage (its contents start as it lands)
 
 /** Sizes per row count: everything readable on a phone (no label under 30 px at 1080p). */
 const SIZES = (n: number) =>
@@ -58,7 +59,7 @@ export const StatBars: React.FC<StatBarsProps & { durationInFrames?: number }> =
   ) : undefined;
 
   return (
-    <Sheet drift={[sx, sy]} inset={backdrop ? INSET : 64} tilt={backdrop ? -0.6 : -0.35} backdrop={behind}>
+    <Sheet drift={[sx, sy]} inset={backdrop ? INSET : 64} tilt={backdrop ? -0.6 : -0.35} backdrop={behind} slideIn={backdrop ? SLIDE : 0}>
       <AbsoluteFill>
         <div style={{ position: "absolute", left: 100, top: 76 }}>
           <LineReveal lines={splitLines(title, 22)} at={2} style={titleStyle(124, doc.paperInk)} />

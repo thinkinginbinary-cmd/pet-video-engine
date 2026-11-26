@@ -82,8 +82,10 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
   let goal = world;
   let halfMap = 0; // half the country's width, in map units
   let halfMapY = 0;
+  let box = { x0: 0, x1: 1, y0: 0, y1: 1 };
   if (target) {
     const b = mainBox(target);
+    box = b;
     halfMap = (b.x1 - b.x0) / 2;
     halfMapY = (b.y1 - b.y0) / 2;
     const w = Math.max((b.x1 - b.x0) * 3.2, ((b.y1 - b.y0) * 2.6) * aspect, 260);
@@ -165,6 +167,24 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
           <filter id="landDepth" x="-5%" y="-5%" width="110%" height="110%">
             <feDropShadow dx={0.8 * unit} dy={1.6 * unit} stdDeviation={1.6 * unit} floodColor="#2A2016" floodOpacity={0.28} />
           </filter>
+          {/* Ink front: sweeps across the country from its north-west corner, with a soft wet edge. */}
+          {target
+            ? (() => {
+                const soft = 0.22;
+                const e = lit * (1 + soft) - soft;
+                return (
+                  <>
+                    <linearGradient id="inkSweep" gradientUnits="userSpaceOnUse" x1={box.x0} y1={box.y0} x2={box.x1} y2={box.y1}>
+                      <stop offset={Math.max(0, Math.min(1, e))} stopColor="#fff" />
+                      <stop offset={Math.max(0, Math.min(1, e + soft))} stopColor="#000" />
+                    </linearGradient>
+                    <mask id="inkMask" maskUnits="userSpaceOnUse" x={box.x0 - 50} y={box.y0 - 50} width={box.x1 - box.x0 + 100} height={box.y1 - box.y0 + 100}>
+                      <rect x={box.x0 - 50} y={box.y0 - 50} width={box.x1 - box.x0 + 100} height={box.y1 - box.y0 + 100} fill="url(#inkSweep)" />
+                    </mask>
+                  </>
+                );
+              })()
+            : null}
           {target ? (
             <clipPath id="countryClip">
               <path d={paths.find((p) => p.iso === code)?.d} />
@@ -201,7 +221,7 @@ export const OriginMap: React.FC<OriginMapProps> = ({ countryCode, countryName, 
           <g key={p.iso} filter="url(#lift)" transform={`translate(${-3 * unit * lit} ${-6 * unit * lit})`}>
             <path d={p.d} fill={doc.land} />
             <image href={staticFile("overlays/map/relief_world.jpg")} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" clipPath="url(#countryClip)" style={{ mixBlendMode: "multiply" }} opacity={0.85} />
-            <path d={p.d} fill="url(#hatch)" fillOpacity={0.85 * lit} style={{ mixBlendMode: "multiply" }} />
+            <path d={p.d} fill="url(#hatch)" fillOpacity={0.85} mask="url(#inkMask)" style={{ mixBlendMode: "multiply" }} />
             <path d={p.d} fill="none" stroke={doc.red} strokeOpacity={0.3 + 0.7 * lit} strokeWidth={2.2 * unit} strokeLinejoin="round" />
           </g>
         ))}
