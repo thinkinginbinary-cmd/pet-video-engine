@@ -10,6 +10,7 @@ while every other source keeps running; we never work around it.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -55,8 +56,27 @@ def _run(args: list[str], timeout: int = 600) -> tuple[int, str, str]:
            "--no-playlist", "--no-warnings", "--no-progress", "--no-mtime",
            "--js-runtimes", "node",
            *args]
-    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-    return p.returncode, p.stdout, p.stderr
+    # Popen + tree kill, not subprocess.run(timeout=...): on Windows that only kills yt-dlp itself, and
+    # the ffmpeg it starts for --download-sections keeps the pipes open, so the wait never ends (a stalled
+    # segment once hung a run for 3 hours).
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        _kill_tree(p)
+        try:
+            out, err = p.communicate(timeout=30)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+        return 1, out or "", f"ERROR: download timed out after {timeout} s (stalled), skipped"
+    return p.returncode, out, err
+
+
+def _kill_tree(p: subprocess.Popen) -> None:
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, timeout=60)
+    else:
+        p.kill()
 
 
 def update_ytdlp(log) -> str:
@@ -90,9 +110,17 @@ def probe_info(url: str) -> dict:
     return json.loads(out.strip().splitlines()[-1])
 
 
+def _clear(dest_dir: Path, stem: str) -> None:
+    """Removes leftovers of an earlier attempt (a power cut can leave a half-written file or a .part),
+    so yt-dlp never mistakes them for a finished download."""
+    for p in dest_dir.glob(f"{stem}.*"):
+        p.unlink(missing_ok=True)
+
+
 def download_post(url: str, dest_dir: Path, *, max_height: int = 1080, max_seconds: int | None = None) -> tuple[Path, dict]:
     """Downloads one public post (whole, or the first max_seconds). Returns (file, info)."""
     dest_dir.mkdir(parents=True, exist_ok=True)
+    _clear(dest_dir, "raw")
     args = ["-f", f"bv*[height<={max_height}]+ba/b[height<={max_height}]/b",
             "--merge-output-format", "mp4", "--write-info-json",
             "-o", str(dest_dir / "raw.%(ext)s")]
@@ -107,6 +135,7 @@ def download_post(url: str, dest_dir: Path, *, max_height: int = 1080, max_secon
 def download_preview(url: str, dest_dir: Path, max_seconds: int) -> tuple[Path, dict]:
     """Low-quality (about 144p) preview of the start of a video, for choosing shots."""
     dest_dir.mkdir(parents=True, exist_ok=True)
+    _clear(dest_dir, "preview")
     args = ["-f", "wv*[height>=140]+wa/w[height>=140]/w", "-S", "+res", "--merge-output-format", "mp4",
             "--write-info-json", "--download-sections", f"*0-{max_seconds}",
             "-o", str(dest_dir / "preview.%(ext)s")]
@@ -122,6 +151,7 @@ def download_segments(url: str, dest_dir: Path, segments: list[tuple[float, floa
     files = []
     for i, (a, b) in enumerate(segments):
         name = f"seg{i:02d}"
+        _clear(dest_dir, name)
         args = ["-f", f"bv*[height<={max_height}]+ba/b[height<={max_height}]/b", "--merge-output-format", "mp4",
                 "--download-sections", f"*{a:.2f}-{b:.2f}", "--force-keyframes-at-cuts",
                 "-o", str(dest_dir / f"{name}.%(ext)s")]
