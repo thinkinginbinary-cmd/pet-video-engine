@@ -133,6 +133,9 @@ class Planner:
         self.quotes = load(self.pdir / "quotes.json", {"clips": []})["clips"]
         self.p = Prep(project, profile)
         self.p.group_field = "breed"
+        # Quality gate (section 14): no shot under 720p in the final, so smaller clips never enter the pool.
+        low = [sid for sid, m in self.p.catalog.items() if m.get("media", "video") == "video" and min(m.get("width", 0), m.get("height", 0)) < 720]
+        self.p.used_shots.update(low)
         self.judgement: list[str] = []
         self.missing: list[str] = []
         self.used_images: dict[str, int] = {}
@@ -238,8 +241,12 @@ class Planner:
             return {"component": "timeline", "title": title, "steps": [{"when": y.group(1), "text": y.group(2)} for y in years],
                     **({"source": src} if src else {})}
         if all(m and "%" in m.group(2) for _, m in parsed):
+            for _, m in parsed:
+                if m.group(3):
+                    self.judgement.append(f"'{title}' bars: the note {m.group(3)} is left off the bar label (it would collide with the "
+                                          "figure); the narration says it.")
             return {"component": "stat_bars", "title": title, "max": 100, **({"source": src} if src else {}),
-                    "rows": [{"name": (m.group(1) + (" " + m.group(3) if m.group(3) else "")).strip(), "value": float(NUM_RE.findall(m.group(2))[0]),
+                    "rows": [{"name": m.group(1).strip(), "value": float(NUM_RE.findall(m.group(2))[0]),
                               "display": m.group(2).strip(), "accent": "#B23A28" if i == 0 else "#6A6052"} for i, (_, m) in enumerate(parsed)]}
         if all(m and "kg" in m.group(2) for _, m in parsed):
             figs = []
@@ -367,6 +374,8 @@ class Planner:
             start = int(round(r["t"] * FPS))
             nxt = int(round(reqs[i + 1]["t"] * FPS)) if i + 1 < len(reqs) else total_f
             ci = r["chapter"]
+            if start > cursor and start - cursor < int(1.2 * FPS) and not beats:
+                start = cursor  # a sliver before the first visual: the first visual starts at 0 instead
             if start > cursor:
                 filler(start, chapter_of(r["t"]) if r["kind"] != "chapter" else max(0, ci - 1), "before " + r["why"][:60])
             if cursor >= total_f:

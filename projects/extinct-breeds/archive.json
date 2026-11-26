@@ -110,6 +110,9 @@
     "commons": [
      "PaulKane Woman Weaving a Blanket",
      "incategory:Salish_Wool_Dog"
+    ],
+    "serper": [
+     "Paul Kane A Woman Weaving a Blanket painting woolly dog"
     ]
    }
   },
@@ -174,7 +177,8 @@
      "Nell St Johns water dog"
     ],
     "serper": [
-     "Nell St. John's water dog 1856 photograph"
+     "Nell St. John's water dog 1856 photograph",
+     "Nell St John's water dog 1856 Earl of Home photograph"
     ]
    },
    "prefer": [
@@ -232,6 +236,10 @@
     "commons": [
      "incategory:Turnspit_dog",
      "turnspit"
+    ],
+    "serper": [
+     "turnspit dog engraving 19th century",
+     "turnspit dog antique illustration"
     ]
    }
   },
@@ -251,6 +259,9 @@
     ],
     "aic": [
      "kitchen fire spit"
+    ],
+    "serper": [
+     "old kitchen turnspit open fire roasting engraving"
     ]
    }
   },
@@ -263,6 +274,10 @@
    "queries": {
     "commons": [
      "incategory:Salish_Wool_Dog"
+    ],
+    "serper": [
+     "Salish woolly dog historical photograph",
+     "Coast Salish wool dog photo 1900s"
     ]
    }
   },
@@ -275,6 +290,9 @@
    "queries": {
     "commons": [
      "Tahltan bear dog"
+    ],
+    "serper": [
+     "Tahltan bear dog photograph"
     ]
    }
   },
@@ -288,6 +306,9 @@
     "commons": [
      "incategory:St._John's_water_dog",
      "St Johns water dog"
+    ],
+    "serper": [
+     "St. John's water dog historical photograph"
     ]
    }
   },
@@ -304,6 +325,9 @@
     ],
     "loc": [
      "Newfoundland fishing"
+    ],
+    "serper": [
+     "Newfoundland outport fishermen historical photograph"
     ]
    }
   },
@@ -316,6 +340,9 @@
    "queries": {
     "commons": [
      "Moscow water dog"
+    ],
+    "serper": [
+     "Moscow water dog photo Soviet"
     ]
    }
   }

@@ -79,12 +79,19 @@ def prompt(item: dict) -> str:
     )
 
 
+PAUSED: dict[str, int] = {}  # host -> rate-limit failures in a row; at 3 the host is paused for this run
+
+
 def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
     """GET that honours rate limits: on 429/503 it waits (Retry-After, growing) and tries again; waiting is the
-    only response to a limit (CLAUDE.md). Wikimedia's file server gets a steady gap between requests."""
-    waits = [60, 180, 600]
+    only response to a limit (CLAUDE.md). A host that keeps refusing is paused for the rest of the run and its
+    files are skipped (the next checked candidate from another source is used)."""
+    host = url.split("/")[2]
+    if PAUSED.get(host, 0) >= 3:
+        return None
+    waits = [60, 180]
     for attempt in range(len(waits) + 1):
-        if "wikimedia.org" in url:
+        if "wikimedia.org" in host:
             gap = S._last.get("upload", 0) + 4.0 - time.time()
             if gap > 0:
                 time.sleep(gap)
@@ -94,12 +101,16 @@ def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
         except requests.RequestException:
             r = None
         if r is not None and r.status_code not in (429, 503):
+            PAUSED[host] = 0
             return r
         if attempt < len(waits):
             ra = r.headers.get("Retry-After") if r is not None else None
             w = max(waits[attempt], int(ra) if ra and ra.isdigit() else 0)
-            print(f"      (rate limited by {url.split('/')[2]}, waiting {w} s)")
+            print(f"      (rate limited by {host}, waiting {w} s)", flush=True)
             time.sleep(w)
+    PAUSED[host] = PAUSED.get(host, 0) + 1
+    if PAUSED[host] >= 3:
+        print(f"      {host} keeps refusing (rate limit): paused for the rest of this run", flush=True)
     return None
 
 
@@ -265,19 +276,16 @@ def main() -> int:
         good = [x for x in checked if x["ok"]]
         # open licence first, then confidence, then size
         good.sort(key=lambda x: ((x["cand"]["source"] in OPEN), x["ans"]["confidence"], (x["cand"].get("width") or 0)), reverse=True)
-        keep = []
-        for x in good:
-            if any(same(x["dhash"], t) for t in taken_by_others(item["id"]) + [k["dhash"] for k in keep]):
-                continue
-            keep.append(x)
-            if item["kind"] == "cue" and len(keep) >= 2:  # the pick plus one alternate
-                break
-            if len(keep) >= 6:
-                break
         images = []
-        for n, x in enumerate(keep):
-            got = download_full(x["cand"], LIB / a.project / item["id"], f"{item['id']}_{n}")
+        want = 2 if item["kind"] == "cue" else 6
+        for x in good:
+            if len(images) >= want:
+                break
+            if any(same(x["dhash"], t) for t in taken_by_others(item["id"]) + [i["dhash"] for i in images]):
+                continue
+            got = download_full(x["cand"], LIB / a.project / item["id"], f"{item['id']}_{len(images)}")
             if not got:
+                print(f"   (could not download {x['cand']['title'][:50]}; trying the next checked image)")
                 continue
             c = x["cand"]
             images.append({**got, "dhash": x["dhash"], "gemini": {k: v for k, v in x["ans"].items() if k != "cached"},

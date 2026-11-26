@@ -1,0 +1,7 @@
+# WhisperX word timings (align/.venv on D:, never committed). CPU-only torch, same version as tools/.venv:
+# newer torch builds need a newer Microsoft C++ runtime than this PC has.
+#   align\.venv\Scripts\python -m pip install -r align\requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0
+torchaudio==2.8.0
+whisperx
