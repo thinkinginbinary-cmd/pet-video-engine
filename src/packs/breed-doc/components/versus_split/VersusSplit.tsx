@@ -22,8 +22,8 @@ const GUTTER = 10; // the dark gap between the two halves
  * turns red and its new tally stroke draws.
  */
 const Half: React.FC<{
-  side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; resultK: number; durationInFrames: number;
-}> = ({ side, breed, ticks, won, lost, resultK, durationInFrames }) => {
+  side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; resultK: number; durationInFrames: number; hero?: boolean;
+}> = ({ side, breed, ticks, won, lost, resultK, durationInFrames, hero }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const L = side === "left";
@@ -44,6 +44,7 @@ const Half: React.FC<{
             accent={breed.accent}
             durationInFrames={durationInFrames}
             aim={[0.5, 0.4]}
+            hero={hero}
             filter={lost ? `grayscale(${0.85 * resultK}) brightness(${1 - 0.4 * resultK})` : undefined}
           />
           <DocGrade top={0.5} bottom={0.75} />
@@ -99,8 +100,8 @@ const ArchiveVersus: React.FC<VersusSplitProps & { durationInFrames: number }> =
 
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
-      <Half side="left" breed={left} ticks={sl} won={winL} lost={winR} resultK={resultK} durationInFrames={durationInFrames} />
-      <Half side="right" breed={right} ticks={sr} won={winR} lost={winL} resultK={resultK} durationInFrames={durationInFrames} />
+      <Half side="left" breed={left} ticks={sl} won={winL} lost={winR} resultK={resultK} durationInFrames={durationInFrames} hero={result?.winner === "left"} />
+      <Half side="right" breed={right} ticks={sr} won={winR} lost={winL} resultK={resultK} durationInFrames={durationInFrames} hero={result?.winner === "right"} />
       {/* The paper tag pinned over the gutter, with the script's "vs" printed on it. */}
       <div style={{ position: "absolute", left: width / 2, top: height / 2, translate: "-50% -50%" }}>
         <DepthIn at={9}>

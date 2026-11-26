@@ -50,6 +50,10 @@ CLIP_VISUALS = {"dog_clip", "pov_cutaway", "hook_title"}
 SUBJECT_VISUALS = {"dog_clip", "hook_title", "freeze_frame"}
 
 
+# Hero moments need a sharp clip (CLAUDE.md). Kept in step with HERO_MIN_SHARPNESS in the components.
+HERO_MIN_SHARPNESS = 300.0
+
+
 class PlanError(Exception):
     pass
 
@@ -111,8 +115,11 @@ class Prep:
         rows = (m.get("track") or {}).get("frames") or []
         a = int(round(start * FPS))
         track = rows[a:a + beat_frames]
-        return {"src": self.copy(self.clip_file(m), "clips", f"{m['shot_id']}.mp4"), "width": m["width"],
-                "height": m["height"], "startSec": start, "track": track, "sourceId": m["source_id"]}
+        out = {"src": self.copy(self.clip_file(m), "clips", f"{m['shot_id']}.mp4"), "width": m["width"],
+               "height": m["height"], "startSec": start, "track": track, "sourceId": m["source_id"]}
+        if m.get("quality"):
+            out["quality"] = m["quality"]
+        return out
 
     def _frame_at(self, m: dict, t: float) -> np.ndarray:
         path = CLIPS / m["source_id"] / "shots" / m["files"]["clip"]
@@ -176,8 +183,10 @@ class Prep:
                 and not m.get("duplicate_of") and m["shot_id"] not in self.used_shots]
 
         def score(m):
+            # Tags first, then the breed check, then sharpness (sharp clips win ties, CLAUDE.md hero rule).
             t = max([m["tags"].get(x, 0) for x in tags] or [0])
-            return t + 0.3 * ((m.get("breed_check") or {}).get("score", 0))
+            sharp = min(1.0, ((m.get("quality") or {}).get("sharpness", 0)) / HERO_MIN_SHARPNESS)
+            return t + 0.3 * ((m.get("breed_check") or {}).get("score", 0)) + (0.6 if ref.get("hero") else 0.25) * sharp
 
         # A beat longer than 5 s may not show a clip at all (CLAUDE.md), so it can only take photos.
         videos = [] if beat_frames > MAX_CLIP_SECONDS * FPS else sorted(

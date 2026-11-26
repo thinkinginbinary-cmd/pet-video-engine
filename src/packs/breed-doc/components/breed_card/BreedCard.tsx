@@ -36,6 +36,7 @@ export const BreedCard: React.FC<BreedCardProps & { durationInFrames: number }> 
         durationInFrames={durationInFrames}
         aim={[0.66, 0.42]}
         push={[1.12, 1.17]}
+        hero
         filter={blurBackground ? "blur(16px) brightness(0.75)" : undefined}
       />
       <DocGrade top={0.25} bottom={0.6} />

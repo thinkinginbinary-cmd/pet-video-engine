@@ -46,8 +46,8 @@ def split_shots(path: Path, *, min_len: float, max_len: float, threshold: float 
     return out
 
 
-def grab_frames(path: Path, times: list[float], width: int = 512) -> list[np.ndarray]:
-    """RGB frames at the given seconds, resized to `width`."""
+def grab_frames(path: Path, times: list[float], width: int | None = 512) -> list[np.ndarray]:
+    """RGB frames at the given seconds, resized to `width` (None: native size)."""
     cap = cv2.VideoCapture(str(path))
     frames = []
     for t in times:
@@ -56,7 +56,7 @@ def grab_frames(path: Path, times: list[float], width: int = 512) -> list[np.nda
         if not ok:
             continue
         h, w = f.shape[:2]
-        if w != width:
+        if width and w != width:
             f = cv2.resize(f, (width, int(h * width / w)), interpolation=cv2.INTER_AREA)
         frames.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
     cap.release()

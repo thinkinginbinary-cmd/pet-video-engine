@@ -94,6 +94,8 @@ def main(argv=None):
     rj.add_argument("--reason", default="rejected on review")
 
     sub.add_parser("sfx", help="build library/sfx with the fixed sound names")
+    qa = sub.add_parser("quality", help="sharpness score for every kept shot (adds what is missing)")
+    qa.add_argument("--all", action="store_true", help="score every shot again, not just the ones without a score")
     sub.add_parser("music", help="import music from assets-inbox/music")
 
     a = ap.parse_args(argv)
@@ -168,6 +170,10 @@ def main(argv=None):
         added = add_rejects(a.shots, a.reason)
         print(f"Rejected {len(added)} shot(s): {', '.join(added) or '(all were already rejected)'}")
         print("Run 'clipfinder report --run <name>' to rebuild a report without them.")
+    elif a.cmd == "quality":
+        from .library import score_quality
+
+        score_quality(redo=a.all)
     elif a.cmd == "sfx":
         from .sound import build_sfx
 

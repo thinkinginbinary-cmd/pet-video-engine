@@ -23,6 +23,7 @@ import numpy as np
 from . import media, memsafe, vision
 from .config import PROXIES, Settings, load_env, read_json, write_json
 from .gemini import Gemini, GeminiError, GeminiQuota
+from .quality import shot_quality
 from .records import load_rejects, load_source, save_source, source_dir
 
 STAGES = ["clip", "ocr", "detect", "appear", "gemini"]
@@ -458,6 +459,7 @@ def _finalize_source(rec: dict, s: Settings, log) -> list[dict]:
         media.save_jpg(cv2.cvtColor(im, cv2.COLOR_BGR2RGB), thumb)
         meta["files"] = {"clip": clip_path.name, "thumb": thumb.name,
                          "proxy": str(proxy_path.relative_to(PROXIES.parents[1]))}
+        meta["quality"] = shot_quality(clip_path, meta["duration"])
         write_json(shots_dir / f"{shot_id}.json", meta)
         kept.append(meta)
         log(f"    {shot_id}: kept ({b - a:.1f}s, {', '.join(meta.get('top_tags', [])) or cand['pov_key']})")
@@ -489,6 +491,7 @@ def _finalize_photo(cand: dict, cdir: Path, shots_dir: Path, rec: dict, log) -> 
             "gemini_check": cand.get("gemini_check"),
             "files": {"image": f"{shot_id}.jpg", "thumb": f"{shot_id}.jpg",
                       "proxy": str(proxy.relative_to(PROXIES.parents[1]))}}
+    meta["quality"] = shot_quality(shots_dir / f"{shot_id}.jpg", None, is_photo=True)
     write_json(shots_dir / f"{shot_id}.json", meta)
     log(f"    {shot_id}: kept (photo, {', '.join(meta['top_tags'])})")
     return meta

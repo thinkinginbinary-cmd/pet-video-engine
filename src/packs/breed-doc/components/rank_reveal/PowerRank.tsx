@@ -38,7 +38,7 @@ export const PowerRank: React.FC<RankRevealProps & { durationInFrames: number }>
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
       <div style={{ position: "absolute", inset: 0, scale: String(punchScale(frame, rv)), transformOrigin: "62% 40%" }}>
-        <CoverMedia media={breed.media} name={breed.name} w={width} h={height} accent={breed.accent} durationInFrames={durationInFrames} aim={[0.66, 0.42]} push={[1, 1]} />
+        <CoverMedia media={breed.media} name={breed.name} w={width} h={height} accent={breed.accent} durationInFrames={durationInFrames} aim={[0.66, 0.42]} push={[1, 1]} hero />
       </div>
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(15,13,10,0.9) 0%, rgba(15,13,10,0.6) 34%, rgba(15,13,10,0) 60%)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(15,13,10,0.7) 0%, rgba(15,13,10,0) 40%)" }} />

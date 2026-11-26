@@ -160,3 +160,24 @@ def save_catalog(shots: list[dict], clusters: list[dict]) -> None:
                      "license": m["source"].get("license")} for m in shots],
         "clusters": [{k: v for k, v in c.items() if k != "centroid"} for c in clusters],
     })
+
+
+def score_quality(redo: bool = False, log=print) -> int:
+    """Adds a sharpness score (quality.py) to every kept shot that has none. Returns how many were scored."""
+    from .quality import shot_quality
+
+    n = 0
+    for rec in all_sources():
+        if rec.get("removed"):
+            continue
+        for p in sorted((CLIPS / rec["source_id"] / "shots").glob("*.json")):
+            m = read_json(p)
+            if m.get("quality") and not redo:
+                continue
+            f = p.parent / (m["files"].get("clip") or m["files"].get("image"))
+            m["quality"] = shot_quality(f, m.get("duration"), m.get("media") == "photo")
+            write_json(p, m)
+            n += 1
+            log(f"  {m['shot_id']}: sharpness {m['quality']['sharpness']:.0f} at {m['quality']['width']}x{m['quality']['height']}")
+    log(f"Scored {n} shots")
+    return n

@@ -49,7 +49,7 @@ const ArchiveRank: React.FC<RankRevealProps & { durationInFrames: number }> = ({
           transformOrigin: "100% 50%",
         }}
       >
-        <CoverMedia media={breed.media} name={breed.name} w={width - panelX} h={height} accent={breed.accent} durationInFrames={durationInFrames} push={[1.1, 1.03]} />
+        <CoverMedia media={breed.media} name={breed.name} w={width - panelX} h={height} accent={breed.accent} durationInFrames={durationInFrames} push={[1.1, 1.03]} hero />
         <DocGrade top={0.2} bottom={0.3} />
       </div>
       {/* The footage edge's shadow on the paper. */}

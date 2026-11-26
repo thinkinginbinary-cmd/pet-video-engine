@@ -19,6 +19,7 @@ import { TestFixtureLabel } from "../../talking-dog/test/ThemeTest";
 import { SFX_LEVELS_DB } from "../../talking-dog/video/DogVideo";
 import { BreedCard } from "../components/breed_card/BreedCard";
 import { BreedClip, PhotoMotion } from "../components/breed_clip/BreedClip";
+import { HookContext } from "../components/shared/media";
 import { DocChapter } from "../components/chapter/DocChapter";
 import { ChecklistCard } from "../components/checklist_card/ChecklistCard";
 import { FinalBoard } from "../components/final_board/FinalBoard";
@@ -64,6 +65,8 @@ export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "pov_cutaway": return wrap(<PovCutaway {...v} durationInFrames={d} />);
   }
 };
+
+const HOOK_SECONDS = 5;
 
 type Cue = { name: string; frame: number; db: number };
 
@@ -122,7 +125,10 @@ export const BreedDocVideo: React.FC<BreedDocVideoProps> = (props) => {
         start += b.durationInFrames;
         return (
           <Sequence key={b.id} from={from} durationInFrames={b.durationInFrames} name={`${b.id}: ${b.visual.component}`} premountFor={fps}>
-            <BeatView beat={b} />
+            {/* The hook (first 5 s) is a hero moment: every clip in it must be sharp (CLAUDE.md). */}
+            <HookContext.Provider value={from < HOOK_SECONDS * fps}>
+              <BeatView beat={b} />
+            </HookContext.Provider>
           </Sequence>
         );
       })}

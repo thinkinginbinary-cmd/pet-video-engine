@@ -9,7 +9,7 @@
  * different breed). Photos get 2.5D motion (Photo25D).
  */
 import { Video } from "@remotion/media";
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { smoothNoise } from "../../../talking-dog/components/shared/camera";
@@ -91,6 +91,29 @@ export const NamePlate: React.FC<{ name?: string; accent: string; w: number; h: 
   );
 };
 
+/*
+ * Footage quality (CLAUDE.md, "Sharp footage for hero moments"). Hero moments (hook, breed cards,
+ * rank reveals, #1, versus winner) show only sharp clips at 1080p or better for the box they fill;
+ * a softer clip may only be a quick cut or sit behind blur. The score comes from
+ * tools/clipfinder/quality.py (kept in step with HERO_MIN_SHARPNESS in tools/render/prepare.py).
+ */
+export const HERO_MIN_SHARPNESS = 300;
+/** A clip may be blown up this much and still count as 1080p for its box (covers the slow push). */
+const MAX_UPSCALE = 1.25;
+/** Held longer than this, a soft clip is no longer a quick cut. */
+const QUICK_CUT_FRAMES = 45;
+
+/** True inside the video's hook (BreedDocVideo): every clip there is held to the hero standard. */
+export const HookContext = createContext(false);
+
+/** Whether a clip is sharp enough, and big enough, to be shown as is in a w x h box. */
+export const heroReady = (media: BreedMedia | undefined, w: number, h: number): boolean => {
+  if (!media || media.kind !== "video") return true;
+  const q = media.shot.quality;
+  if (!q) return true; // shots from before scoring; prepare.py scores everything it places
+  return q.sharpness >= HERO_MIN_SHARPNESS && Math.max(w / q.width, h / q.height) <= MAX_UPSCALE;
+};
+
 export const CoverMedia: React.FC<{
   media?: BreedMedia;
   w: number;
@@ -108,9 +131,17 @@ export const CoverMedia: React.FC<{
   aim?: [number, number];
   /** Playback speed; 0.5 = slow motion (chapter cards). */
   rate?: number;
-}> = ({ media, w, h, accent, name, push, durationInFrames, filter, seed, aim, rate }) => {
+  /** A hero slot: a soft clip here is shown behind blur. */
+  hero?: boolean;
+}> = ({ media, w, h, accent, name, push, durationInFrames, filter, seed, aim, rate, hero }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const hook = useContext(HookContext);
+  // A soft clip is fine as a quick cut or already blurred; in a hero slot, the hook, or a long hold it
+  // goes behind blur, darkened, so the type carries the moment.
+  const held = (durationInFrames ?? 0) > QUICK_CUT_FRAMES;
+  const soft = !heroReady(media, w, h) && (hero || hook || held) && !(filter ?? "").includes("blur(");
+  if (soft) filter = [filter, "blur(18px) brightness(0.55) saturate(0.85)"].filter(Boolean).join(" ");
   if (!media) return <NamePlate name={name} accent={accent} w={w} h={h} />;
   if (media.kind === "photo") {
     return <Photo25D still={media.still} head={media.head} w={w} h={h} durationInFrames={durationInFrames ?? 4 * fps} filter={filter} />;

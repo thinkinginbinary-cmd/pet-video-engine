@@ -26,6 +26,8 @@ export const shotSchema = z.object({
   track: z.array(trackRowSchema),
   /** Who made it, shown nowhere on screen; kept so the beat report and credits can be checked. */
   sourceId: z.string().optional(),
+  /** Sharpness score at a 1080 short side, and the native frame size (tools/clipfinder/quality.py). */
+  quality: z.object({ sharpness: z.number().nonnegative(), width: z.number().int(), height: z.number().int() }).optional(),
 });
 
 export type Shot = z.infer<typeof shotSchema>;

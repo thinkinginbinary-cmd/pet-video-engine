@@ -16,8 +16,8 @@ const GUTTER = 12;
  * cued on the same frame (BreedDocVideo). No scale pops on graphics, no glow, no shake.
  */
 const PowerHalf: React.FC<{
-  side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; hit: number; durationInFrames: number;
-}> = ({ side, breed, ticks, won, lost, hit, durationInFrames }) => {
+  side: "left" | "right"; breed: BreedRef; ticks: number; won: boolean; lost: boolean; hit: number; durationInFrames: number; hero?: boolean;
+}> = ({ side, breed, ticks, won, lost, hit, durationInFrames, hero }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = side === "left";
@@ -37,6 +37,7 @@ const PowerHalf: React.FC<{
           durationInFrames={durationInFrames}
           aim={[0.5, 0.38]}
           push={[1, 1]}
+          hero={hero}
           filter={lost ? "grayscale(0.9) brightness(0.5)" : undefined}
         />
       </div>
@@ -85,8 +86,8 @@ export const PowerVersus: React.FC<VersusSplitProps & { durationInFrames: number
 
   return (
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
-      <PowerHalf side="left" breed={left} ticks={sl} won={winL} lost={winR} hit={hit} durationInFrames={durationInFrames} />
-      <PowerHalf side="right" breed={right} ticks={sr} won={winR} lost={winL} hit={hit} durationInFrames={durationInFrames} />
+      <PowerHalf side="left" breed={left} ticks={sl} won={winL} lost={winR} hit={hit} durationInFrames={durationInFrames} hero={result?.winner === "left"} />
+      <PowerHalf side="right" breed={right} ticks={sr} won={winR} lost={winL} hit={hit} durationInFrames={durationInFrames} hero={result?.winner === "right"} />
       <div
         style={{
           position: "absolute",
