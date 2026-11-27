@@ -14,6 +14,7 @@
  * No credit line on screen: on-screen words must come from the script, so credits go in the description.
  */
 import React from "react";
+import { Video } from "@remotion/media";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { smoothNoise } from "../../../talking-dog/components/shared/camera";
@@ -35,6 +36,11 @@ export const archivePhotoSchema = z.object({
   mono: z.boolean().optional(),
   /** Which archive item this is (projects/<p>/archive.picks.json), for the report. Not shown. */
   archiveId: z.string().optional(),
+  /**
+   * This beat's move already rendered to a clip (tools/render/chunked.py, ArchivePhotoClip): played instead of
+   * computing the layers, grade, blur and shadows in the browser every frame. Same pixels, far less memory.
+   */
+  prerendered: z.string().optional(),
 });
 export type ArchivePhotoProps = z.infer<typeof archivePhotoSchema>;
 
@@ -85,10 +91,25 @@ const Moving: React.FC<ArchivePhotoProps & { w: number; h: number; dur: number }
   );
 };
 
+/** One archive move on its own (no finish layer): what chunked.py pre-renders for each archive beat. */
+export const archivePhotoClipSchema = z.object({ visual: archivePhotoSchema, durationInFrames: z.number().int().positive() });
+export const ArchivePhotoClip: React.FC<z.infer<typeof archivePhotoClipSchema>> = ({ visual, durationInFrames }) => (
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  <ArchivePhoto {...visual} prerendered={undefined} durationInFrames={durationInFrames} />
+);
+
 export const ArchivePhoto: React.FC<ArchivePhotoProps & { durationInFrames: number; children?: React.ReactNode }> = (p) => {
   const { width, height } = useVideoConfig();
   const frame = useCurrentFrame();
   const dur = p.durationInFrames;
+  if (p.prerendered) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#000" }}>
+        <Video src={staticFile(p.prerendered)} muted style={{ width: width, height: height }} />
+        {p.children}
+      </AbsoluteFill>
+    );
+  }
   if ((p.framing ?? "full") === "full") {
     return (
       <AbsoluteFill style={{ backgroundColor: "#000" }}>

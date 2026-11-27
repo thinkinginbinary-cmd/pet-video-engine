@@ -8,6 +8,7 @@ import { ThemeTest, themeTestSchema } from "./packs/talking-dog/test/ThemeTest";
 import { BreedDocVideo, calculateBreedDocMetadata } from "./packs/breed-doc/video/BreedDocVideo";
 import { type BreedDocVideoProps, breedDocVideoSchema } from "./packs/breed-doc/video/schema";
 import { STYLE_FRAMES, StyleFrame } from "./packs/breed-doc/test/StyleFrames";
+import { ArchivePhotoClip, archivePhotoClipSchema } from "./packs/breed-doc/components/archive_photo/ArchivePhoto";
 import { DogVideo, calculateDogVideoMetadata } from "./packs/talking-dog/video/DogVideo";
 import { type DogVideoProps, dogVideoSchema } from "./packs/talking-dog/video/schema";
 
@@ -56,6 +57,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={placeholderBreedDoc}
         calculateMetadata={calculateBreedDocMetadata}
         durationInFrames={45}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      {/* One archive move rendered on its own (tools/render/chunked.py pre-renders every archive beat with it). */}
+      <Composition
+        id="ArchivePhotoClip"
+        component={ArchivePhotoClip}
+        schema={archivePhotoClipSchema}
+        defaultProps={{ visual: { image: { src: "media/placeholder.jpg", width: 16, height: 9 }, focus: [0.5, 0.5] as [number, number] }, durationInFrames: 30 }}
+        calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames })}
+        durationInFrames={30}
         fps={30}
         width={1920}
         height={1080}
