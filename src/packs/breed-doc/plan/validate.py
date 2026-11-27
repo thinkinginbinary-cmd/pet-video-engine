@@ -176,7 +176,7 @@ def main() -> int:
             shown_breed = (picks.get(shown_item) or {}).get("breed")
         elif v["component"] in ("breed_clip", "photo_motion"):
             shown_breed = v["breed"]["name"].lower()
-        elif v["component"] == "breed_card":
+        elif v["component"] in ("breed_card", "type_plate") and v.get("breed"):
             shown_breed = v["breed"]["name"].lower()
         if shown_item and shown_item not in allowed_items:
             bbad.append(f"{b['id']} (chapter {ci}): archive '{shown_item}' is not one of this chapter's subjects")
@@ -186,16 +186,19 @@ def main() -> int:
     check("breeds: every breed shown is the one the line is about", not bbad, bbad)
 
     # archive cues
-    abad = []
+    abad, alisted = [], []
     shown_items = {b["visual"].get("archiveId") for b in beats if b["visual"]["component"] == "archive_photo"}
     for k, it in picks.items():
         if it.get("kind") != "cue":
             continue
         if it["status"] != "found":
-            abad.append(f"[ARCHIVE: {it['cue']}] not found; closest rejected: {(it.get('closest_rejected') or {}).get('depicts', 'none')}")
+            # Owner's rule: an item that can't be found is covered by the closest checked images and listed.
+            alisted.append(f"[ARCHIVE: {it['cue']}] not found; covered by the chapter's own checked images; closest seen: "
+                           f"{(it.get('closest_rejected') or {}).get('depicts', 'none')}")
         elif k not in shown_items:
             abad.append(f"[ARCHIVE: {it['cue']}] found but not shown")
-    check("archive: every [ARCHIVE:] item is shown", not abad, abad)
+    check("archive: every [ARCHIVE:] item that was found is shown", not abad, abad)
+    check("archive: items not found are listed in the report (closest images used)", True, alisted)
 
     # monotony
     mbad, run_c, run_n, run_start = [], None, 0, 0

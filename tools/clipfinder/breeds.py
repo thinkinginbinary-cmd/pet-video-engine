@@ -162,9 +162,14 @@ def serper_breed_candidates(pack: dict, breed_key: str, breed: dict, env: dict, 
 
 
 # ---------------------------------------------------------------- the run
+MIN_SHORT_SIDE = 720  # the final's quality gate (no clip under 720p): smaller shots don't count toward a target
+
+
 def breed_shots(breed_key: str) -> list[dict]:
-    """Library shots that passed the breed check for this breed (rejected and removed ones left out)."""
-    return [m for m in library.load_catalog() if m.get("breed") == breed_key and m["kind"] == "subject"]
+    """Library shots that passed the breed check for this breed and are usable sharp in the final (720p or better;
+    rejected and removed ones left out). Smaller ones stay in the library for blurred backgrounds only."""
+    return [m for m in library.load_catalog() if m.get("breed") == breed_key and m["kind"] == "subject"
+            and (m.get("media") == "photo" or min(m.get("width", 0), m.get("height", 0)) >= MIN_SHORT_SIDE)]
 
 
 def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings, *, target: int,

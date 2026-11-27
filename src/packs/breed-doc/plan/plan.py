@@ -136,6 +136,8 @@ class Planner:
         # Quality gate (section 14): no shot under 720p in the final, so smaller clips never enter the pool.
         low = [sid for sid, m in self.p.catalog.items() if m.get("media", "video") == "video" and min(m.get("width", 0), m.get("height", 0)) < 720]
         self.p.used_shots.update(low)
+        self.low_shots = set(low)
+        self.plate_sources: set[str] = set()  # usable only blurred behind type (type_plate fallback), never shown sharp
         self.judgement: list[str] = []
         self.missing: list[str] = []
         self.used_images: dict[str, int] = {}
@@ -432,7 +434,13 @@ class Planner:
                 # Fallback ladder (never another breed): an archive photo of this same breed with the 2.5D move,
                 # else a breed card with the breed's name only (its name is in the line).
                 same = [k2 for k2, it in self.picks.items() if (it.get("breed") or "") == name and self.images(k2)]
-                if same:
+                plate = self.blurred_plate(b["clipKey"])
+                if plate:
+                    # CLAUDE.md fallback: type_plate, the breed's name over blurred footage of the same breed.
+                    v = {"component": "type_plate", "text": b["name"], "breed": {"name": b["name"], "accent": b["accent"], "media": plate}}
+                    self.missing.append(f"only {k} sharp 720p+ clip(s) of {b['name']} for '{r['mention']['from']}...': the rest is a "
+                                        f"type plate (its name over a blurred frame of a lower-resolution {b['name']} clip)")
+                elif same:
                     v = self.archive_visual(same[k % len(same)])
                     self.missing.append(f"only {k} checked clip(s) of {b['name']} for '{r['mention']['from']}...': the rest is an archive photo of {b['name']}")
                 else:
@@ -448,6 +456,23 @@ class Planner:
                      "showTag": k == 0}, n, r["why"] + " (photo)", ci)
             left -= n
             k += 1
+
+    def blurred_plate(self, group: str) -> dict | None:
+        """A still from the sharpest sub-720p clip of this breed, for blurred backgrounds only (never another breed)."""
+        import cv2
+        pool = [m for sid, m in self.p.catalog.items() if sid in self.low_shots and m.get(self.p.group_field) == group
+                and m["kind"] == "subject" and not m.get("duplicate_of")]
+        if not pool:
+            return None
+        m = max(pool, key=lambda m: (m.get("quality") or {}).get("sharpness", 0))
+        self.p.meta(m["shot_id"])  # takedown check + credited like any clip
+        frame = self.p._frame_at(m, m["duration"] / 2)
+        tmp = ROOT / "cache" / "tmp" / f"plate_{m['shot_id']}.jpg"
+        tmp.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(tmp), frame, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        self.plate_sources.add(m["source_id"])
+        return {"kind": "photo", "still": {"src": self.p.copy(tmp, "photos", tmp.name), "width": m["width"], "height": m["height"]},
+                "head": [0.5, 0.4]}
 
     def item_for_cue(self, cue: str) -> str | None:
         base = cue.split(" - slow push-in")[0].strip()

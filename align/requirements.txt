@@ -5,3 +5,4 @@
 torch==2.8.0
 torchaudio==2.8.0
 whisperx
+setuptools<81

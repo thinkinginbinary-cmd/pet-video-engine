@@ -19,7 +19,6 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
-import whisperx
 
 SR = 16000
 
@@ -40,6 +39,9 @@ def similar(a: str, b: str) -> float:
 
 def main() -> int:
     wav = Path(sys.argv[1]).resolve()
+    if "--check-only" in sys.argv:
+        return check_only(wav)
+    import whisperx
     meta_path = wav.with_name(wav.stem + ".lines.json")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     audio = whisperx.load_audio(str(wav))
@@ -79,22 +81,38 @@ def main() -> int:
     print(f"stage 1 done: {sum(len(l['words']) for l in out_lines)} words timed, saved {out_path.name}", flush=True)
     if "--no-check" in sys.argv:
         return 0
-    print("stage 2: Whisper small.en transcript check", flush=True)
+    print("stage 2: Whisper small.en transcript check (separate process)", flush=True)
+    # faster-whisper crashes when torch is loaded in the same process on this PC, so it runs on its own.
+    import subprocess
+    return subprocess.run([sys.executable, "-I", __file__, str(wav), "--check-only"]).returncode
 
-    # 2. independent transcript, compared with the script per line
-    model = whisperx.load_model("small.en", "cpu", compute_type="int8", language="en")
-    tr = model.transcribe(audio, batch_size=4, language="en")
-    heard = [(s["start"], s["end"], s["text"]) for s in tr["segments"]]
+
+def check_only(wav: Path) -> int:
+    """Stage 2 alone: Whisper small.en (faster-whisper, no torch) hears the file; each line is compared with the script."""
+    import wave
+    import numpy as np
+    from faster_whisper import WhisperModel
+    with wave.open(str(wav), "rb") as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    if ch > 1:
+        x = x.reshape(-1, ch).mean(axis=1)
+    if sr != SR:
+        x = np.interp(np.arange(0, len(x) * SR / sr) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+    out_path = wav.with_name(wav.stem + ".words.json")
+    data = json.loads(out_path.read_text(encoding="utf-8"))
+    out_lines = data["lines"]
+    model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(x, language="en", beam_size=1)
+    heard = [(s.start, s.end, s.text) for s in segs]
     checks = []
     for ln in out_lines:
         said = " ".join(t for a, b, t in heard if b > ln["start"] + 0.1 and a < ln["end"] - 0.1)
         score = similar(ln["text"], said)
         checks.append({"index": ln["index"], "similarity": round(score, 3), "heard": said.strip()})
     bad = [c for c in checks if c["similarity"] < 0.85]
-    result = {"audio": wav.name, "durationSeconds": round(dur, 3), "aligner": "whisperx wav2vec2 (forced, script words)",
-              "transcriber": "whisper small.en", "lines": out_lines, "transcriptCheck": checks,
-              "linesThatDiffer": [c["index"] for c in bad]}
-    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    data.update(transcriber="whisper small.en (faster-whisper)", transcriptCheck=checks, linesThatDiffer=[c["index"] for c in bad])
+    out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     n_words = sum(len(l["words"]) for l in out_lines)
     n_interp = sum(1 for l in out_lines for w in l["words"] if w.get("interpolated"))
     print(f"aligned {n_words} words in {len(out_lines)} lines ({n_interp} placed between neighbours)")
