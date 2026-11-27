@@ -63,6 +63,10 @@ def main(argv=None):
     fb.add_argument("breeds", nargs="+", help="breed keys from the pack, e.g. rottweiler cane_corso")
     fb.add_argument("--run", required=True)
     fb.add_argument("--target", type=int, default=12, help="good shots wanted per breed (guide: 8 to 15)")
+    fb.add_argument("--targets-file", default=None,
+                    help="JSON {breed_key: shots} from src/packs/breed-doc/plan/shot_targets.py (script seconds + 50%%)")
+    fb.add_argument("--budget-min", type=float, default=float(__import__("os").environ.get("JOB_MINUTES_LEFT") or 90),
+                    help="time budget for the whole run (default: what the RUN-NEXT job has left, else 90 min)")
     fb.add_argument("--lanes", nargs="+", default=["wikimedia", "stock", "serper", "youtube"],
                     choices=["wikimedia", "stock", "serper", "youtube"],
                     help="serper = Instagram, Pinterest, Reddit, Dailymotion, Facebook via Google results; "
@@ -128,8 +132,13 @@ def main(argv=None):
     elif a.cmd == "find-breeds":
         from .breeds import breed_report, find_breeds
 
+        targets = None
+        if a.targets_file:
+            import json as _json
+            from pathlib import Path as _P
+            targets = _json.loads(_P(a.targets_file).read_text(encoding="utf-8"))["targets"]
         find_breeds(a.pack, a.breeds, a.run, Settings(), target=a.target, lane_names=a.lanes,
-                    max_downloads=a.max_downloads)
+                    max_downloads=a.max_downloads, targets=targets, budget_min=a.budget_min)
         print("Report:", breed_report(a.run, a.pack))
     elif a.cmd == "report":
         from .report import build_report

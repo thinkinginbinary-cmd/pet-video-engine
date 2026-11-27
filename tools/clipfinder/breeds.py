@@ -24,7 +24,7 @@ from collections import Counter, deque
 
 import requests
 
-from . import download, lanes, library, pauses, vision, web
+from . import download, lanes, library, overlay_pages, pauses, vision, web
 from .config import OUT, Settings, load_env, load_pack, read_json, write_json
 from .credits import build_credits
 from .process import process_pending
@@ -168,7 +168,13 @@ def breed_shots(breed_key: str) -> list[dict]:
 
 
 def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings, *, target: int,
-                lane_names: list[str], max_downloads: int) -> Run:
+                lane_names: list[str], max_downloads: int, targets: dict[str, int] | None = None,
+                budget_min: float = 90.0) -> Run:
+    """targets: shots wanted per breed (from the script, plan/shot_targets.py); others use `target`.
+    budget_min: the whole run's time budget. Each breed gets an equal share of what is left, so no breed
+    waits on another; when a share runs out the run moves on with what it has (owner rule, 2026-11-27)."""
+    t_end = time.time() + budget_min * 60
+    targets = targets or {}
     pack = load_pack(pack_name)
     env = load_env()
     never = NeverUse()
@@ -176,17 +182,25 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
     unknown = [b for b in breed_keys if b not in pack.get("breeds", {})]
     if unknown:
         raise SystemExit(f"Not in the pack's breed list: {', '.join(unknown)}. Add them to src/packs/{pack_name}/clipfinder.json")
-    run.log(f"Breed run '{run_id}' (many_dogs): {', '.join(breed_keys)}; target {target} shots per breed; "
+    run.log(f"Breed run '{run_id}' (many_dogs): {', '.join(breed_keys)}; targets "
+            f"{', '.join(f'{k} {targets.get(k, target)}' for k in breed_keys)}; time budget {budget_min:.0f} min; "
             f"sources: {', '.join(lane_names)}")
+    text_pages = overlay_pages.rebuild(run.log)
 
     if any(l in lane_names for l in ("serper", "youtube")):
         download.update_ytdlp(run.log)  # before every run that downloads with yt-dlp
     gate = YtGate(run)
-    for key in breed_keys:
+    for bi, key in enumerate(breed_keys):
         breed = pack["breeds"][key]
+        target_all = target
+        target = targets.get(key, target_all)
+        breed_end = time.time() + max(0.0, t_end - time.time()) / (len(breed_keys) - bi)
         have = len(breed_shots(key))
         run.log(f"== {breed['name']}: {have} good shots already in the library")
-        if have >= target:
+        if have >= target or time.time() >= t_end:
+            if have < target:
+                run.log(f"  time budget used up: {breed['name']} keeps the {have} shots it has")
+            target = target_all
             continue
         # 1) Every source's candidates, grouped by platform.
         pools: dict[str, deque] = {}
@@ -217,6 +231,8 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
             else:
                 continue
             for c in cands:
+                if overlay_pages.skip(c, text_pages):
+                    continue  # page of text-overlay compilations (owner rule)
                 pools.setdefault(c["platform"], deque()).append(c)
         # 2) Take turns across platforms, so no source waits for another. YouTube takes its turn only
         #    when its gate allows (1 a minute, 30-minute pause after a bot check); the others keep going.
@@ -233,6 +249,9 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
                 run.log(f"  {breed['name']}: {len(breed_shots(key))} good shots so far")
 
         while pools and len(breed_shots(key)) < target:
+            if time.time() >= breed_end:
+                run.log(f"  {breed['name']}: this breed's share of the time budget is used up; moving on")
+                break
             moved = False
             for plat in list(pools):
                 q = pools[plat]
@@ -282,9 +301,11 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
                     flush()
                     run.log(f"  youtube: paused, every other source is done; waiting {wait / 60:.0f} min "
                             f"(until {time.strftime('%H:%M', time.localtime(st))}), then it continues")
-                time.sleep(max(1.0, wait))
+                time.sleep(max(1.0, min(wait, breed_end - time.time())))
         flush()
+        text_pages = overlay_pages.rebuild(run.log)
         run.log(f"== {breed['name']}: {len(breed_shots(key))} good shots (target {target})")
+        target = target_all
 
     run.save_progress()
     _write_run_json(run, pack_name, ", ".join(breed_keys), lane_names)

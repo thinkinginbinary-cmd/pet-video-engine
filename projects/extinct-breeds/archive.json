@@ -292,7 +292,9 @@
      "Tahltan bear dog"
     ],
     "serper": [
-     "Tahltan bear dog photograph"
+     "Tahltan bear dog photograph",
+     "Tahltan bear dog historical photo",
+     "Tahltan bear dog Royal BC Museum"
     ]
    }
   },
@@ -336,13 +338,16 @@
    "kind": "extra",
    "cue": "Moscow water dog archive image",
    "breed": "moscow water dog",
-   "show": "a photograph of a large dark shaggy dog (Moscow water dog)",
+   "show": "an old (Soviet-era, before 1990) photograph of a Moscow water dog (Moskovsky vodolaz): a large dark shaggy working dog. Not a modern Newfoundland photo",
    "queries": {
     "commons": [
-     "Moscow water dog"
+     "Moscow water dog",
+     "Moskovsky vodolaz"
     ],
     "serper": [
-     "Moscow water dog photo Soviet"
+     "Moscow water dog photo Soviet",
+     "московский водолаз собака фото",
+     "московский водолаз порода архив"
     ]
    }
   }

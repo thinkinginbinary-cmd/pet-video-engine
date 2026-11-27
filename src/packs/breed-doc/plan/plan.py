@@ -429,8 +429,17 @@ class Planner:
                 n = left // 2
             got = self.p.group_media({"group": b["clipKey"], "prefer": "video"}, n)
             if not got:
-                self.missing.append(f"no checked clip of {b['name']} for '{r['mention']['from']}...': used {self.cfg['chapterBreed'][ci]} archive instead")
-                filler(cur() + left, ci, "no clip of " + b["name"])
+                # Fallback ladder (never another breed): an archive photo of this same breed with the 2.5D move,
+                # else a breed card with the breed's name only (its name is in the line).
+                same = [k2 for k2, it in self.picks.items() if (it.get("breed") or "") == name and self.images(k2)]
+                if same:
+                    v = self.archive_visual(same[k % len(same)])
+                    self.missing.append(f"only {k} checked clip(s) of {b['name']} for '{r['mention']['from']}...': the rest is an archive photo of {b['name']}")
+                else:
+                    media = self.breed_photo(name)
+                    v = {"component": "breed_card", "breed": {"name": b["name"], "accent": b["accent"], **({"media": media} if media else {})}, "rows": []}
+                    self.missing.append(f"only {k} checked clip(s) of {b['name']} for '{r['mention']['from']}...': the rest is a {b['name']} name card")
+                add(v, left, r["why"] + " (fallback, not enough clips)", ci)
                 return
             if got["kind"] == "video":
                 add({"component": "breed_clip", "shot": got["shot"], "breed": {"name": b["name"], "accent": b["accent"]}, "showTag": k == 0}, n, r["why"], ci)

@@ -267,7 +267,10 @@ def main() -> int:
                 print("   STOPPED: " + str(e))
                 break
             ok = (ans["matches"] and ans["confidence"] >= 0.7 and not ans["ai_generated"] and not ans["watermark_or_logo"]
-                  and not ans["distressing"] and ans["image_kind"] != "screenshot_or_webpage")
+                  and not ans["distressing"] and ans["image_kind"] != "screenshot_or_webpage"
+                  # No words on the image (title cards, captions, catalogue numbers): on-screen words and numbers
+                  # come from the script only (CLAUDE.md). Items that are documents set "allowText".
+                  and (item.get("allowText") or not (ans.get("readable_text") or "").strip()))
             checked.append({"cand": c, "ans": ans, "ok": ok, "dhash": h, "thumb": b})
             rows.append((b, f"{'OK' if ok else 'NO'} {ans['confidence']:.2f} [{c['source'][:12]}] {ans['depicts']}", ok))
             print(f"   {'OK' if ok else 'no'} {ans['confidence']:.2f} {c['source']}: {c['title'][:60]} -> {ans['depicts'][:90]}")

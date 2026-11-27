@@ -1,17 +1,53 @@
 """Runs a command, showing its output in the window AND saving it to a log file; exits with the command's code.
 
-  tools\\.venv\\Scripts\\python.exe -I tools\\tee_run.py <logfile> <command> [args...]
+  tools\\.venv\\Scripts\\python.exe -I tools\\tee_run.py [--search] <logfile> <command> [args...]
 
 Used by RUN-NEXT.bat so the owner sees progress (and knows the job is still working) while Claude gets the log.
+
+Time budget (owner rule, 2026-11-27): every RUN-NEXT job has one (default 90 minutes). The bat sets JOB_END
+(seconds since 1970) once at the start. A step marked --search is stopped when JOB_END passes, and the job moves
+on to the next step with what it found (exit code 0, "time budget reached" in the log). Searches also get the
+minutes left in JOB_MINUTES_LEFT so they can wind down on their own first. Steps without --search (render,
+report) are never cut off.
+
+A crash (for example a Windows access violation, code 3221225477) always exits 1, so `if errorlevel 1` catches it.
 """
+import os
 import subprocess
 import sys
+import threading
 import time
 
-log, cmd = sys.argv[1], sys.argv[2:]
+args = sys.argv[1:]
+search = args and args[0] == "--search"
+if search:
+    args = args[1:]
+log, cmd = args[0], args[1:]
+end = float(os.environ.get("JOB_END") or 0)
+env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+if end:
+    env["JOB_MINUTES_LEFT"] = str(max(1, int((end - time.time()) / 60)))
+
 with open(log, "w", encoding="utf-8", errors="replace") as f:
     f.write(time.strftime("started %Y-%m-%d %H:%M:%S\n"))
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**__import__("os").environ, "PYTHONUNBUFFERED": "1"})
+    if search and end and time.time() >= end:
+        msg = "time budget already used up: step skipped, moving on with what we have\n"
+        sys.stdout.write(msg)
+        f.write(msg)
+        sys.exit(0)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+    cut = threading.Event()
+
+    def watchdog():
+        while p.poll() is None:
+            if time.time() >= end:
+                cut.set()
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+                return
+            time.sleep(5)
+
+    if search and end:
+        threading.Thread(target=watchdog, daemon=True).start()
     for raw in p.stdout:
         line = raw.decode("utf-8", errors="replace")
         sys.stdout.write(line)
@@ -19,5 +55,10 @@ with open(log, "w", encoding="utf-8", errors="replace") as f:
         f.write(line)
         f.flush()
     code = p.wait()
+    if cut.is_set():
+        msg = "\ntime budget reached: search stopped, moving on to the next step with what it found\n"
+        sys.stdout.write(msg)
+        f.write(msg)
+        code = 0
     f.write(time.strftime(f"finished %Y-%m-%d %H:%M:%S with code {code}\n"))
-sys.exit(code)
+sys.exit(0 if code == 0 else 1)

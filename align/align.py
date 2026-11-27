@@ -46,12 +46,16 @@ def main() -> int:
     dur = len(audio) / SR
 
     # 1. forced alignment of the script's own words, line by line
+    print("stage 1: forced alignment of the script words", flush=True)
     model_a, md = whisperx.load_align_model(language_code="en", device="cpu")
-    segs = [{"start": max(0.0, ln["start"] - 0.05), "end": min(dur, ln["end"] + 0.05), "text": ln["text"]} for ln in meta["lines"]]
-    res = whisperx.align(segs, model_a, md, audio, "cpu", return_char_alignments=False)
     out_lines = []
-    for ln, seg in zip(meta["lines"], res["segments"]):
-        words = [{"word": w["word"], "start": w.get("start"), "end": w.get("end"), "score": w.get("score")} for w in seg.get("words", [])]
+    for ln in meta["lines"]:
+        # One line at a time: whisperx splits a segment into sentences, so its output is matched back by the
+        # flat word list of this line only (never paired with a neighbouring line's words).
+        seg = {"start": max(0.0, ln["start"] - 0.05), "end": min(dur, ln["end"] + 0.05), "text": ln["text"]}
+        res = whisperx.align([seg], model_a, md, audio, "cpu", return_char_alignments=False)
+        flat = [w for sg in res["segments"] for w in sg.get("words", [])]
+        words = [{"word": w["word"], "start": w.get("start"), "end": w.get("end"), "score": w.get("score")} for w in flat]
         # spread unplaced words between their placed neighbours
         for i, w in enumerate(words):
             if w["start"] is None:
@@ -68,6 +72,14 @@ def main() -> int:
             print(f"WARNING line {ln['index']}: {len(words)} aligned words for {len(ln['text'].split())} script words")
         out_lines.append({"index": ln["index"], "chapter": ln["chapter"], "start": ln["start"], "end": ln["end"], "text": ln["text"], "words": words})
     del model_a
+    out_path = wav.with_name(wav.stem + ".words.json")
+    # saved now, so word timings survive even if the transcript check below fails
+    out_path.write_text(json.dumps({"audio": wav.name, "durationSeconds": round(dur, 3), "aligner": "whisperx wav2vec2 (forced, script words)",
+                                    "lines": out_lines, "transcriptCheck": None, "linesThatDiffer": []}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"stage 1 done: {sum(len(l['words']) for l in out_lines)} words timed, saved {out_path.name}", flush=True)
+    if "--no-check" in sys.argv:
+        return 0
+    print("stage 2: Whisper small.en transcript check", flush=True)
 
     # 2. independent transcript, compared with the script per line
     model = whisperx.load_model("small.en", "cpu", compute_type="int8", language="en")
@@ -82,7 +94,7 @@ def main() -> int:
     result = {"audio": wav.name, "durationSeconds": round(dur, 3), "aligner": "whisperx wav2vec2 (forced, script words)",
               "transcriber": "whisper small.en", "lines": out_lines, "transcriptCheck": checks,
               "linesThatDiffer": [c["index"] for c in bad]}
-    wav.with_name(wav.stem + ".words.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     n_words = sum(len(l["words"]) for l in out_lines)
     n_interp = sum(1 for l in out_lines for w in l["words"] if w.get("interpolated"))
     print(f"aligned {n_words} words in {len(out_lines)} lines ({n_interp} placed between neighbours)")
