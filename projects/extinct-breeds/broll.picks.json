@@ -1,0 +1,2466 @@
+{
+ "items": {
+  "hearth_fire": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/hearth_fire/pixabay_1971_0.mp4",
+     "in": 1.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_1971",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Frames showing an open fire burning brightly in a dark stone fireplace.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_1971",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-1971/",
+      "creator_handle": "RelaxVideos",
+      "creator_name": "RelaxVideos",
+      "creator_url": "https://pixabay.com/users/RelaxVideos-1068271/",
+      "title": "fireplace, fire, flames, warmth, warm, heat, glowing, burning, hearth, cosy, campfire, camping",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/hearth_fire/coverr_WHvGHGKNU6_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_WHvGHGKNU6",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up footage of burning logs and glowing embers in a fireplace.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_WHvGHGKNU6",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/a-roaring-fire-whvghgknu6",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "A roaring fire: Close-up, spinning shot of a roaring fire.   ",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_1971": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-1971/",
+     "seen": "Frames showing an open fire burning brightly in a dark stone fireplace."
+    },
+    "coverr_KtPuGCuEQB": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/bonfire-ktpugcueqb",
+     "seen": "Close-up footage of a campfire burning outdoors with logs and smoke."
+    },
+    "pixabay_163395": {
+     "ok": false,
+     "why": [
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-163395/",
+     "seen": "A person places a piece of wood into a burning metal stove or furnace."
+    },
+    "coverr_WHvGHGKNU6": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/a-roaring-fire-whvghgknu6",
+     "seen": "Close-up footage of burning logs and glowing embers in a fireplace."
+    }
+   },
+   "show": "an open fire burning in an old hearth or fireplace",
+   "chapters": [
+    0,
+    1
+   ],
+   "anchors": [
+    "open fire",
+    "an open fire",
+    "kitchen equipment",
+    "a few feet from an open fire"
+   ],
+   "status": "found"
+  },
+  "wales_hills": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/wales_hills/pixabay_285746_0.mp4",
+     "in": 0.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_285746",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A scenic landscape view of mountains and a lake in a valley with a person hiking on a trail.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_285746",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-285746/",
+      "creator_handle": "davidsonvideography",
+      "creator_name": "davidsonvideography",
+      "creator_url": "https://pixabay.com/users/davidsonvideography-50842120/",
+      "title": "hiking, walking, hill walking, wales, snowdonia",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_285746": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-285746/",
+     "seen": "A scenic landscape view of mountains and a lake in a valley with a person hiking on a trail."
+    },
+    "coverr_dETR0e2Nuv": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (PINK FLOYD)"
+     ],
+     "url": "https://coverr.co/videos/couple-walking-on-a-field-detr0e2nuv",
+     "seen": "A young couple stands in an open rural field at sunset, looking and pointing towards the horizon."
+    },
+    "pixabay_27197": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-27197/",
+     "seen": "An aerial view of a flat, dry rural landscape under a cloudy sunset sky."
+    },
+    "coverr_d8zYW2mvia": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/couple-laughing-together-outdoors-d8zyw2mvia",
+     "seen": "Two young people in modern clothing stand on a hill during sunset."
+    }
+   },
+   "show": "green hills or valleys of rural Wales or Britain, countryside landscape",
+   "chapters": [
+    0,
+    1,
+    6
+   ],
+   "anchors": [
+    "Wales",
+    "Abergavenny",
+    "Britain",
+    "British",
+    "the rest of the country"
+   ],
+   "status": "found"
+  },
+  "welsh_town": {
+   "clips": [],
+   "judged": {
+    "pixabay_334302": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-334302/",
+     "seen": "A lush tropical landscape showing a green field and palm trees under a cloudy blue sky."
+    },
+    "coverr_WiTjlIp4Yv": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/a-coastline-village-witjlip4yv",
+     "seen": "An aerial drone shot looking straight down onto a rocky coastline with waves crashing onto a pebbled shore."
+    },
+    "pixabay_216718": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-216718/",
+     "seen": "An aerial shot showing a wide tropical river flowing through forested wetlands with small boats and buildings nearby."
+    },
+    "coverr_k3oAVLvhBq": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/empty-highway-near-coastline-village-k3oavlvhbq",
+     "seen": "An aerial drone shot shows a coastal landscape with a modern paved highway, modern roundabout, and tunnel next to rural houses by the sea."
+    }
+   },
+   "show": "an old stone town or village in Wales or Britain",
+   "chapters": [
+    0,
+    1
+   ],
+   "anchors": [
+    "Abergavenny Museum",
+    "in Wales"
+   ],
+   "status": "missing"
+  },
+  "glass_case": {
+   "clips": [],
+   "judged": {
+    "pixabay_8064": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "pixabay_28201": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (CHRISTI D LIII VR BIS M C XXX IIII)"
+     ],
+     "url": "https://pixabay.com/videos/id-28201/",
+     "seen": "Frames show a close-up architectural view of an old stone building with columns and carvings, not a museum display case."
+    },
+    "pixabay_2265": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-2265/",
+     "seen": "Close-up shots of an ornate golden artifact featuring winged figures, likely inside a museum or exhibit."
+    },
+    "pixabay_228782": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-228782/",
+     "seen": "An aerial shot showing a large geodesic dome structure surrounded by trees and a roadway."
+    }
+   },
+   "show": "an old glass display case or vitrine in a museum or antique room, no labels",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "glass box",
+    "handmade wooden case",
+    "inside a handmade wooden case"
+   ],
+   "status": "missing"
+  },
+  "dried_flowers": {
+   "clips": [],
+   "judged": {
+    "pixabay_14840": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "pixabay_9988": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9988/",
+     "seen": "A close-up shot of dried, prickly thistle flowers growing outdoors in a field."
+    },
+    "pixabay_126497": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-126497/",
+     "seen": "Close-up of dried seed heads of wild plants in a field during sunset."
+    },
+    "pixabay_9991": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9991/",
+     "seen": "Close-up shot of dry, spiky thistle plant against a blue sky with clouds."
+    }
+   },
+   "show": "a small spray or bouquet of old-fashioned or dried flowers, close-up",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "fake flowers",
+    "flowers",
+    "a little bouquet",
+    "bouquet"
+   ],
+   "status": "missing"
+  },
+  "blue_sky": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/blue_sky/coverr_2v00OhJpqE_0.mp4",
+     "in": 3.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_2v00OhJpqE",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A calm blue sky with soft white clouds moving gently across the frame.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_2v00OhJpqE",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/cloudy-sky-2v00ohjpqe",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Cloudy sky: Timelapse footage of clouds moving in the blue sky.",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/blue_sky/coverr_2v00OhJpqE_1.mp4",
+     "in": 10.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_2v00OhJpqE",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A calm blue sky with soft white clouds moving gently across the frame.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_2v00OhJpqE",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/cloudy-sky-2v00ohjpqe",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Cloudy sky: Timelapse footage of clouds moving in the blue sky.",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/blue_sky/pixabay_111179_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_111179",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Fluffy white cumulus clouds drift across a bright blue sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_111179",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-111179/",
+      "creator_handle": "RuslanSikunov",
+      "creator_name": "RuslanSikunov",
+      "creator_url": "https://pixabay.com/users/RuslanSikunov-11647343/",
+      "title": "clouds, sky, blue, white, nature, landscape",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_325597": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-325597/",
+     "seen": "An aerial timelapse or shot showing a sprawling urban city below dramatic, dark storm clouds and blue sky."
+    },
+    "coverr_2v00OhJpqE": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/cloudy-sky-2v00ohjpqe",
+     "seen": "A calm blue sky with soft white clouds moving gently across the frame."
+    },
+    "pixabay_111179": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-111179/",
+     "seen": "Fluffy white cumulus clouds drift across a bright blue sky."
+    }
+   },
+   "show": "a calm blue sky with soft clouds",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "sky blue",
+    "a painted sky"
+   ],
+   "status": "found"
+  },
+  "spit_roast": {
+   "clips": [],
+   "judged": {
+    "pixabay_270941": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-270941/",
+     "seen": "An aerial shot of a sandy spit extending into clear turquoise water."
+    },
+    "coverr_B46IqMwizN": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/palm-tree-beach-b46iqmwizn",
+     "seen": "Aerial view of a tropical beach lined with palm trees and clear blue water."
+    },
+    "pixabay_11676": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-11676/",
+     "seen": "Cooked sausages on wooden skewers seasoned with spices on a white plate."
+    },
+    "coverr_Nc8PltcJzQ": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://coverr.co/videos/spinning-on-the-beach-nc8pltcjzq",
+     "seen": "A smiling young woman in a bikini and sunglasses is posing and moving outdoors in a sandy landscape under a blue sky."
+    }
+   },
+   "show": "meat roasting on a turning spit over a fire",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "roasted meat on a spit",
+    "on a spit",
+    "keep it turning",
+    "The meat turns",
+    "the spit"
+   ],
+   "status": "missing"
+  },
+  "old_kitchen": {
+   "clips": [],
+   "judged": {
+    "pixabay_9632": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-9632/",
+     "seen": "A person mixes ingredients in a yellow plastic bowl on a modern kitchen counter."
+    },
+    "coverr_axjhBNVf2T": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Times Square, Chrysler Building, Wall Street, New York)",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://coverr.co/videos/old-man-making-a-cup-of-coffee-axjhbnvf2t",
+     "seen": "A person is preparing instant coffee in a modern kitchen with a metal sink and faucet."
+    },
+    "pixabay_9520": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-9520/",
+     "seen": "An elderly person washes dishes in a modern kitchen sink."
+    },
+    "coverr_yIyMTh6JRE": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://coverr.co/videos/old-man-pouring-sugar-into-coffee-yiymth6jre",
+     "seen": "An elderly man is preparing something in a modern home kitchen."
+    }
+   },
+   "show": "an old rustic or historic kitchen interior with a hearth, pots or cooking fire",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "big British kitchens",
+    "kitchen",
+    "cooks worked out",
+    "cooks"
+   ],
+   "status": "missing"
+  },
+  "clock_gears": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/clock_gears/pixabay_4939_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_4939",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up of mechanical clockwork gears and components rotating rapidly.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_4939",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-4939/",
+      "creator_handle": "motion5",
+      "creator_name": "motion5",
+      "creator_url": "https://pixabay.com/users/motion5-3237572/",
+      "title": "clock, mechanism, metal, watch, macro, time, inside, vintage, retro, technology, antique, detail, machinery, machine, wheel, precision, steel, technical, part, industrial, clockwork, engineering, turn",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_15216": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-15216/",
+     "seen": "A close-up shot focusing on the rear gears and disc brake of a moving bicycle."
+    },
+    "pixabay_136740": {
+     "ok": false,
+     "why": [
+      "download failed"
+     ]
+    },
+    "pixabay_61621": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (1 2 3 4 5 6 7 8 9 10 11 12)"
+     ],
+     "url": "https://pixabay.com/videos/id-61621/",
+     "seen": "An old-style wind-up alarm clock sitting on a wooden surface with blurred books in the background."
+    },
+    "pixabay_4939": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-4939/",
+     "seen": "Close-up of mechanical clockwork gears and components rotating rapidly."
+    }
+   },
+   "show": "antique clockwork gears or an old mechanism turning",
+   "chapters": [
+    0,
+    1
+   ],
+   "anchors": [
+    "clock jack",
+    "a weighted gear",
+    "cheap gadget",
+    "replaced by something cheaper",
+    "never needed feeding"
+   ],
+   "status": "found"
+  },
+  "old_church": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/old_church/coverr_fUycOcQhSW_0.mp4",
+     "in": 6.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_fUycOcQhSW",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An exterior view of a brick church with arched windows and a small steeple, beside a bare tree under an overcast sky.",
+      "on_screen_text": false,
+      "text_seen": null,
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_fUycOcQhSW",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/church-windows-fuycocqhsw",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Church windows: Slow-motion shot of church windows near some tall trees. ",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/old_church/coverr_fUycOcQhSW_1.mp4",
+     "in": 17.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_fUycOcQhSW",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An exterior view of a brick church with arched windows and a small steeple, beside a bare tree under an overcast sky.",
+      "on_screen_text": false,
+      "text_seen": null,
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_fUycOcQhSW",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/church-windows-fuycocqhsw",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Church windows: Slow-motion shot of church windows near some tall trees. ",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/old_church/pixabay_133836_0.mp4",
+     "in": 0.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_133836",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An exterior view of an old stone church with a bell tower under a bright blue sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_133836",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-133836/",
+      "creator_handle": "Kaffeesüchtig",
+      "creator_name": "Kaffeesüchtig",
+      "creator_url": "https://pixabay.com/users/Kaffeesüchtig-19168820/",
+      "title": "church, building, faith, beautiful, old, stones, masonry",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_24125": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "coverr_fUycOcQhSW": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/church-windows-fuycocqhsw",
+     "seen": "An exterior view of a brick church with arched windows and a small steeple, beside a bare tree under an overcast sky."
+    },
+    "pixabay_133836": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-133836/",
+     "seen": "An exterior view of an old stone church with a bell tower under a bright blue sky."
+    }
+   },
+   "show": "the interior or exterior of an old stone church",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "went to church",
+    "church",
+    "On Sundays"
+   ],
+   "status": "found"
+  },
+  "pnw_coast": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/pnw_coast/pixabay_48204_0.mp4",
+     "in": 0.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_48204",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Aerial view of a long sandy coastline with ocean waves rolling onto the shore and distant green hills.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_48204",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-48204/",
+      "creator_handle": "Jackdrafahl",
+      "creator_name": "Jackdrafahl",
+      "creator_url": "https://pixabay.com/users/Jackdrafahl-11600124/",
+      "title": "oregon, coastline, ocean, coast, water, beach, landscape, pacific, sea, nature, seascape, shore, sand, northwest, usa, scenic, shoreline, coastal",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/pnw_coast/pixabay_44618_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_44618",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial drone view looking straight down at sandy coastal shores and ocean waves breaking.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_44618",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-44618/",
+      "creator_handle": "Jackdrafahl",
+      "creator_name": "Jackdrafahl",
+      "creator_url": "https://pixabay.com/users/Jackdrafahl-11600124/",
+      "title": "oregon, beach, ocean, water, coast, sea, pacific, waves, landscape, nature, coastal, scenic, surf, sand, coastline, shore, seashore, sunset, seascape, northwest, outdoors",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_48204": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-48204/",
+     "seen": "Aerial view of a long sandy coastline with ocean waves rolling onto the shore and distant green hills."
+    },
+    "pixabay_48205": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-48205/",
+     "seen": "Aerial view of gentle ocean waves rolling onto a sandy beach under a clear blue sky."
+    },
+    "pixabay_359885": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-359885/",
+     "seen": "An outdoor landscape shot featuring a large evergreen tree in the foreground and a calm lake with distant trees under a partly cloudy sky."
+    },
+    "pixabay_44618": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-44618/",
+     "seen": "An aerial drone view looking straight down at sandy coastal shores and ocean waves breaking."
+    }
+   },
+   "show": "the Pacific Northwest coast: misty sea, rocky shore and evergreen forest",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "Seattle and Vancouver",
+    "other side of the world",
+    "Coast Salish",
+    "Pacific Northwest"
+   ],
+   "status": "found"
+  },
+  "pnw_forest": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/pnw_forest/pixabay_382586_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_382586",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A person walking along a dirt path through a misty evergreen forest with sunlight filtering through the trees.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_382586",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-382586/",
+      "creator_handle": "Matthias_Groeneveld",
+      "creator_name": "Matthias_Groeneveld",
+      "creator_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
+      "title": "man, hiking, sun rays, misty forest, sunlight, fog, woodland, nature, sunbeams, trees, morning light, atmospheric, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_382586": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-382586/",
+     "seen": "A person walking along a dirt path through a misty evergreen forest with sunlight filtering through the trees."
+    },
+    "coverr_BRr0t1kA8e": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (adidas)"
+     ],
+     "url": "https://coverr.co/videos/woman-walking-in-a-misty-forest-brr0t1ka8e",
+     "seen": "A blonde hiker wearing a pink baseball cap and a backpack stands on a dirt path lined with tall trees."
+    },
+    "pixabay_136182": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-136182/",
+     "seen": "A misty meadow with a grassy foreground and trees in the background shrouded in fog."
+    },
+    "coverr_OLfRMY4eSs": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/man-walking-in-a-misty-forest-olfrmy4ess",
+     "seen": "A person stands in a misty forest surrounded by fog-shrouded trees."
+    }
+   },
+   "show": "a misty evergreen rainforest in the Pacific Northwest",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "thousands of years",
+    "Coast Salish peoples"
+   ],
+   "status": "found"
+  },
+  "shearing": {
+   "clips": [],
+   "judged": {
+    "pixabay_208560": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-208560/",
+     "seen": "Cameroon sheep in a natural enclosure near a large tree root."
+    },
+    "pixabay_189057": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-189057/",
+     "seen": "A brown sheep with black markings turns its head to look towards the camera in a wooded setting."
+    },
+    "pixabay_208809": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-208809/",
+     "seen": "Several sheep and rams stand outside a wooden barn door on straw."
+    },
+    "pixabay_132896": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-132896/",
+     "seen": "The footage shows a young mouflon lamb hiding behind rocks and peering out."
+    }
+   },
+   "show": "sheep being sheared or a fleece of wool",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "sheared these dogs like sheep",
+    "like sheep",
+    "sheared"
+   ],
+   "status": "missing"
+  },
+  "spinning": {
+   "clips": [],
+   "judged": {
+    "pixabay_65387": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (MMC 20 E)"
+     ],
+     "url": "https://pixabay.com/videos/id-65387/",
+     "seen": "A close-up shot of a turntable playing a vinyl record."
+    },
+    "coverr_URL3s4TMHw": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (DUNCAN)"
+     ],
+     "url": "https://coverr.co/videos/spinning-yoyo-url3s4tmhw",
+     "seen": "These frames show a blue plastic toy yoyo spinning at the end of its string outdoors near tactile paving."
+    },
+    "pixabay_72323": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-72323/",
+     "seen": "Three spotted pigs foraging in a muddy field under a clear blue sky."
+    },
+    "coverr_EjxPCNQSpd": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/spinning-dreidel-ejxpcnqspd",
+     "seen": "A light blue dreidel spins on a wooden surface and eventually falls over."
+    }
+   },
+   "show": "wool being spun into yarn by hand or on a spinning wheel",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "spun the hair",
+    "spun",
+    "plant fluff"
+   ],
+   "status": "missing"
+  },
+  "weaving": {
+   "clips": [],
+   "judged": {
+    "pixabay_27300": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-27300/",
+     "seen": "These frames show a public park with a pond containing lotus flowers and people walking in the background."
+    },
+    "coverr_g6wn3MoRyu": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (005)"
+     ],
+     "url": "https://coverr.co/videos/medium-shot-of-a-tourist-walking-to-a-hotel-room-g6wn3moryu",
+     "seen": "A woman wearing a face mask and sunglasses walks down a hallway and knocks on a door."
+    },
+    "pixabay_183720": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-183720/",
+     "seen": "Small white mushrooms growing on a mossy log in the forest."
+    },
+    "coverr_5furKonQU1": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+     "seen": "A woman wearing a hat and coat stands by a doorway and then closes the textured glass door."
+    }
+   },
+   "show": "weaving on a hand loom, threads and woven cloth",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "wove blankets",
+    "weaving knowledge",
+    "blankets that carried real status",
+    "the weaving"
+   ],
+   "status": "missing"
+  },
+  "mountain_goat": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/mountain_goat/pixabay_380803_0.mp4",
+     "in": 0.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_380803",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A brown goat stands on a rocky ridge overlooking a dense forest landscape.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_380803",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-380803/",
+      "creator_handle": "Vitsuyaa",
+      "creator_name": "Vitsuyaa",
+      "creator_url": "https://pixabay.com/users/Vitsuyaa-57634779/",
+      "title": "nature, landscape, mountains, forest, goat, animal, mammal, creature, goatee, livestock, cinematic nature, nature videography, visual storytelling, moody nature, earth visuals, cinematic video, artist",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/mountain_goat/pixabay_240351_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_240351",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A mountain goat stands on a rocky ledge.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_240351",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-240351/",
+      "creator_handle": "Simonus18",
+      "creator_name": "Simonus18",
+      "creator_url": "https://pixabay.com/users/Simonus18-14769494/",
+      "title": "mountain goat, mammal, animal, wildlife, cliff, nature, ibex, horns, alps",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_380803": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-380803/",
+     "seen": "A brown goat stands on a rocky ridge overlooking a dense forest landscape."
+    },
+    "coverr_N0vCgIu5WN": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/distant-boat-in-the-ocean-n0vcgiu5wn",
+     "seen": "Frames show a coastal view featuring a large cruise ship sailing on the sea with a mountain in the background and rocky shorelines in the foreground."
+    },
+    "pixabay_240351": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-240351/",
+     "seen": "A mountain goat stands on a rocky ledge."
+    }
+   },
+   "show": "a mountain goat in the mountains",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "mountain goat wool",
+    "mountain goat"
+   ],
+   "status": "found"
+  },
+  "tall_ship": {
+   "clips": [],
+   "judged": {
+    "pixabay_147025": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-147025/",
+     "seen": "An aerial view shows a modern motorboat speeding across the open sea."
+    },
+    "coverr_6zSr6kCwxy": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (PILOTO)",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://coverr.co/videos/friends-talking-and-hugging-6zsr6kcwxy",
+     "seen": "Three young friends sit and playfully interact on a concrete wall by a modern marina with boats and a coastal city in the background."
+    },
+    "pixabay_275891": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-275891/",
+     "seen": "An aerial sunset view showing a modern cargo ship moving through a harbor."
+    },
+    "coverr_VrUqxEYsbA": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://coverr.co/videos/teenager-smiling-in-a-coffee-shop-vruqxeysba",
+     "seen": "A close-up portrait of a young woman smiling indoors with tropical plants and a brick wall in the background."
+    }
+   },
+   "show": "an old sailing ship or tall ship at sea",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "traders arrived",
+    "traders"
+   ],
+   "status": "missing"
+  },
+  "textile_factory": {
+   "clips": [],
+   "judged": {
+    "pixabay_265354": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-265354/",
+     "seen": "A worker uses a tufting gun to work on a large textile hanging inside a modern industrial facility."
+    },
+    "pixabay_70507": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-70507/",
+     "seen": "These frames show a modern electric sewing machine stitching fabric, which is not a mechanical loom producing cloth."
+    },
+    "pixabay_262482": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-262482/",
+     "seen": "Workers push carts loaded with spools of yarn through a modern textile factory."
+    },
+    "pixabay_267357": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (JUKI)"
+     ],
+     "url": "https://pixabay.com/videos/id-267357/",
+     "seen": "A garment worker in a modern factory uses an electric sewing machine to stitch textile products."
+    }
+   },
+   "show": "a textile machine or mechanical loom producing cloth",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "factory-made blankets",
+    "factory-made",
+    "Cheaper"
+   ],
+   "status": "missing"
+  },
+  "museum_storage": {
+   "clips": [],
+   "judged": {
+    "pixabay_28201": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (CHRISTI D LIII VRBIS M C XXX IIII)"
+     ],
+     "url": "https://pixabay.com/videos/id-28201/",
+     "seen": "The footage shows a low-angle shot of a classic stone facade with columns and carved decorations."
+    },
+    "pixabay_2265": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-2265/",
+     "seen": "Close-up shots of an ornate golden artifact featuring winged figures in a dimly lit setting."
+    },
+    "pixabay_228782": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-228782/",
+     "seen": "An aerial drone view showing the Montreal Biosphere geodesic dome surrounded by trees and roads during autumn."
+    },
+    "pixabay_228783": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-228783/",
+     "seen": "An aerial drone shot of the Biosphere geodesic dome structure surrounded by trees, roads, and a river."
+    }
+   },
+   "show": "museum storage drawers, specimen cabinets or archive shelves",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "Smithsonian",
+    "160 years",
+    "one pelt",
+    "sat for more than 160 years"
+   ],
+   "status": "missing"
+  },
+  "dna_lab": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/dna_lab/pixabay_197483_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_197483",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A scientist wearing safety goggles, a white lab coat, and blue gloves holds an Erlenmeyer flask containing yellow liquid.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_197483",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-197483/",
+      "creator_handle": "Roque_dg",
+      "creator_name": "Roque_dg",
+      "creator_url": "https://pixabay.com/users/Roque_dg-2650631/",
+      "title": "sample, laboratory, quality, science, medicine, chemistry, liquid, yellow",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/dna_lab/pixabay_197485_0.mp4",
+     "in": 1.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_197485",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A female scientist in a white coat and safety goggles holds up a flask containing green liquid.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_197485",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-197485/",
+      "creator_handle": "Roque_dg",
+      "creator_name": "Roque_dg",
+      "creator_url": "https://pixabay.com/users/Roque_dg-2650631/",
+      "title": "woman, sample, laboratory, quality, scientific, science, chemistry, liquid, green",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_197483": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-197483/",
+     "seen": "A scientist wearing safety goggles, a white lab coat, and blue gloves holds an Erlenmeyer flask containing yellow liquid."
+    },
+    "pixabay_197485": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-197485/",
+     "seen": "A female scientist in a white coat and safety goggles holds up a flask containing green liquid."
+    }
+   },
+   "show": "a scientist working in a genetics or DNA laboratory, pipettes or samples",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "DNA",
+    "researchers",
+    "published it in Science"
+   ],
+   "status": "found"
+  },
+  "bc_mountains": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/bc_mountains/pixabay_169951_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_169951",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A starry night sky and the Milky Way over dark snowy mountains.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_169951",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-169951/",
+      "creator_handle": "Kanenori",
+      "creator_name": "Kanenori",
+      "creator_url": "https://pixabay.com/users/Kanenori-4749850/",
+      "title": "starry sky, mountains, milky way, universe, cloud, city lights, hotakadake, chubu mountain national park, time lapse, japan",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_278750": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-278750/",
+     "seen": "The footage shows a grassy hill under a dramatic dark sky with stormy clouds, lacking snow."
+    },
+    "pixabay_31175": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-31175/",
+     "seen": "These frames show karst mountain peaks rising above a sea of low-lying clouds or fog, which does not match the requested snowy northern British Columbia or Yukon wilderness."
+    },
+    "pixabay_363550": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-363550/",
+     "seen": "Footage showing a bright turquoise river winding through lush green mountain gorges with a tour boat navigating the water."
+    },
+    "pixabay_169951": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-169951/",
+     "seen": "A starry night sky and the Milky Way over dark snowy mountains."
+    }
+   },
+   "show": "snowy mountains and wilderness of northern British Columbia or the Yukon",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "northern British Columbia",
+    "Atlin",
+    "Yukon",
+    "tucked away up in the Yukon",
+    "Tahltan people"
+   ],
+   "status": "found"
+  },
+  "grizzly": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/grizzly/pixabay_240356_0.mp4",
+     "in": 0.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_240356",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A brown bear rests on logs in what appears to be an enclosure.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_240356",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-240356/",
+      "creator_handle": "Simonus18",
+      "creator_name": "Simonus18",
+      "creator_url": "https://pixabay.com/users/Simonus18-14769494/",
+      "title": "bear, mammal, animal, wildlife, fur, brown bear, forest, wilderness, wild, grizzly, nature",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/grizzly/pixabay_240357_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_240357",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up of a brown bear looking around in front of a rocky background.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_240357",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-240357/",
+      "creator_handle": "Simonus18",
+      "creator_name": "Simonus18",
+      "creator_url": "https://pixabay.com/users/Simonus18-14769494/",
+      "title": "bear, mammal, animal, nature, wildlife, fur, brown bear, forest, wilderness, wild, grizzly",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_240356": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-240356/",
+     "seen": "A brown bear rests on logs in what appears to be an enclosure."
+    },
+    "pixabay_240357": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-240357/",
+     "seen": "A close-up of a brown bear looking around in front of a rocky background."
+    }
+   },
+   "show": "a grizzly or brown bear in the wild, calm, not attacking or hunted",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "grizzlies",
+    "a grizzly",
+    "a bear",
+    "the animal",
+    "black bears"
+   ],
+   "status": "found"
+  },
+  "black_bear": {
+   "clips": [],
+   "judged": {
+    "pixabay_180819": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-180819/",
+     "seen": "A brown bear sits calmly on a grassy hillside overlooking a dense forest."
+    },
+    "coverr_jRUZtP1pNK": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (COVERT)"
+     ],
+     "url": "https://coverr.co/videos/microphone-near-a-laptop-jruztp1pnk",
+     "seen": "Close-up of a modern black microphone set up indoors with a laptop computer in the background."
+    },
+    "pixabay_126703": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-126703/",
+     "seen": "A brown bear is partially submerged in a calm body of water."
+    },
+    "coverr_NB06cSW9PP": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Cadeir)"
+     ],
+     "url": "https://coverr.co/videos/petting-a-black-cat-near-a-chapel-nb06csw9pp",
+     "seen": "A person strokes a black cat sitting on a table next to packaged candles."
+    }
+   },
+   "show": "a black bear in the wild, calm",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "black bears"
+   ],
+   "status": "missing"
+  },
+  "crusted_snow": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/crusted_snow/pixabay_61818_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_61818",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial drone view showing a vast, dense forest completely covered in deep snow under a hazy winter sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_61818",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-61818/",
+      "creator_handle": "PolishSights",
+      "creator_name": "PolishSights",
+      "creator_url": "https://pixabay.com/users/PolishSights-5638371/",
+      "title": "mountains, trees, woods, forest, poland, winter, tourism, cold, snow, travel, landscape",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/crusted_snow/coverr_6O5scZHWP6_0.mp4",
+     "in": 2.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_6O5scZHWP6",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial drone view showing a winding mountain road covered in deep snow and surrounded by snowy trees.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_6O5scZHWP6",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/curvy-road-in-a-snow-covered-forest-6o5sczhwp6",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Curvy road in a snow-covered forest : Aerial shot of a curvy road in a snow-covered forest.",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/crusted_snow/coverr_6O5scZHWP6_1.mp4",
+     "in": 8.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_6O5scZHWP6",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial drone view showing a winding mountain road covered in deep snow and surrounded by snowy trees.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_6O5scZHWP6",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/curvy-road-in-a-snow-covered-forest-6o5sczhwp6",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Curvy road in a snow-covered forest : Aerial shot of a curvy road in a snow-covered forest.",
+      "date_found": "2026-11-27",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_61818": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-61818/",
+     "seen": "An aerial drone view showing a vast, dense forest completely covered in deep snow under a hazy winter sky."
+    },
+    "coverr_6O5scZHWP6": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/curvy-road-in-a-snow-covered-forest-6o5sczhwp6",
+     "seen": "An aerial drone view showing a winding mountain road covered in deep snow and surrounded by snowy trees."
+    }
+   },
+   "show": "deep snow, a snowy forest or crusted snow surface",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "crusted snow",
+    "skim over crusted snow",
+    "snow"
+   ],
+   "status": "found"
+  },
+  "rifle_snow": {
+   "clips": [],
+   "judged": {
+    "pixabay_251042": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-251042/",
+     "seen": "A mother brown bear and her three cubs on a shoreline near water."
+    },
+    "pixabay_191159": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-191159/",
+     "seen": "A seagull is perched on a post while snow falls around it."
+    },
+    "pixabay_246391": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-246391/",
+     "seen": "An aerial shot of a snowy winter landscape during sunrise over a rural village and trees covered in frost."
+    },
+    "pixabay_329674": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-329674/",
+     "seen": "A person walks along a snow-covered wooden bridge over water, wearing modern winter clothing with no hunting rifle visible."
+    }
+   },
+   "show": "a hunting rifle or a hunter with a rifle in a snowy landscape, no animal being shot",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "the rifle killed it",
+    "reliable guns",
+    "the hunter",
+    "hunters"
+   ],
+   "status": "missing"
+  },
+  "atlin_lake": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/atlin_lake/pixabay_204095_0.mp4",
+     "in": 2.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_204095",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A tranquil northern lake reflecting towering, snow-dusted mountains and pine forests under a clear sky during sunrise.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_204095",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-204095/",
+      "creator_handle": "JoshuaWoroniecki",
+      "creator_name": "JoshuaWoroniecki",
+      "creator_url": "https://pixabay.com/users/JoshuaWoroniecki-12734309/",
+      "title": "lake, mountain, sunrise, reflection, serene, peaks, moraine lake, banff, beautiful, forest, pristine, still, calming, peaceful, perfect, destination, travel, canada, alberta, tourism, summer, summer m",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/atlin_lake/pixabay_16375_0.mp4",
+     "in": 2.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_16375",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A panoramic time-lapse or panning shot of a calm northern lake reflecting snow-capped mountains and evergreen forests under a clear blue sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_16375",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-16375/",
+      "creator_handle": "JoergRosenthal",
+      "creator_name": "JoergRosenthal",
+      "creator_url": "https://pixabay.com/users/JoergRosenthal-9071825/",
+      "title": "mountain, lake, reflection, smooth water, jasper, national park, canada, nature, park, tourism, sky, blue, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/atlin_lake/pixabay_16375_1.mp4",
+     "in": 8.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_16375",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A panoramic time-lapse or panning shot of a calm northern lake reflecting snow-capped mountains and evergreen forests under a clear blue sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_16375",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-16375/",
+      "creator_handle": "JoergRosenthal",
+      "creator_name": "JoergRosenthal",
+      "creator_url": "https://pixabay.com/users/JoergRosenthal-9071825/",
+      "title": "mountain, lake, reflection, smooth water, jasper, national park, canada, nature, park, tourism, sky, blue, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_204095": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-204095/",
+     "seen": "A tranquil northern lake reflecting towering, snow-dusted mountains and pine forests under a clear sky during sunrise."
+    },
+    "pixabay_16375": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-16375/",
+     "seen": "A panoramic time-lapse or panning shot of a calm northern lake reflecting snow-capped mountains and evergreen forests under a clear blue sky."
+    }
+   },
+   "show": "a wild northern lake with mountains",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "Atlin",
+    "One of the last strongholds",
+    "big-game guide"
+   ],
+   "status": "found"
+  },
+  "atlantic": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/atlantic/pixabay_13772_0.mp4",
+     "in": 2.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_13772",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial view shows surfers riding large, gray ocean waves.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_13772",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-13772/",
+      "creator_handle": "Wowa84",
+      "creator_name": "Wowa84",
+      "creator_url": "https://pixabay.com/users/Wowa84-7649734/",
+      "title": "surfer, portugal, algarve, coast, sea, surfing, waves, atlantic, surfboard, nature, vacations, bordeira, arrifana, wind, beach, ocean, drone, aerial view, drone flight",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/atlantic/pixabay_13772_1.mp4",
+     "in": 9.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_13772",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial view shows surfers riding large, gray ocean waves.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_13772",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-13772/",
+      "creator_handle": "Wowa84",
+      "creator_name": "Wowa84",
+      "creator_url": "https://pixabay.com/users/Wowa84-7649734/",
+      "title": "surfer, portugal, algarve, coast, sea, surfing, waves, atlantic, surfboard, nature, vacations, bordeira, arrifana, wind, beach, ocean, drone, aerial view, drone flight",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/atlantic/pixabay_304019_0.mp4",
+     "in": 3.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_304019",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up shots of calm, dark sea water gently rippling under subdued lighting.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_304019",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-304019/",
+      "creator_handle": "Mario_Krimer",
+      "creator_name": "Mario_Krimer",
+      "creator_url": "https://pixabay.com/users/Mario_Krimer-34815979/",
+      "title": "water, dark, background, sea, deep, blue, wave, liquid, seascape, ocean, surface, beautiful wallpaper, aquatic, flowing, water surface, wave - water, looping",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/atlantic/pixabay_304019_1.mp4",
+     "in": 9.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_304019",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up shots of calm, dark sea water gently rippling under subdued lighting.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_304019",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-304019/",
+      "creator_handle": "Mario_Krimer",
+      "creator_name": "Mario_Krimer",
+      "creator_url": "https://pixabay.com/users/Mario_Krimer-34815979/",
+      "title": "water, dark, background, sea, deep, blue, wave, liquid, seascape, ocean, surface, beautiful wallpaper, aquatic, flowing, water surface, wave - water, looping",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_134204": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-134204/",
+     "seen": "Footage showing gentle waves washing onto a sandy beach under a partly cloudy sky."
+    },
+    "pixabay_13772": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-13772/",
+     "seen": "An aerial view shows surfers riding large, gray ocean waves."
+    },
+    "pixabay_378035": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-378035/",
+     "seen": "Gentle waves lap against a rocky, sandy beach under a partly cloudy sky."
+    },
+    "pixabay_304019": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-304019/",
+     "seen": "Close-up shots of calm, dark sea water gently rippling under subdued lighting."
+    }
+   },
+   "show": "rough cold grey sea waves of the North Atlantic",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "freezing Atlantic water",
+    "Atlantic",
+    "went into freezing"
+   ],
+   "status": "found"
+  },
+  "fishing_boat": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/fishing_boat/pixabay_84913_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_84913",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A small modern vessel moving quickly across the water near a rocky breakwater.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_84913",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-84913/",
+      "creator_handle": "Kmeel_com",
+      "creator_name": "Kmeel_com",
+      "creator_url": "https://pixabay.com/users/Kmeel_com-5075826/",
+      "title": "boat, fishing boat, sea, waves, ocean, shore, beach, nature, outdoors, navigate, summer",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/fishing_boat/pixabay_182082_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_182082",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial shot shows a small fishing boat pulling a large green fishing net out at sea.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_182082",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-182082/",
+      "creator_handle": "HieuNghiaMini",
+      "creator_name": "HieuNghiaMini",
+      "creator_url": "https://pixabay.com/users/HieuNghiaMini-25859970/",
+      "title": "fishing boat, sea, offshore, blue, panoramic, aerial, drone, nature",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_44533": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-44533/",
+     "seen": "Close-up of a person holding a modern fishing rod and reel while outdoors."
+    },
+    "pixabay_44534": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-44534/",
+     "seen": "Two fishing rods are set up on a wooden dock by a lake, with a waterfowl swimming in the background."
+    },
+    "pixabay_84913": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-84913/",
+     "seen": "A small modern vessel moving quickly across the water near a rocky breakwater."
+    },
+    "pixabay_182082": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-182082/",
+     "seen": "An aerial shot shows a small fishing boat pulling a large green fishing net out at sea."
+    }
+   },
+   "show": "a small fishing boat at sea or in a harbour",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "fishermen",
+    "Newfoundland fishermen",
+    "fishing families",
+    "a fisherman"
+   ],
+   "status": "found"
+  },
+  "fishing_nets": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/fishing_nets/pixabay_341213_0.mp4",
+     "in": 0.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_341213",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Fishermen are walking and working with large fishing nets on a shallow beach near the sea.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_341213",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-341213/",
+      "creator_handle": "rcp24",
+      "creator_name": "rcp24",
+      "creator_url": "https://pixabay.com/users/rcp24-50094539/",
+      "title": "rohingya, bangali, river, sunset, fishing, fisherman, fishing net, inani beach, cox's bazar, bangladesh, beach, sea, ocean, waves, shore, coast, traditional",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_325380": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-325380/",
+     "seen": "Two fishermen are launching or pulling a small boat on the beach, but fishing nets or catches are not visible."
+    },
+    "pixabay_341211": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-341211/",
+     "seen": "A silhouette of a person standing on a small boat near the ocean shore with no visible fishing nets or caught fish."
+    },
+    "pixabay_341213": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-341213/",
+     "seen": "Fishermen are walking and working with large fishing nets on a shallow beach near the sea."
+    },
+    "pixabay_325381": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-325381/",
+     "seen": "Two fishermen push a small wooden boat into the surf on a sandy beach."
+    }
+   },
+   "show": "fishing nets being hauled or fish caught on a line",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "haul nets",
+    "grab fish",
+    "slipped off the line"
+   ],
+   "status": "found"
+  },
+  "nl_coast": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/nl_coast/pixabay_22059_0.mp4",
+     "in": 2.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_22059",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial shot shows a red and white lighthouse on a rocky coastline next to the deep blue sea.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_22059",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-22059/",
+      "creator_handle": "11912656",
+      "creator_name": "11912656",
+      "creator_url": "https://pixabay.com/users/11912656-11912656/",
+      "title": "sea, amazing view, blue, sky, lighthouse, ocean, atmosphere, coast",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/nl_coast/pixabay_22059_1.mp4",
+     "in": 8.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_22059",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial shot shows a red and white lighthouse on a rocky coastline next to the deep blue sea.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_22059",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-22059/",
+      "creator_handle": "11912656",
+      "creator_name": "11912656",
+      "creator_url": "https://pixabay.com/users/11912656-11912656/",
+      "title": "sea, amazing view, blue, sky, lighthouse, ocean, atmosphere, coast",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_22059": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-22059/",
+     "seen": "An aerial shot shows a red and white lighthouse on a rocky coastline next to the deep blue sea."
+    },
+    "pixabay_203974": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-203974/",
+     "seen": "Frames show a sailboat, a motorboat, and a small red dinghy on a calm, open blue sea under a clear sky."
+    },
+    "pixabay_14088": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-14088/",
+     "seen": "An aerial drone shot of a densely built Mediterranean town with white buildings and a central church square."
+    },
+    "pixabay_201766": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-201766/",
+     "seen": "These frames show a rolling surf and crashing waves along a sandy beach with modern coastal development in the background under an overcast sky."
+    }
+   },
+   "show": "the rocky coast of Newfoundland, cliffs, a harbour or coloured houses by the sea",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "Newfoundland",
+    "St. John's",
+    "living somewhere remote",
+    "at home"
+   ],
+   "status": "found"
+  },
+  "sheep_farm": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/sheep_farm/pixabay_12727_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_12727",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A single sheep is grazing on a green pasture.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_12727",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-12727/",
+      "creator_handle": "ulleo",
+      "creator_name": "ulleo",
+      "creator_url": "https://pixabay.com/users/ulleo-1834854/",
+      "title": "sheep, pasture, meadow, livestock, graze, grass, wool, ungulate, mammal, wolf down, free range, bio, white sheep, cub, green, farm animal, lamb",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_70858": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-70858/",
+     "seen": "An aerial shot shows a large herd of goats walking through a grassy field at sunset."
+    },
+    "pixabay_12727": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-12727/",
+     "seen": "A single sheep is grazing on a green pasture."
+    }
+   },
+   "show": "sheep grazing on a farm or pasture",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "sheep farming",
+    "The government wanted sheep farming"
+   ]
+  }
+ }
+}

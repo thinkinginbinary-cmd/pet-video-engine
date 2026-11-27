@@ -20,6 +20,7 @@ import { z } from "zod";
 import { smoothNoise } from "../../../talking-dog/components/shared/camera";
 import { GRADE_FILTER } from "../../theme";
 import { GradeLayers } from "../shared/media";
+import { Annotations, annotationSchema, CameraStill, cameraSchema, livingSchema, rackSchema } from "./Shot";
 
 const imgSchema = z.object({ src: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() });
 
@@ -41,6 +42,14 @@ export const archivePhotoSchema = z.object({
    * computing the layers, grade, blur and shadows in the browser every frame. Same pixels, far less memory.
    */
   prerendered: z.string().optional(),
+  /** Shot framing (archive camera, Shot.tsx): the view at the start and end of the beat. Replaces focus/push. */
+  camera: cameraSchema.optional(),
+  /** Focus pull between two regions. */
+  rack: rackSchema.optional(),
+  /** Hand-drawn rings or arrows with labels (script words) drawing onto regions. */
+  annotations: z.array(annotationSchema).optional(),
+  /** Animated parts (fire flicker, smoke). */
+  living: livingSchema.optional(),
 });
 export type ArchivePhotoProps = z.infer<typeof archivePhotoSchema>;
 
@@ -106,6 +115,30 @@ export const ArchivePhoto: React.FC<ArchivePhotoProps & { durationInFrames: numb
     return (
       <AbsoluteFill style={{ backgroundColor: "#000" }}>
         <Video src={staticFile(p.prerendered)} muted style={{ width: width, height: height }} />
+        {p.children}
+      </AbsoluteFill>
+    );
+  }
+  if (p.camera) {
+    const print = (p.framing ?? "full") === "print";
+    const grade = [GRADE_FILTER, p.mono ? "grayscale(1)" : ""].filter(Boolean).join(" ");
+    const k = interpolate(frame, [0, dur], [0, 1], { extrapolateRight: "clamp" });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#0F0D0A" }}>
+        {print ? (
+          <Img
+            src={staticFile(p.image.src)}
+            style={{ position: "absolute", inset: -60, width: width + 120, height: height + 120, objectFit: "cover", filter: `${grade} blur(26px) brightness(0.34) saturate(0.7)`, scale: `${1.08 + 0.04 * k}` }}
+          />
+        ) : null}
+        <CameraStill image={p.image} layers={p.layers} camera={p.camera} rack={p.rack} living={p.living} mono={p.mono} print={print} w={width} h={height} dur={dur}>
+          {(place) => (
+            <>
+              <GradeLayers />
+              {p.annotations?.length ? <Annotations items={p.annotations} place={place} w={width} h={height} /> : null}
+            </>
+          )}
+        </CameraStill>
         {p.children}
       </AbsoluteFill>
     );

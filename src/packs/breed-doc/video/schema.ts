@@ -26,6 +26,7 @@ import { versusSplitSchema } from "../components/versus_split/schema";
 import { archivePhotoSchema } from "../components/archive_photo/ArchivePhoto";
 import { newspaperClipSchema } from "../components/newspaper_clip/NewspaperClip";
 import { timelineSchema } from "../components/timeline/Timeline";
+import { brollSchema, compareDiagramSchema, quoteCardSchema } from "../components/inserts/Inserts";
 
 export const VIDEO_FPS = 30;
 
@@ -47,6 +48,10 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   archivePhotoSchema.extend({ component: z.literal("archive_photo") }),
   newspaperClipSchema.extend({ component: z.literal("newspaper_clip") }),
   timelineSchema.extend({ component: z.literal("timeline") }),
+  // Inserts between archive images: location/object stock footage, script pull quotes, two-image diagrams.
+  brollSchema.extend({ component: z.literal("broll") }),
+  quoteCardSchema.extend({ component: z.literal("quote_card") }),
+  compareDiagramSchema.extend({ component: z.literal("compare_diagram") }),
   // Reused from talking-dog (BUILD_GUIDE section 13). cartoon_dog and icon_scene are not used in
   // breed-doc: fallbacks are photo_motion (2.5D photo) or type_plate (type over blurred footage).
   // media: darkened slow-motion footage behind the doc-style card (a breed the video is about).
@@ -85,6 +90,8 @@ export const docBeatSchema = z
     overlays: z.array(docOverlaySchema).optional(),
     sfx: z.array(docSfxCueSchema).optional(),
     note: z.string().optional(),
+    /** An intentional slow moment (the script asks for it): may hold up to 8 s instead of 6 (validator). */
+    slow: z.boolean().optional(),
   })
   .refine((b) => !showsClip(b.visual) || b.durationInFrames <= MAX_CLIP_SECONDS * VIDEO_FPS, {
     message: `A beat that shows a clip may be at most ${MAX_CLIP_SECONDS} s (CLAUDE.md)`,

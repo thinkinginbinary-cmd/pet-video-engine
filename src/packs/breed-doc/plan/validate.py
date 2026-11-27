@@ -14,11 +14,15 @@ Checks:
   archive     every [ARCHIVE:] cue is shown (or listed as missing with the closest image used)
   monotony    no visual mode held longer than 90 s
   sizes       size_compare figures carry the value they are scaled by
+  pacing      no shot over 6 s (8 s for a slow moment the script asks for); on average a change every 3-5 s
+  shots/min   at least 12 distinct shots in every minute
+  reuse       an archive image appears at most twice per chapter, and never twice with the same crop
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -28,7 +32,8 @@ sys.path.insert(0, str(ROOT / "tools" / "script"))
 import parse  # noqa: E402
 
 FPS = 30
-TEXT_KEYS = {"title", "text", "headline", "quote", "outlet", "date", "name", "display", "label", "countryName", "breedName", "source", "when"}
+TEXT_KEYS = {"title", "text", "headline", "quote", "outlet", "date", "name", "display", "label", "countryName", "breedName", "source", "when",
+             "verb", "attribution"}
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -41,7 +46,8 @@ def on_screen(v, path="") -> list[tuple[str, str]]:
     out = []
     if isinstance(v, dict):
         for k, x in v.items():
-            if k in ("note", "src", "accent", "component", "archiveId", "kind", "shot", "still", "image", "layers", "media", "sourceId"):
+            if k in ("note", "src", "accent", "component", "archiveId", "kind", "shot", "still", "image", "layers", "media", "sourceId", "shows",
+                     "camera", "rack", "living", "view"):
                 if k == "media" and isinstance(x, dict):
                     continue
                 continue
@@ -219,6 +225,75 @@ def main() -> int:
     sbad = [b["id"] for b in beats if b["visual"]["component"] == "size_compare" and not all(
         (f.get("weightKg") if b["visual"].get("scaleBy") == "weight" else f.get("heightCm")) for f in b["visual"]["figures"])]
     check("sizes: every silhouette has the value it is scaled by", not sbad, sbad)
+
+    # ---------------------------------------------------------------- pacing (owner's rules, 2026-11-27)
+    pbad = []
+    for b in beats:
+        lim = 8 if b.get("slow") else 6
+        if b["durationInFrames"] > lim * FPS:
+            pbad.append(f"{b['id']} {b['visual']['component']}: {b['durationInFrames'] / FPS:.1f} s (limit {lim} s)")
+    avg = total / FPS / max(1, len(beats))
+    if not 3.0 <= avg <= 5.0:
+        pbad.append(f"average shot {avg:.2f} s (must be 3-5 s)")
+    check(f"pacing: no shot over 6 s (8 s slow), average change every 3-5 s (now {avg:.2f} s)", not pbad, pbad)
+
+    def ident(v: dict) -> str:
+        c = v["component"]
+        if c == "archive_photo":
+            cam = v.get("camera") or {}
+            return f"a:{Path(v['image']['src']).name}:{[round(x, 2) for x in (cam.get('to') or v.get('focus') or [])]}"
+        if c in ("broll", "breed_clip"):
+            return f"c:{v['shot']['src']}:{v['shot'].get('startSec')}"
+        return c + ":" + json.dumps({k: x for k, x in v.items() if k in ("text", "title", "headline", "quote", "countryName", "breed")}, sort_keys=True)
+
+    starts, t = [], 0
+    for b in beats:
+        starts.append((t, t + b["durationInFrames"], ident(b["visual"])))
+        t += b["durationInFrames"]
+    mbad2 = []
+    for m0 in range(0, total, 60 * FPS):
+        m1 = min(total, m0 + 60 * FPS)
+        need = 12 if m1 - m0 == 60 * FPS else max(1, math.ceil(12 * (m1 - m0) / (60 * FPS)))
+        n = len({i for a0, a1, i in starts if a0 < m1 and a1 > m0})
+        if n < need:
+            mbad2.append(f"minute {m0 // (60 * FPS) + 1} ({m0 / FPS:.0f}-{m1 / FPS:.0f} s): {n} distinct shots, needs {need}")
+    check("shots/min: at least 12 distinct shots in every minute", not mbad2, mbad2)
+
+    # reuse: image runs per chapter (cards showing an archive photo count as one run), crops unique per chapter
+    def base(src: str) -> str:
+        n = Path(src).stem
+        return re.sub(r"_(x2|sam_far|sam_near|far|near)$", "", n)
+
+    rbad = []
+    runs: dict[tuple[int, str], int] = {}
+    crops: dict[tuple[int, str], list] = {}
+    prev = None
+    for b, pb in zip(beats, plan["beats"]):
+        v, ci = b["visual"], pb["chapter"]
+        img = None
+        if v["component"] == "archive_photo":
+            img = base(v["image"]["src"])
+        elif v["component"] in ("breed_card", "chapter_card"):
+            m = (v.get("breed") or {}).get("media") or v.get("media") or {}
+            if m.get("kind") == "photo" and "/archive/" in m["still"]["src"]:
+                img = base(m["still"]["src"])
+        if img is None:
+            prev = None
+            continue
+        if (ci, img) != prev:
+            runs[(ci, img)] = runs.get((ci, img), 0) + 1
+        prev = (ci, img)
+        if v["component"] == "archive_photo" and v.get("camera"):
+            to = v["camera"]["to"]
+            for o in crops.get((ci, img), []):
+                ix = max(0.0, min(to[2], o[2]) - max(to[0], o[0])) * max(0.0, min(to[3], o[3]) - max(to[1], o[1]))
+                u = (to[2] - to[0]) * (to[3] - to[1]) + (o[2] - o[0]) * (o[3] - o[1]) - ix
+                if u > 0 and ix / u > 0.6:
+                    rbad.append(f"{b['id']} (chapter {ci}): same crop of {img} as an earlier shot in the chapter")
+                    break
+            crops.setdefault((ci, img), []).append(to)
+    rbad += [f"chapter {ci}: {img} appears {n} times (max 2)" for (ci, img), n in runs.items() if n > 2]
+    check("reuse: an image appears at most twice per chapter, each time a different crop", not rbad, rbad)
 
     (out / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")
     fails = [c for c in checks if c["result"] == "FAIL"]

@@ -136,14 +136,14 @@ def slim_images(props: dict, project: str) -> int:
 
 
 # ------------------------------------------------------------------ 3. archive moves rendered once
-def prerender_moves(props: dict, project: str, bundle: str, done_until: int) -> None:
+def prerender_moves(props: dict, project: str, bundle: str, done_until: int, until: int | None = None) -> None:
     pub = ROOT / "public"
     rel = f"media/{project}/moves"
     (pub / rel).mkdir(parents=True, exist_ok=True)
     todo, start = [], 0
     for b in props["beats"]:
         d = b["durationInFrames"]
-        if b["visual"].get("component") == "archive_photo" and start + d > done_until:
+        if b["visual"].get("component") == "archive_photo" and start + d > done_until and (until is None or start < until):
             todo.append(b)
         start += d
     log(f"archive moves: {len(todo)} to pre-render (once; kept for later runs)")
@@ -176,6 +176,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--chunk", type=int, default=900, help="frames per piece (900 = 30 s)")
     ap.add_argument("--lufs", type=float, default=-14.0)
+    ap.add_argument("--until", type=int, default=None, help="preview: render only frames before this one")
+    ap.add_argument("--preview-out", default=None, help="preview: where the short video goes (pieces stay with --out for the full render)")
     a = ap.parse_args()
     props_path = ROOT / a.props
     props = json.loads(props_path.read_text(encoding="utf-8"))
@@ -184,6 +186,20 @@ def main() -> int:
     out = ROOT / a.out
     work = out.parent / (out.stem + "_chunks")
     work.mkdir(parents=True, exist_ok=True)
+    # pieces belong to one plan: if the plan changed since they were rendered, they are thrown away
+    pstamp = work / "props.sha1"
+    pkey = hashlib.sha1(props_path.read_bytes()).hexdigest()
+    if pstamp.exists() and pstamp.read_text() != pkey:
+        old = list(work.glob("seg_*.mp4")) + list(work.glob("chunk_*.mp4"))
+        for f in old:
+            f.unlink()
+        log(f"the plan changed since the last render: {len(old)} old piece(s) removed")
+    pstamp.write_text(pkey)
+    full_total = total
+    if a.until:
+        total = min(total, a.until)
+        out = ROOT / (a.preview_out or (a.out.replace(".mp4", "_preview.mp4")))
+        log(f"preview: frames 0-{total - 1} ({total / 30:.0f} s) only")
 
     # pieces already on disk (the old 1-minute chunk 1 is taken over as frames 0-1799)
     legacy = work / "chunk_000.mp4"
@@ -207,11 +223,13 @@ def main() -> int:
     log(f"  {n} image(s) shrunk" if n else "  none needed: every still is already within 2x of its size on screen")
 
     log("3. archive photo moves")
-    prerender_moves(props, project, bundle, done_until)
+    prerender_moves(props, project, bundle, done_until, total if a.until else None)
     render_props = props_path.with_name("props.render.json")
     render_props.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
 
     log(f"4. picture: {total} frames in pieces of {a.chunk} (30 s), one browser tab, closed after each piece")
+    if a.until and total % a.chunk:
+        raise SystemExit("--until must be a whole number of pieces")
     pieces, cursor = [], 0
     while cursor < total:
         found = [s for s in work.glob(f"seg_{cursor:06d}_*.mp4") if frames_of(s) == int(s.stem.split("_")[2]) - cursor + 1]
@@ -232,19 +250,20 @@ def main() -> int:
         cursor = end + 1
 
     log("5. soundtrack (voice + sound effects), loudness, joining")
-    wav = work / "soundtrack.wav"
+    wav = work / ("soundtrack.wav" if not a.until else f"soundtrack_0_{total}.wav")
     stamp = wav.with_suffix(".props.sha1")
     sound_key = hashlib.sha1(props_path.read_bytes()).hexdigest()  # the plan as written: same plan, same sound
     if wav.exists() and stamp.exists() and stamp.read_text() == sound_key:
         log("  soundtrack already rendered for these props: kept")
     else:
-        job("soundtrack", ["audio", bundle, str(render_props), str(wav)], lambda: wav.exists() and wav.stat().st_size > 1000)
+        job("soundtrack", ["audio", bundle, str(render_props), str(wav)] + (["0", str(total - 1)] if a.until else []),
+            lambda: wav.exists() and wav.stat().st_size > 1000)
         stamp.write_text(sound_key)
     m = loudness(wav)
     target = f"I={a.lufs}:TP=-1.0:LRA=11"
     af = (f"loudnorm={target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    norm = work / "soundtrack_norm.wav"
+    norm = work / ("soundtrack_norm.wav" if not a.until else "preview_norm.wav")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-af", af, "-ar", "48000", str(norm)], check=True)
     lst = work / "chunks.txt"
     lst.write_text("".join(f"file '{c.as_posix()}'\n" for c in pieces), encoding="utf-8")

@@ -1,0 +1,1638 @@
+{
+ "library/archive/extinct-breeds/whiskey_case/whiskey_case_0.jpg": {
+  "item": "whiskey_case",
+  "width": 1288,
+  "height": 768,
+  "hires": "library/archive/extinct-breeds/whiskey_case/whiskey_case_0_x2.jpg",
+  "regions": [
+   {
+    "what": "taxidermied small dog",
+    "box": [
+     0.008,
+     0.268,
+     1.0,
+     1.0
+    ],
+    "phrase": "Whiskey",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "fake flowers",
+    "box": [
+     0.188,
+     0.013,
+     0.753,
+     0.256
+    ],
+    "phrase": "the flowers",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's head",
+    "box": [
+     0.005,
+     0.263,
+     0.358,
+     0.786
+    ],
+    "phrase": "a heavy head",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "short bent legs",
+    "box": [
+     0.059,
+     0.787,
+     0.425,
+     1.0
+    ],
+    "phrase": "short bent legs",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's fluffy tail",
+    "box": [
+     0.878,
+     0.569,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0.jpg": {
+  "item": "wheel_engraving_1800",
+  "width": 1157,
+  "height": 762,
+  "hires": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_x2.jpg",
+  "regions": [
+   {
+    "what": "the turnspit dog inside the wheel",
+    "box": [
+     0.331,
+     0.188,
+     0.471,
+     0.319
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "a wooden wheel mounted near the ceiling",
+    "box": [
+     0.314,
+     0.043,
+     0.503,
+     0.359
+    ],
+    "phrase": "a wooden wheel",
+    "motion": "rotate",
+    "interest": 5
+   },
+   {
+    "what": "the open fireplace with meat roasting",
+    "box": [
+     0,
+     0.431,
+     0.221,
+     0.715
+    ],
+    "phrase": "an open fire",
+    "motion": "flicker",
+    "interest": 4
+   },
+   {
+    "what": "hanging hams",
+    "box": [
+     0.219,
+     0.078,
+     0.339,
+     0.219
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "open fireplace and pot",
+    "box": [
+     0.0255,
+     0.469,
+     0.1455,
+     0.654
+    ],
+    "phrase": "front of an open fire",
+    "motion": "flicker",
+    "interest": 4
+   },
+   {
+    "what": "seated woman on the left",
+    "box": [
+     0.241,
+     0.453,
+     0.447,
+     0.911
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": {
+   "layers": {
+    "near": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_sam_near.png",
+    "far": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_sam_far.jpg",
+    "share": 0.063
+   },
+   "fireMask": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_fire_mask.png",
+   "fireBox": [
+    0,
+    0.431,
+    0.221,
+    0.715
+   ],
+   "smokeFrom": [
+    0.1037,
+    0.4331
+   ],
+   "fireShare": 0.0503,
+   "smoke": true
+  }
+ },
+ "library/archive/extinct-breeds/clock_jack/clock_jack_0.jpg": {
+  "item": "clock_jack",
+  "width": 768,
+  "height": 1024,
+  "hires": "library/archive/extinct-breeds/clock_jack/clock_jack_0_x2.jpg",
+  "regions": [
+   {
+    "what": "clock jack",
+    "box": [
+     0.113,
+     0.153,
+     0.871,
+     0.713
+    ],
+    "phrase": "a clock jack",
+    "motion": "rotate",
+    "interest": 5
+   },
+   {
+    "what": "heavy drive weight",
+    "box": [
+     0.038,
+     0.566,
+     0.248,
+     0.741
+    ],
+    "phrase": "a weighted gear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "rope wound on the cylinder",
+    "box": [
+     0.399,
+     0.473,
+     0.683,
+     0.617
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "metal crank handle",
+    "box": [
+     0.115,
+     0.39,
+     0.353,
+     0.549
+    ],
+    "phrase": "",
+    "motion": "rotate",
+    "interest": 4
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/clock_jack/clock_jack_1.jpg": {
+  "item": "clock_jack",
+  "width": 430,
+  "height": 696,
+  "hires": "library/archive/extinct-breeds/clock_jack/clock_jack_1_x2.jpg",
+  "regions": [
+   {
+    "what": "the weighted gear",
+    "box": [
+     0.307,
+     0.007,
+     0.882,
+     0.143
+    ],
+    "phrase": "a weighted gear",
+    "motion": "rotate",
+    "interest": 5
+   },
+   {
+    "what": "gears of the clock jack",
+    "box": [
+     0.335,
+     0.375,
+     0.461,
+     0.608
+    ],
+    "phrase": "a clock jack",
+    "motion": "rotate",
+    "interest": 4
+   },
+   {
+    "what": "the gear and wheel mechanism of the clock jack",
+    "box": [
+     0.335,
+     0.366,
+     0.532,
+     0.792
+    ],
+    "phrase": "clock jack",
+    "motion": "rotate",
+    "interest": 5
+   },
+   {
+    "what": "the weighted drum wrapped in cord",
+    "box": [
+     0.484,
+     0.538,
+     0.887,
+     0.747
+    ],
+    "phrase": "weighted gear",
+    "motion": "rotate",
+    "interest": 4
+   },
+   {
+    "what": "the chain hanging on the left side",
+    "box": [
+     0.028,
+     0.447,
+     0.148,
+     0.982
+    ],
+    "phrase": "chain",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/kane_weaving/kane_weaving_0.jpg": {
+  "item": "kane_weaving",
+  "width": 1468,
+  "height": 756,
+  "hires": "library/archive/extinct-breeds/kane_weaving/kane_weaving_0_x2.jpg",
+  "regions": [
+   {
+    "what": "the woolly dog",
+    "box": [
+     0.4655,
+     0.549,
+     0.5855,
+     0.669
+    ],
+    "phrase": "the woolly dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the weaving woman at the loom",
+    "box": [
+     0.3485,
+     0.415,
+     0.4685,
+     0.632
+    ],
+    "phrase": "the weaving knowledge",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the loom frame",
+    "box": [
+     0.308,
+     0.245,
+     0.54,
+     0.555
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "another person sitting on the ground",
+    "box": [
+     0.5985,
+     0.48,
+     0.7185,
+     0.706
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/mutton_reconstruction/mutton_reconstruction_0.jpg": {
+  "item": "mutton_reconstruction",
+  "width": 1200,
+  "height": 630,
+  "hires": "library/archive/extinct-breeds/mutton_reconstruction/mutton_reconstruction_0_x2.jpg",
+  "regions": [
+   {
+    "what": "lifelike model of a small white long-haired woolly dog",
+    "box": [
+     0,
+     0.027,
+     0.552,
+     1.0
+    ],
+    "phrase": "a small white long-haired dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "preserved hide of the woolly dog",
+    "box": [
+     0.672,
+     0.03,
+     0.999,
+     0.988
+    ],
+    "phrase": "one pelt",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "head of the reconstructed woolly dog model",
+    "box": [
+     0.393,
+     0.027,
+     0.553,
+     0.444
+    ],
+    "phrase": "woolly dog",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog head and face",
+    "box": [
+     0.396,
+     0.039,
+     0.549,
+     0.269
+    ],
+    "phrase": "small white long-haired dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "dog tail",
+    "box": [
+     0.04,
+     0.133,
+     0.219,
+     0.273
+    ],
+    "phrase": "woolly dog",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "model coat texture",
+    "box": [
+     0.169,
+     0.637,
+     0.405,
+     0.936
+    ],
+    "phrase": "wool",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/nell_1856/nell_1856_0.jpg": {
+  "item": "nell_1856",
+  "width": 447,
+  "height": 367,
+  "hires": "library/archive/extinct-breeds/nell_1856/nell_1856_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The St. John's water dog lying on the ground",
+    "box": [
+     0.055,
+     0.029,
+     0.97,
+     0.965
+    ],
+    "phrase": "the St. John's water dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head of the dog",
+    "box": [
+     0.508,
+     0.043,
+     0.878,
+     0.485
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The white patch on the chest",
+    "box": [
+     0.641,
+     0.308,
+     0.786,
+     0.448
+    ],
+    "phrase": "white patch on the chest",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's front paw",
+    "box": [
+     0.808,
+     0.798,
+     0.989,
+     0.977
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the ground texture",
+    "box": [
+     0.137,
+     0.757,
+     0.574,
+     0.992
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/nell_1856/nell_1856_1.jpg": {
+  "item": "nell_1856",
+  "width": 382,
+  "height": 270,
+  "hires": "library/archive/extinct-breeds/nell_1856/nell_1856_1_x2.jpg",
+  "regions": [
+   {
+    "what": "The famous dog Nell standing in the foreground",
+    "box": [
+     0.148,
+     0.018,
+     0.755,
+     0.988
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The second St. John's water dog in the background",
+    "box": [
+     0.759,
+     0.063,
+     1.0,
+     0.937
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "face and eyes of Nell",
+    "box": [
+     0.151,
+     0.053,
+     0.388,
+     0.332
+    ],
+    "phrase": "Nell",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "white patch on chest",
+    "box": [
+     0.241,
+     0.5005,
+     0.362,
+     0.6205
+    ],
+    "phrase": "white patch on the chest",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "thick otter tail",
+    "box": [
+     0.66,
+     0.328,
+     0.78,
+     0.448
+    ],
+    "phrase": "thick otter tail",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "short dense coat",
+    "box": [
+     0.269,
+     0.211,
+     0.575,
+     0.574
+    ],
+    "phrase": "Short dense coat",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/la_poile_1971/la_poile_1971_0.jpg": {
+  "item": "la_poile_1971",
+  "width": 500,
+  "height": 336,
+  "hires": "library/archive/extinct-breeds/la_poile_1971/la_poile_1971_0_x2.jpg",
+  "regions": [
+   {
+    "what": "the dog",
+    "box": [
+     0.05,
+     0.138,
+     0.74,
+     0.998
+    ],
+    "phrase": "St. John's water dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's white chest patch",
+    "box": [
+     0.518,
+     0.38,
+     0.676,
+     0.642
+    ],
+    "phrase": "white patch on the chest",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's otter tail",
+    "box": [
+     0.05,
+     0.138,
+     0.256,
+     0.292
+    ],
+    "phrase": "thick otter tail",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's head",
+    "box": [
+     0.528,
+     0.21,
+     0.744,
+     0.484
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the fisherman's hand",
+    "box": [
+     0.662,
+     0.34,
+     0.782,
+     0.494
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's coat",
+    "box": [
+     0.192,
+     0.182,
+     0.526,
+     0.574
+    ],
+    "phrase": "Short dense coat",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_0.jpg": {
+  "item": "salish_extra",
+  "width": 1470,
+  "height": 904,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The woolly dog standing on the ground",
+    "box": [
+     0.335,
+     0.167,
+     0.838,
+     0.669
+    ],
+    "phrase": "woolly dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The dog's head and face",
+    "box": [
+     0.335,
+     0.167,
+     0.485,
+     0.388
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The dog's long hair and woolly coat",
+    "box": [
+     0.5,
+     0.205,
+     0.833,
+     0.617
+    ],
+    "phrase": "its wool",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Objects on the ground near the dog",
+    "box": [
+     0.217,
+     0.684,
+     0.622,
+     0.896
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "paws of the woolly dog",
+    "box": [
+     0.466,
+     0.471,
+     0.586,
+     0.638
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_1.jpg": {
+  "item": "salish_extra",
+  "width": 1000,
+  "height": 750,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "A small white woolly dog near a wooden house",
+    "box": [
+     0.199,
+     0.566,
+     0.372,
+     0.735
+    ],
+    "phrase": "a small white long-haired dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "A child standing outside near a wooden house",
+    "box": [
+     0.506,
+     0.363,
+     0.712,
+     0.861
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "A cat eating from a bowl on the ground",
+    "box": [
+     0.458,
+     0.852,
+     0.785,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the wooden house structure",
+    "box": [
+     0.523,
+     0,
+     1.0,
+     0.622
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_2.jpg": {
+  "item": "salish_extra",
+  "width": 700,
+  "height": 1223,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The woolly dog held by the women",
+    "box": [
+     0.403,
+     0.413,
+     0.715,
+     0.622
+    ],
+    "phrase": "the woolly dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Face of the standing Indigenous woman",
+    "box": [
+     0.206,
+     0.078,
+     0.477,
+     0.225
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Face of the seated Indigenous woman",
+    "box": [
+     0.393,
+     0.245,
+     0.579,
+     0.375
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Face of the seated woman on the left",
+    "box": [
+     0.274,
+     0.0935,
+     0.417,
+     0.2135
+    ],
+    "phrase": "The Coast Salish peoples",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Patterned rug at the base of the photograph",
+    "box": [
+     0.001,
+     0.734,
+     0.998,
+     0.91
+    ],
+    "phrase": "blankets",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_3.jpg": {
+  "item": "salish_extra",
+  "width": 1200,
+  "height": 675,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "The illustrated Coast Salish woolly dog standing in the foreground",
+    "box": [
+     0.163,
+     0.323,
+     0.442,
+     0.883
+    ],
+    "phrase": "a small white long-haired dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Sketch of a dog on the far left",
+    "box": [
+     0,
+     0.39,
+     0.151,
+     0.876
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "Sketch of a dog in the background center-left",
+    "box": [
+     0.237,
+     0.053,
+     0.582,
+     0.866
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Sketch of a dog in the background center-right",
+    "box": [
+     0.506,
+     0.152,
+     0.762,
+     0.883
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Sketch of a dog in the background right",
+    "box": [
+     0.698,
+     0.18,
+     0.908,
+     0.876
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Sketch of a dog on the far right",
+    "box": [
+     0.88,
+     0.306,
+     1.0,
+     0.891
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "head of the central woolly dog",
+    "box": [
+     0.334,
+     0.292,
+     0.454,
+     0.508
+    ],
+    "phrase": "small white long-haired dog",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "paws of the woolly dog",
+    "box": [
+     0.18,
+     0.646,
+     0.414,
+     0.881
+    ],
+    "phrase": "dogs",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "sketch background dogs",
+    "box": [
+     0.242,
+     0.057,
+     0.899,
+     0.87
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": {
+   "layers": {
+    "near": "library/archive/extinct-breeds/salish_extra/salish_extra_3_sam_near.png",
+    "far": "library/archive/extinct-breeds/salish_extra/salish_extra_3_sam_far.jpg",
+    "share": 0.479
+   }
+  }
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_4.jpg": {
+  "item": "salish_extra",
+  "width": 1024,
+  "height": 782,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "Standing woolly dog sketch",
+    "box": [
+     0.062,
+     0.273,
+     0.492,
+     0.608
+    ],
+    "phrase": "woolly dogs",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Crouched or resting woolly dog sketch",
+    "box": [
+     0.444,
+     0.602,
+     0.907,
+     0.881
+    ],
+    "phrase": "woolly dog",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The head and face of the standing dog sketch",
+    "box": [
+     0.065,
+     0.262,
+     0.237,
+     0.452
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The curly tail of the standing dog sketch",
+    "box": [
+     0.362,
+     0.26,
+     0.493,
+     0.439
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The paws and legs of the standing dog sketch",
+    "box": [
+     0.152,
+     0.468,
+     0.272,
+     0.606
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": {
+   "layers": {
+    "near": "library/archive/extinct-breeds/salish_extra/salish_extra_4_sam_near.png",
+    "far": "library/archive/extinct-breeds/salish_extra/salish_extra_4_sam_far.jpg",
+    "share": 0.179
+   }
+  }
+ },
+ "library/archive/extinct-breeds/salish_extra/salish_extra_5.jpg": {
+  "item": "salish_extra",
+  "width": 1024,
+  "height": 637,
+  "hires": "library/archive/extinct-breeds/salish_extra/salish_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "The small white woolly dog sitting on the ground",
+    "box": [
+     0.57,
+     0.701,
+     0.695,
+     0.907
+    ],
+    "phrase": "a small white long-haired dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Person weaving at the loom",
+    "box": [
+     0.274,
+     0.468,
+     0.513,
+     0.843
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Person sitting on the right",
+    "box": [
+     0.794,
+     0.588,
+     0.996,
+     0.971
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Person behind the loom",
+    "box": [
+     0.28,
+     0.259,
+     0.4,
+     0.417
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the loom structure and white blanket",
+    "box": [
+     0.216,
+     0.217,
+     0.656,
+     0.753
+    ],
+    "phrase": "blankets",
+    "motion": "none",
+    "interest": 4
+   }
+  ],
+  "living": {
+   "layers": {
+    "near": "library/archive/extinct-breeds/salish_extra/salish_extra_5_sam_near.png",
+    "far": "library/archive/extinct-breeds/salish_extra/salish_extra_5_sam_far.jpg",
+    "share": 0.109
+   }
+  }
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0.jpg": {
+  "item": "tahltan_extra",
+  "width": 1280,
+  "height": 1056,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The head of the dog showing the big upright ears and snout",
+    "box": [
+     0.117,
+     0.107,
+     0.298,
+     0.396
+    ],
+    "phrase": "big upright ears",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The bushy upright tail of the dog",
+    "box": [
+     0.706,
+     0.112,
+     0.878,
+     0.423
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The whole body of the dog",
+    "box": [
+     0.117,
+     0.107,
+     0.877,
+     0.959
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The paws and lower legs of the dog",
+    "box": [
+     0.277,
+     0.599,
+     0.397,
+     0.959
+    ],
+    "phrase": "wide paws",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's front paws",
+    "box": [
+     0.257,
+     0.811,
+     0.377,
+     0.952
+    ],
+    "phrase": "wide paws",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's coat texture",
+    "box": [
+     0.246,
+     0.337,
+     0.755,
+     0.686
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": {
+   "layers": {
+    "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0_sam_near.png",
+    "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0_sam_far.jpg",
+    "share": 0.27
+   }
+  }
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_1.jpg": {
+  "item": "tahltan_extra",
+  "width": 1118,
+  "height": 908,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "The Tahltan bear dog on a leash",
+    "box": [
+     0.03,
+     0.026,
+     0.965,
+     0.93
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head of the dog",
+    "box": [
+     0.589,
+     0.026,
+     0.811,
+     0.363
+    ],
+    "phrase": "big upright ears",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The leash and harness",
+    "box": [
+     0,
+     0.329,
+     0.606,
+     0.542
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's tail",
+    "box": [
+     0.029,
+     0.14,
+     0.219,
+     0.342
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog's front paws",
+    "box": [
+     0.5215,
+     0.51,
+     0.6415,
+     0.933
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_2.jpg": {
+  "item": "tahltan_extra",
+  "width": 1000,
+  "height": 792,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The Tahltan bear dog standing outdoors",
+    "box": [
+     0.085,
+     0.026,
+     0.824,
+     0.949
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head and snout of the dog looking upwards",
+    "box": [
+     0.597,
+     0.056,
+     0.824,
+     0.274
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The erect ear of the dog",
+    "box": [
+     0.585,
+     0.0215,
+     0.705,
+     0.1415
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's tail",
+    "box": [
+     0.073,
+     0.232,
+     0.193,
+     0.362
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's coat texture",
+    "box": [
+     0.114,
+     0.363,
+     0.471,
+     0.626
+    ],
+    "phrase": "Black and white",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog's front paw",
+    "box": [
+     0.534,
+     0.748,
+     0.654,
+     0.977
+    ],
+    "phrase": "wide paws",
+    "motion": "none",
+    "interest": 4
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_3.jpg": {
+  "item": "tahltan_extra",
+  "width": 612,
+  "height": 328,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "The dark-coated Tahltan bear dog on the left view",
+    "box": [
+     0,
+     0,
+     0.323,
+     0.989
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The white-coated Tahltan bear dog on the right view",
+    "box": [
+     0.417,
+     0.075,
+     0.977,
+     0.999
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head and upright ears of the dark dog",
+    "box": [
+     0.013,
+     0.002,
+     0.271,
+     0.226
+    ],
+    "phrase": "big upright ears",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "ears of the left dog",
+    "box": [
+     0.06,
+     0.027,
+     0.219,
+     0.246
+    ],
+    "phrase": "big upright ears",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "tail of the right dog",
+    "box": [
+     0.77,
+     0.14,
+     0.981,
+     0.313
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "face of the left dog",
+    "box": [
+     0.07,
+     0.098,
+     0.219,
+     0.31
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "paws of the right dog",
+    "box": [
+     0.4335,
+     0.759,
+     0.5535,
+     0.985
+    ],
+    "phrase": "wide paws",
+    "motion": "none",
+    "interest": 4
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_4.jpg": {
+  "item": "tahltan_extra",
+  "width": 450,
+  "height": 622,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "The man's face",
+    "box": [
+     0.448,
+     0.038,
+     0.689,
+     0.305
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The pipe in the man's mouth",
+    "box": [
+     0.5605,
+     0.238,
+     0.6805,
+     0.358
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The left Tahltan bear dog",
+    "box": [
+     0.057,
+     0.501,
+     0.29,
+     0.969
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The right Tahltan bear dog",
+    "box": [
+     0.203,
+     0.486,
+     0.77,
+     0.97
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The man's hand holding the dog",
+    "box": [
+     0.399,
+     0.6825,
+     0.597,
+     0.8025
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the left dog's face",
+    "box": [
+     0.056,
+     0.5,
+     0.286,
+     0.749
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the right dog's face",
+    "box": [
+     0.229,
+     0.485,
+     0.493,
+     0.654
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   }
+  ],
+  "living": null
+ },
+ "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_5.jpg": {
+  "item": "tahltan_extra",
+  "width": 386,
+  "height": 314,
+  "hires": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the Tahltan bear dog",
+    "box": [
+     0.064,
+     0.021,
+     0.965,
+     0.999
+    ],
+    "phrase": "Tahltan bear dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's head",
+    "box": [
+     0.058,
+     0.023,
+     0.289,
+     0.392
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's upright ears",
+    "box": [
+     0.098,
+     0.021,
+     0.218,
+     0.231
+    ],
+    "phrase": "big upright ears",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's tail",
+    "box": [
+     0.771,
+     0.236,
+     0.965,
+     0.457
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog collar",
+    "box": [
+     0.169,
+     0.38,
+     0.289,
+     0.607
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paw and ground",
+    "box": [
+     0.3165,
+     0.849,
+     0.4365,
+     0.995
+    ],
+    "phrase": "wide paws",
+    "motion": "none",
+    "interest": 3
+   }
+  ],
+  "living": null
+ }
+}

@@ -248,5 +248,152 @@
     1.32
    ]
   }
- }
+ },
+ "shots": {
+  "_about": "Shot breakdown settings, checked by hand against the region sheets (tools/archive/regions.py). dropRegions: framings not to use (wrong subject, unknown-breed sketches, empty ground). labels: the only annotation labels allowed per region, each the exact words the narration speaks for what that region shows; an annotation draws only while those words are spoken. living: animated parts (tools/depth/living.py).",
+  "dropRegions": {
+   "clock_jack_1.jpg": [
+    0
+   ],
+   "salish_extra_3.jpg": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8
+   ],
+   "nell_1856_0.jpg": [
+    4
+   ],
+   "salish_extra_0.jpg": [
+    3
+   ],
+   "salish_extra_2.jpg": [
+    4
+   ]
+  },
+  "labels": {
+   "whiskey_case_0.jpg": {
+    "0": [
+     "Whiskey"
+    ],
+    "1": [
+     "the flowers",
+     "fake flowers",
+     "a little bouquet"
+    ],
+    "2": [
+     "a heavy head"
+    ],
+    "3": [
+     "short bent legs"
+    ]
+   },
+   "wheel_engraving_1800_0.jpg": {
+    "0": [
+     "a small dog inside"
+    ],
+    "1": [
+     "a wooden wheel"
+    ],
+    "2": [
+     "an open fire"
+    ]
+   },
+   "clock_jack_0.jpg": {
+    "0": [
+     "a clock jack"
+    ]
+   },
+   "clock_jack_1.jpg": {
+    "1": [
+     "a clock jack"
+    ]
+   },
+   "kane_weaving_0.jpg": {
+    "0": [
+     "the woolly dog",
+     "woolly dogs"
+    ]
+   },
+   "mutton_reconstruction_0.jpg": {
+    "0": [
+     "Mutton"
+    ],
+    "1": [
+     "one pelt"
+    ]
+   },
+   "nell_1856_0.jpg": {
+    "2": [
+     "a white patch on the chest"
+    ]
+   },
+   "nell_1856_1.jpg": {
+    "3": [
+     "a white patch on the chest"
+    ],
+    "4": [
+     "a thick otter tail"
+    ]
+   },
+   "la_poile_1971_0.jpg": {
+    "1": [
+     "a white patch on the chest"
+    ],
+    "2": [
+     "a thick otter tail"
+    ]
+   },
+   "tahltan_extra_0.jpg": {
+    "0": [
+     "big upright ears"
+    ],
+    "3": [
+     "wide paws"
+    ]
+   },
+   "tahltan_extra_2.jpg": {
+    "5": [
+     "wide paws"
+    ]
+   },
+   "tahltan_extra_5.jpg": {
+    "2": [
+     "big upright ears"
+    ]
+   }
+  },
+  "living": {
+   "wheel_engraving_1800_0.jpg": {
+    "fire": 2,
+    "smoke": true,
+    "figures": [
+     5
+    ]
+   }
+  }
+ },
+ "diagrams": [
+  {
+   "_about": "dog wheel vs clock jack: under the line that names the clock jack replacing the dog (labels and verb are script words)",
+   "chapter": 1,
+   "from": "What finished them was",
+   "to": "never needed feeding.",
+   "left": {
+    "item": "wheel_engraving_1800",
+    "image": 0,
+    "region": 1,
+    "label": "a wooden wheel"
+   },
+   "right": {
+    "item": "clock_jack",
+    "image": 0,
+    "region": 0,
+    "label": "a clock jack"
+   },
+   "verb": "replaced"
+  }
+ ]
 }

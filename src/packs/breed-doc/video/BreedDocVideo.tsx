@@ -36,6 +36,7 @@ import { ArchivePhoto } from "../components/archive_photo/ArchivePhoto";
 import { clipTiming, NewspaperClip } from "../components/newspaper_clip/NewspaperClip";
 import { stepFrames, Timeline } from "../components/timeline/Timeline";
 import type { BreedDocVideoProps, DocBeat } from "./schema";
+import { BRoll, CompareDiagram, Dust, FilmBurn, QuoteCard } from "../components/inserts/Inserts";
 
 const SFX_SECONDS = 2.5;
 
@@ -66,6 +67,9 @@ export const BeatView: React.FC<{ beat: DocBeat }> = ({ beat }) => {
     case "archive_photo": return <ArchivePhoto {...v} durationInFrames={d}>{ov}</ArchivePhoto>;
     case "newspaper_clip": return wrap(<NewspaperClip {...v} durationInFrames={d} />);
     case "timeline": return wrap(<Timeline {...v} />);
+    case "broll": return <BRoll {...v} durationInFrames={d}>{ov}</BRoll>;
+    case "quote_card": return wrap(<QuoteCard {...v} durationInFrames={d} />);
+    case "compare_diagram": return wrap(<CompareDiagram {...v} durationInFrames={d} />);
     case "big_type": return wrap(<BigType {...v} />);
     case "freeze_frame": return <FreezeFrame {...v}>{ov}</FreezeFrame>;
     case "pov_cutaway": return wrap(<PovCutaway {...v} durationInFrames={d} />);
@@ -136,6 +140,12 @@ export const collectDocCues = (props: BreedDocVideoProps, fps: number): Cue[] =>
         if (v.result) add("pen_scratch", v.result.atFrame, -16); // the winner's tally stroke
       }
     }
+    if (v.component === "quote_card") add("paper_slide", 0, -18);
+    if (v.component === "compare_diagram") {
+      add("paper_slide", 0, -18);
+      add("pen_scratch", 32, -18); // the arrow
+    }
+    if (v.component === "archive_photo") for (const a of v.annotations ?? []) add("pen_scratch", a.at, -22); // the ring draws
     for (const s of b.sfx ?? []) add(s.name, s.atFrame, s.volumeDb);
     start += b.durationInFrames;
   }
@@ -180,7 +190,21 @@ export const BreedDocVideo: React.FC<BreedDocVideoProps> = (props) => {
           </Sequence>
         );
       })}
+      {/* Film burn across every chapter change (texture; light effects stay at chapter changes only). */}
+      {(() => {
+        let at = 0;
+        return props.beats.map((b) => {
+          const from = at;
+          at += b.durationInFrames;
+          return b.visual.component === "chapter_card" && from > 0 ? (
+            <Sequence key={`burn${b.id}`} from={Math.max(0, from - 9)} durationInFrames={20} name="film burn" layout="none">
+              <FilmBurn seed={b.id} len={20} />
+            </Sequence>
+          ) : null;
+        });
+      })()}
       <Finish />
+      <Dust />
       <PopCaption {...props.captions} />
       <SfxTrack props={props} />
       {props.voiceover ? <Audio src={staticFile(props.voiceover)} /> : null}

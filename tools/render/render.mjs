@@ -64,7 +64,7 @@ if (mode === "bundle") {
       await renderMedia({ ...common, codec: "h264", crf: 18, pixelFormat: "yuv420p", imageFormat: "jpeg", jpegQuality: 90, muted: true,
         frameRange: [Number(start), Number(end)], onProgress: progress(`frames ${start}-${end}`) });
     } else {
-      await renderMedia({ ...common, codec: "wav" });
+      await renderMedia({ ...common, codec: "wav", ...(start !== undefined ? { frameRange: [Number(start), Number(end)] } : {}) });
     }
   });
   console.log(`rendered: ${out}`);
