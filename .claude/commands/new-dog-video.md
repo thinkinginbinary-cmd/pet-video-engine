@@ -27,7 +27,10 @@ moving on.
    `src/packs/breed-doc/clipfinder.json`.
 6. **First RUN-NEXT.bat** (heavy work, one run): archive search and downloads (`tools/archive/find.py`), depth layers
    (`tools/depth/depth.py`), WhisperX word timings (`align/align.py` in `align/.venv`), clips for the living breeds
-   (`clipfinder find-breeds`), then plan, validate and story check. Replace the contents of RUN-NEXT.bat, with a
+   (`clipfinder find-breeds --targets-file out/<name>/plan/shot_targets.json`, targets from
+   `src/packs/breed-doc/plan/shot_targets.py`: script seconds + 50%, only 720p+ shots count), then plan, validate and
+   story check. The bat sets `JOB_END` (90-minute budget) and runs every search step with `tee_run.py --search`, so
+   searching stops on time and the job moves on with what it has. Replace the contents of RUN-NEXT.bat, with a
    banner naming the job, and tell the owner to double-click it.
 7. **Check.** Look at every archive contact sheet (`out/<name>/archive/sheets/`) and the picked images yourself; run
    `src/packs/breed-doc/plan/plan.py`, `validate.py` and `story.py`; render stills of every beat with
