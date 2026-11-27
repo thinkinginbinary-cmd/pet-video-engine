@@ -35,6 +35,6 @@ moving on.
 7. **Check.** Look at every archive contact sheet (`out/<name>/archive/sheets/`) and the picked images yourself; run
    `src/packs/breed-doc/plan/plan.py`, `validate.py` and `story.py`; render stills of every beat with
    `tools/render/stills.mjs` and look at them. Fix and re-check until the validator passes and the stills are right.
-8. **Second RUN-NEXT.bat:** the chunked render (`tools/render/chunked.py`, 1-minute chunks, resumable) and the report
+8. **Second RUN-NEXT.bat:** the chunked render (`tools/render/chunked.py`: 30-second pieces, one browser per piece, 3 retries, archive moves pre-rendered once, resumable) and the report
    (`src/packs/breed-doc/plan/report.py`). Tell the owner to double-click it, then check the video and the report.
 9. Commit after every working step.
