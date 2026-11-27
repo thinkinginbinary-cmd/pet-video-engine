@@ -140,6 +140,37 @@
       "date_found": "2026-11-27",
       "license": "Pixabay Content License (free for commercial use, no attribution required)"
      }
+    },
+    {
+     "file": "library/broll/extinct-breeds/wales_hills/pixabay_340501_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_340501",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A wide-angle panoramic view shows a green countryside landscape with rolling hills, forests and sandy dunes under a partly cloudy sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_340501",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-340501/",
+      "creator_handle": "NarcSurvivor",
+      "creator_name": "NarcSurvivor",
+      "creator_url": "https://pixabay.com/users/NarcSurvivor-46678278/",
+      "title": "sand dunes, valley, forest, trees, hills, sand, peaceful, nature, landscape, viewpoint, nature reserve, merthyr mawr, bridgend, south wales, wales, britain, great britain, united kingdom, uk",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
     }
    ],
    "judged": {
@@ -173,6 +204,12 @@
      ],
      "url": "https://coverr.co/videos/couple-laughing-together-outdoors-d8zyw2mvia",
      "seen": "Two young people in modern clothing stand on a hill during sunset."
+    },
+    "pixabay_340501": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-340501/",
+     "seen": "A wide-angle panoramic view shows a green countryside landscape with rolling hills, forests and sandy dunes under a partly cloudy sky."
     }
    },
    "show": "green hills or valleys of rural Wales or Britain, countryside landscape",
@@ -191,7 +228,132 @@
    "status": "found"
   },
   "welsh_town": {
-   "clips": [],
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/welsh_town/pixabay_31556_0.mp4",
+     "in": 3.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_31556",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial shot showing a misty historic European village with traditional buildings and a castle structure.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_31556",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-31556/",
+      "creator_handle": "EM80",
+      "creator_name": "EM80",
+      "creator_url": "https://pixabay.com/users/EM80-846530/",
+      "title": "upper palatinate, bavaria, landscape, castle, panorama, rural, village, market landscape, building, cold, fog, nature, sky, church, Lupburg, Germany, Bavaria",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/welsh_town/pixabay_31556_1.mp4",
+     "in": 10.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_31556",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial shot showing a misty historic European village with traditional buildings and a castle structure.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_31556",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-31556/",
+      "creator_handle": "EM80",
+      "creator_name": "EM80",
+      "creator_url": "https://pixabay.com/users/EM80-846530/",
+      "title": "upper palatinate, bavaria, landscape, castle, panorama, rural, village, market landscape, building, cold, fog, nature, sky, church, Lupburg, Germany, Bavaria",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/welsh_town/pixabay_197757_0.mp4",
+     "in": 4.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_197757",
+     "gemini": {
+      "shows_subject": true,
+      "description": "High-angle view of a village nestled in a valley surrounded by misty mountains.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_197757",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-197757/",
+      "creator_handle": "adege",
+      "creator_name": "adege",
+      "creator_url": "https://pixabay.com/users/adege-4994132/",
+      "title": "village, fog, hill, nature, landscape",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/welsh_town/pixabay_197757_1.mp4",
+     "in": 12.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_197757",
+     "gemini": {
+      "shows_subject": true,
+      "description": "High-angle view of a village nestled in a valley surrounded by misty mountains.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_197757",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-197757/",
+      "creator_handle": "adege",
+      "creator_name": "adege",
+      "creator_url": "https://pixabay.com/users/adege-4994132/",
+      "title": "village, fog, hill, nature, landscape",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
    "judged": {
     "pixabay_334302": {
      "ok": false,
@@ -224,6 +386,58 @@
      ],
      "url": "https://coverr.co/videos/empty-highway-near-coastline-village-k3oavlvhbq",
      "seen": "An aerial drone shot shows a coastal landscape with a modern paved highway, modern roundabout, and tunnel next to rural houses by the sea."
+    },
+    "pixabay_262530": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-262530/",
+     "seen": "An aerial view of a coastal landscape featuring rocky shores, mudflats, and fields under a clear blue sky."
+    },
+    "pixabay_10685": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-10685/",
+     "seen": "A rooster and hens walking on grass in front of a wooden fence."
+    },
+    "pixabay_77075": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-77075/",
+     "seen": "An aerial view of a large waterfall surrounded by lush green trees and cliffs."
+    },
+    "pixabay_31556": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-31556/",
+     "seen": "An aerial shot showing a misty historic European village with traditional buildings and a castle structure."
+    },
+    "pixabay_327388": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-327388/",
+     "seen": "An aerial view of a snowy village at night with traditional steep-roofed houses and illuminated windows."
+    },
+    "pixabay_231479": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-231479/",
+     "seen": "An aerial drone view of a rural hillside village with terraced fields surrounded by rolling clouds, showing a modern layout inconsistent with historic British stone towns."
+    },
+    "pixabay_197757": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-197757/",
+     "seen": "High-angle view of a village nestled in a valley surrounded by misty mountains."
     }
    },
    "show": "an old stone town or village in Wales or Britain",
@@ -235,7 +449,7 @@
     "Abergavenny Museum",
     "in Wales"
    ],
-   "status": "missing"
+   "status": "found"
   },
   "glass_case": {
    "clips": [],
@@ -270,6 +484,72 @@
      ],
      "url": "https://pixabay.com/videos/id-228782/",
      "seen": "An aerial shot showing a large geodesic dome structure surrounded by trees and a roadway."
+    },
+    "pixabay_30968": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-30968/",
+     "seen": "Visitors watch dolphins swimming inside a large aquarium tank."
+    },
+    "pixabay_213616": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-213616/",
+     "seen": "Vivid pink jellyfish floating in a dark aquarium enclosure."
+    },
+    "pixabay_228783": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-228783/",
+     "seen": "An aerial drone shot of the Montreal Biosphere geodesic dome structure outdoors."
+    },
+    "pixabay_228781": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-228781/",
+     "seen": "An aerial shot showing the Biosphere in Montreal with autumn trees surrounding it."
+    },
+    "pixabay_118497": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-118497/",
+     "seen": "Footage showing a modern architectural building with a grassy sloped roof and people walking around a large paved plaza in front of it."
+    },
+    "pixabay_19314": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (I am Ashurbanipal king of the world, king of Assyria, The BP exhibition, I object Ian Hislop's search for dissent)"
+     ],
+     "url": "https://pixabay.com/videos/id-19314/",
+     "seen": "A low-angle shot of the neoclassical columns and facade of a large museum building."
+    },
+    "pixabay_31721": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-31721/",
+     "seen": "These frames show large stained glass windows inside a building with a hanging chain in the foreground."
+    },
+    "pixabay_38236": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Plant species identification tags)"
+     ],
+     "url": "https://pixabay.com/videos/id-38236/",
+     "seen": "The footage shows a close-up pan of lush indoor botanical garden foliage with various tropical plants and trees."
     }
    },
    "show": "an old glass display case or vitrine in a museum or antique room, no labels",
@@ -285,7 +565,101 @@
    "status": "missing"
   },
   "dried_flowers": {
-   "clips": [],
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/dried_flowers/pixabay_9992_0.mp4",
+     "in": 1.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_9992",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up shot shows a cluster of dry, spiky brown thistle flowers outdoors.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_9992",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-9992/",
+      "creator_handle": "chayka1270",
+      "creator_name": "chayka1270",
+      "creator_url": "https://pixabay.com/users/chayka1270-5469348/",
+      "title": "prickly thistle, carduus acanthoides, thorn, needle, prick, protection, seed, corn, seeds, spikes, plant, spicy, dry, dried, flower, flora, weed",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/dried_flowers/pixabay_72763_0.mp4",
+     "in": 4.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_72763",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up view of multiple yellow dandelion flowers and stems against a dark background.",
+      "on_screen_text": false,
+      "text_seen": null,
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_72763",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-72763/",
+      "creator_handle": "adege",
+      "creator_name": "adege",
+      "creator_url": "https://pixabay.com/users/adege-4994132/",
+      "title": "flower, dandelion, wild flowers, blossom, bloom, feather, time lapse, timelapse, live wallpaper",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/dried_flowers/pixabay_72763_1.mp4",
+     "in": 13.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_72763",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up view of multiple yellow dandelion flowers and stems against a dark background.",
+      "on_screen_text": false,
+      "text_seen": null,
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_72763",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-72763/",
+      "creator_handle": "adege",
+      "creator_name": "adege",
+      "creator_url": "https://pixabay.com/users/adege-4994132/",
+      "title": "flower, dandelion, wild flowers, blossom, bloom, feather, time lapse, timelapse, live wallpaper",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
    "judged": {
     "pixabay_14840": {
      "ok": false,
@@ -316,6 +690,50 @@
      ],
      "url": "https://pixabay.com/videos/id-9991/",
      "seen": "Close-up shot of dry, spiky thistle plant against a blue sky with clouds."
+    },
+    "pixabay_11053": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11053/",
+     "seen": "A close-up shot showing cracked dry ground with a small single plant growing in the middle."
+    },
+    "pixabay_9992": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-9992/",
+     "seen": "A close-up shot shows a cluster of dry, spiky brown thistle flowers outdoors."
+    },
+    "pixabay_137603": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-137603/",
+     "seen": "Clothes are hanging to dry on a clothesline outdoors."
+    },
+    "pixabay_197966": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-197966/",
+     "seen": "A grey squirrel forages and eats seeds on the ground in a forest near a tree trunk."
+    },
+    "pixabay_20737": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-20737/",
+     "seen": "These frames show a close-up of uncooked spaghetti pasta arranged like a bouquet against a solid orange background."
+    },
+    "pixabay_72763": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-72763/",
+     "seen": "A close-up view of multiple yellow dandelion flowers and stems against a dark background."
     }
    },
    "show": "a small spray or bouquet of old-fashioned or dried flowers, close-up",
@@ -329,7 +747,7 @@
     "a little bouquet",
     "bouquet"
    ],
-   "status": "missing"
+   "status": "found"
   },
   "blue_sky": {
    "clips": [
@@ -496,6 +914,116 @@
      ],
      "url": "https://coverr.co/videos/spinning-on-the-beach-nc8pltcjzq",
      "seen": "A smiling young woman in a bikini and sunglasses is posing and moving outdoors in a sandy landscape under a blue sky."
+    },
+    "pixabay_82789": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-82789/",
+     "seen": "The footage shows cooked chicken and peppers in a disposable paper container."
+    },
+    "pixabay_44802": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-44802/",
+     "seen": "Roasted coffee beans are shown close up against a black background."
+    },
+    "pixabay_82790": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-82790/",
+     "seen": "A close-up shot of seasoned grilled chicken and peppers served in a paper container."
+    },
+    "pixabay_15484": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-15484/",
+     "seen": "Frames show a person preparing an espresso machine by tamping coffee grounds into a portafilter."
+    },
+    "pixabay_82786": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-82786/",
+     "seen": "A thick sandwich made with sliced seasoned meat and a piece of bread on top sits on a ceramic plate with mustard."
+    },
+    "pixabay_82787": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-82787/",
+     "seen": "A thick sliced meat sandwich with mustard on a brown plate against a black background."
+    },
+    "pixabay_15735": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-15735/",
+     "seen": "Raw pieces of meat are being poured from a metal bowl into a wok on a modern gas stove."
+    },
+    "pixabay_11624": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11624/",
+     "seen": "These frames show roasted pork belly plated with cucumber garnish and sauce on a dark dish."
+    },
+    "pixabay_11674": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11674/",
+     "seen": "A close-up shot of a breaded meat dish served with French fries and garnish on a plate."
+    },
+    "pixabay_82725": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-82725/",
+     "seen": "Close-up shots of various cooked meats and poultry arranged on a wooden board."
+    },
+    "pixabay_11620": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11620/",
+     "seen": "Sliced roasted meat served on a dark plate garnished with purple flowers."
+    },
+    "pixabay_11623": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11623/",
+     "seen": "A close-up shot of cooked meat with peppers served over a bed of white rice."
+    },
+    "pixabay_16395": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-16395/",
+     "seen": "Several cuts of steak grilling on a modern metal grate with flames and smoke."
     }
    },
    "show": "meat roasting on a turning spit over a fire",
@@ -512,7 +1040,70 @@
    "status": "missing"
   },
   "old_kitchen": {
-   "clips": [],
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/old_kitchen/pixabay_1036_0.mp4",
+     "in": 1.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_1036",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up of a large black metal pot suspended and cooking over an open wood fire.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_1036",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-1036/",
+      "creator_handle": "Coverr-Free-Footage",
+      "creator_name": "Coverr-Free-Footage",
+      "creator_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+      "title": "pot, fire, cooking, flames, heat, kettle, food, campfire, hot, cook, outdoor, bonfire, fireplace, metal, boiling, prepare, soup, burning",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/old_kitchen/pixabay_49171_0.mp4",
+     "in": 2.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_49171",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up shot of a bright wood fire burning inside a stone hearth.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_49171",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-49171/",
+      "creator_handle": "luucasalbu",
+      "creator_name": "luucasalbu",
+      "creator_url": "https://pixabay.com/users/luucasalbu-17874025/",
+      "title": "fire, fire put, bonfire, camp fire, fire place, fire pit",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
    "judged": {
     "pixabay_9632": {
      "ok": false,
@@ -550,6 +1141,35 @@
      ],
      "url": "https://coverr.co/videos/old-man-pouring-sugar-into-coffee-yiymth6jre",
      "seen": "An elderly man is preparing something in a modern home kitchen."
+    },
+    "pixabay_253436": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-253436/",
+     "seen": "An aerial landscape view of a modern coastal city with mountains in the background during sunset."
+    },
+    "pixabay_1036": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-1036/",
+     "seen": "A close-up of a large black metal pot suspended and cooking over an open wood fire."
+    },
+    "pixabay_11186": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11186/",
+     "seen": "A close-up shot of an old-fashioned oil lamp hanging in front of a stack of firewood."
+    },
+    "pixabay_49171": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-49171/",
+     "seen": "A close-up shot of a bright wood fire burning inside a stone hearth."
     }
    },
    "show": "an old rustic or historic kitchen interior with a hearth, pots or cooking fire",
@@ -562,7 +1182,7 @@
     "cooks worked out",
     "cooks"
    ],
-   "status": "missing"
+   "status": "found"
   },
   "clock_gears": {
    "clips": [
@@ -593,6 +1213,68 @@
       "creator_name": "motion5",
       "creator_url": "https://pixabay.com/users/motion5-3237572/",
       "title": "clock, mechanism, metal, watch, macro, time, inside, vintage, retro, technology, antique, detail, machinery, machine, wheel, precision, steel, technical, part, industrial, clockwork, engineering, turn",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/clock_gears/pixabay_144362_0.mp4",
+     "in": 3.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_144362",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Macro shot of antique mechanical clock gears and balance wheel turning in golden light.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_144362",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-144362/",
+      "creator_handle": "makowica65_esteer",
+      "creator_name": "makowica65_esteer",
+      "creator_url": "https://pixabay.com/users/makowica65_esteer-11825751/",
+      "title": "clock, gear, wheel, the mechanism of, heart, ticking, traffic",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/clock_gears/pixabay_144362_1.mp4",
+     "in": 11.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_144362",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Macro shot of antique mechanical clock gears and balance wheel turning in golden light.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_144362",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-144362/",
+      "creator_handle": "makowica65_esteer",
+      "creator_name": "makowica65_esteer",
+      "creator_url": "https://pixabay.com/users/makowica65_esteer-11825751/",
+      "title": "clock, gear, wheel, the mechanism of, heart, ticking, traffic",
       "date_found": "2026-11-27",
       "license": "Pixabay Content License (free for commercial use, no attribution required)"
      }
@@ -627,6 +1309,28 @@
      "why": [],
      "url": "https://pixabay.com/videos/id-4939/",
      "seen": "Close-up of mechanical clockwork gears and components rotating rapidly."
+    },
+    "pixabay_154410": {
+     "ok": false,
+     "why": [
+      "text on screen (17 JEWELS PUW 440)"
+     ],
+     "url": "https://pixabay.com/videos/id-154410/",
+     "seen": "Close-up macro shot of antique clockwork gears and balance wheel turning inside a pocket watch."
+    },
+    "pixabay_151868": {
+     "ok": false,
+     "why": [
+      "text on screen (Numbers on stopwatch and watch faces)"
+     ],
+     "url": "https://pixabay.com/videos/id-151868/",
+     "seen": "An assortment of open vintage pocket watches and clocks displaying intricate mechanical gears."
+    },
+    "pixabay_144362": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-144362/",
+     "seen": "Macro shot of antique mechanical clock gears and balance wheel turning in golden light."
     }
    },
    "show": "antique clockwork gears or an old mechanism turning",
@@ -909,6 +1613,37 @@
       "date_found": "2026-11-27",
       "license": "Pixabay Content License (free for commercial use, no attribution required)"
      }
+    },
+    {
+     "file": "library/broll/extinct-breeds/pnw_forest/pixabay_382582_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_382582",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Sunlight filters through a dense, misty evergreen forest with tall pine trees.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_382582",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-382582/",
+      "creator_handle": "Matthias_Groeneveld",
+      "creator_name": "Matthias_Groeneveld",
+      "creator_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
+      "title": "netherlands, sun rays, misty forest, sunlight, fog, woodland, nature, sunbeams, trees, morning light, atmospheric, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
     }
    ],
    "judged": {
@@ -942,6 +1677,12 @@
      ],
      "url": "https://coverr.co/videos/man-walking-in-a-misty-forest-olfrmy4ess",
      "seen": "A person stands in a misty forest surrounded by fog-shrouded trees."
+    },
+    "pixabay_382582": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-382582/",
+     "seen": "Sunlight filters through a dense, misty evergreen forest with tall pine trees."
     }
    },
    "show": "a misty evergreen rainforest in the Pacific Northwest",
@@ -988,6 +1729,110 @@
      ],
      "url": "https://pixabay.com/videos/id-132896/",
      "seen": "The footage shows a young mouflon lamb hiding behind rocks and peering out."
+    },
+    "pixabay_105852": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-105852/",
+     "seen": "A four-horned sheep with a shaggy fleece stands outdoors in front of a stone wall covered with light snow."
+    },
+    "pixabay_127505": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-127505/",
+     "seen": "Young lambs grazing and walking in a lush green pasture."
+    },
+    "pixabay_141826": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-141826/",
+     "seen": "The frames show two four-horned sheep standing in front of a stone wall in the snow."
+    },
+    "pixabay_120739": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-120739/",
+     "seen": "A sheep with a thick fleece and a small lamb walking through a field at sunset."
+    },
+    "pixabay_57647": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-57647/",
+     "seen": "A small flock of sheep grazing along a sunlit forest path in the early morning fog."
+    },
+    "pixabay_28690": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-28690/",
+     "seen": "Landscape timelapse showing low-lying fog rolling over a green valley with a small herd of distant sheep grazing near trees."
+    },
+    "pixabay_200392": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-200392/",
+     "seen": "Two multi-horned sheep-like animals stand together in a forest clearing."
+    },
+    "pixabay_130575": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-130575/",
+     "seen": "The footage shows a mouflon resting amongst rocks and grass."
+    },
+    "pixabay_79168": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-79168/",
+     "seen": "A diverse flock of sheep walk together across a grassy field under a cloudy sky."
+    },
+    "pixabay_104499": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-104499/",
+     "seen": "Close-up of a sheep with a black head and white body looking towards the camera."
+    },
+    "pixabay_240860": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-240860/",
+     "seen": "A large flock of sheep grazes peacefully in a vast green meadow bordered by autumn-colored trees under a blue sky."
+    },
+    "pixabay_112772": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-112772/",
+     "seen": "A close-up shot shows a black and white sheep looking and chewing towards the camera."
+    },
+    "pixabay_144666": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-144666/",
+     "seen": "A mouflon stands among large rocks and grassy terrain in a natural outdoor enclosure."
     }
    },
    "show": "sheep being sheared or a fleece of wool",
@@ -1037,6 +1882,114 @@
      ],
      "url": "https://coverr.co/videos/spinning-dreidel-ejxpcnqspd",
      "seen": "A light blue dreidel spins on a wooden surface and eventually falls over."
+    },
+    "pixabay_369900": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-369900/",
+     "seen": "These frames show a large Ferris wheel located on a pier by the water under a partly cloudy sky."
+    },
+    "coverr_kwdjraJSwY": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (SR SUNTOUR)"
+     ],
+     "url": "https://coverr.co/videos/spinning-bike-wheel-kwdjrajswy",
+     "seen": "These frames show a low angle view of a modern bicycle wheel with the sun shining through the spokes."
+    },
+    "pixabay_18386": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (PURO, PRZEM)"
+     ],
+     "url": "https://pixabay.com/videos/id-18386/",
+     "seen": "An aerial night view of a brightly lit Ferris wheel in a city square."
+    },
+    "coverr_WiFJhQNF3H": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/ferris-wheel-and-the-blue-sky-wifjhqnf3h",
+     "seen": "A modern Ferris wheel rotating against a blue sky."
+    },
+    "pixabay_287391": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-287391/",
+     "seen": "The footage shows a cityscape of London featuring the London Eye ferris wheel and buildings along the river."
+    },
+    "pixabay_53031": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-53031/",
+     "seen": "The frames show a brightly lit Ferris wheel rotating at night."
+    },
+    "pixabay_26922": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-26922/",
+     "seen": "These frames show a black and white hypnotic optical illusion spiral pattern."
+    },
+    "pixabay_278877": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Bialystok)"
+     ],
+     "url": "https://pixabay.com/videos/id-278877/",
+     "seen": "An illuminated ferris wheel spinning at dusk in a city square."
+    },
+    "pixabay_94004": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-94004/",
+     "seen": "These frames show a wooden water wheel turning while water pours onto it from a wooden trough."
+    },
+    "pixabay_984": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-984/",
+     "seen": "A spider sitting in its dewy web amidst green and yellow foliage."
+    },
+    "pixabay_65390": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-65390/",
+     "seen": "The footage shows a close-up of a vinyl record spinning on a turntable."
+    },
+    "pixabay_38388": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-38388/",
+     "seen": "These frames show a record player or turntable playing a vinyl record against a bright window backdrop."
+    },
+    "pixabay_377328": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (ATTENTION, FLAMING TASTY)"
+     ],
+     "url": "https://pixabay.com/videos/id-377328/",
+     "seen": "Frames show people riding an amusement park attraction with flashing lights against a blue sky."
     }
    },
    "show": "wool being spun into yarn by hand or on a spinning wheel",
@@ -1235,6 +2188,79 @@
      ],
      "url": "https://coverr.co/videos/teenager-smiling-in-a-coffee-shop-vruqxeysba",
      "seen": "A close-up portrait of a young woman smiling indoors with tropical plants and a brick wall in the background."
+    },
+    "pixabay_126802": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-126802/",
+     "seen": "The footage shows a timelapse of the modern Shanghai skyline across a body of water at dusk and dawn."
+    },
+    "pixabay_146585": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-146585/",
+     "seen": "Close-up shot of green grass swaying in a field."
+    },
+    "pixabay_6815": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (TT-Line)",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-6815/",
+     "seen": "Timelapse frames show a modern ferry boat moving in a harbor at sunset."
+    },
+    "pixabay_23215": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-23215/",
+     "seen": "An overhead drone shot looks straight down onto a massive modern container ship docked at a port while loading cargo."
+    },
+    "pixabay_33014": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-33014/",
+     "seen": "An aerial drone shot looking down at numerous modern sailboats docked neatly in an organized marina."
+    },
+    "pixabay_237249": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-237249/",
+     "seen": "A modern ship is anchored in calm, glassy water during sunrise or sunset."
+    },
+    "pixabay_3713": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (STAR CRUISES, GENTING, Pisces)",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-3713/",
+     "seen": "Aerial footage showing a modern cruise ship sailing on the sea near a coastline with modern buildings."
+    },
+    "pixabay_23207": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "modern objects in a scene standing in for the past"
+     ],
+     "url": "https://pixabay.com/videos/id-23207/",
+     "seen": "A time-lapse view of the modern Shanghai skyline across the Huangpu River under a partly cloudy sky."
     }
    },
    "show": "an old sailing ship or tall ship at sea",
@@ -1282,6 +2308,72 @@
      ],
      "url": "https://pixabay.com/videos/id-267357/",
      "seen": "A garment worker in a modern factory uses an electric sewing machine to stitch textile products."
+    },
+    "pixabay_30704": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-30704/",
+     "seen": "These frames show a modern washing machine spinning clothes with water and suds inside."
+    },
+    "coverr_fHTShSOyD7": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (BOSCH)"
+     ],
+     "url": "https://coverr.co/videos/preparing-a-washing-machine-fhtshsoyd7",
+     "seen": "A person pours liquid detergent into the drawer of a modern Bosch washing machine and turns the control knob."
+    },
+    "pixabay_148540": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-148540/",
+     "seen": "These frames show a cement mixer operating at a construction site with a worker nearby."
+    },
+    "coverr_VSlrIawADU": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/factory-machine-vslriawadu",
+     "seen": "Close-up of modern industrial manufacturing machinery with moving parts and safety warnings, operating in a factory."
+    },
+    "pixabay_82692": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-82692/",
+     "seen": "An aerial drone view showing a modern combine harvester harvesting wheat in a large field."
+    },
+    "coverr_IfbLJbv03l": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/baggage-claim-ifbljbv03l",
+     "seen": "These frames show luggage moving along an airport baggage carousel."
+    },
+    "pixabay_21233": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (ROCK&LIZ)"
+     ],
+     "url": "https://pixabay.com/videos/id-21233/",
+     "seen": "A front-loader tractor moves dirt and rocks on a construction site during sunset."
+    },
+    "pixabay_107138": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-107138/",
+     "seen": "An antique wooden clock with Roman numerals sits on a desk alongside a candle and other decorative objects."
     }
    },
    "show": "a textile machine or mechanical loom producing cloth",
@@ -1330,6 +2422,55 @@
      ],
      "url": "https://pixabay.com/videos/id-228783/",
      "seen": "An aerial drone shot of the Biosphere geodesic dome structure surrounded by trees, roads, and a river."
+    },
+    "pixabay_143884": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-143884/",
+     "seen": "Wrapped Christmas presents are displayed in front of a warm fireplace and glowing lights."
+    },
+    "pixabay_8686": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-8686/",
+     "seen": "Footage shows cardboard boxes moving along a motorized industrial conveyor belt system in a warehouse."
+    },
+    "pixabay_164603": {
+     "ok": false,
+     "why": [
+      "text on screen (1170, 39, 1202, 1150, 1152, 1136)"
+     ],
+     "url": "https://pixabay.com/videos/id-164603/",
+     "seen": "A person's hands are pulling a historical file folder from archive shelves."
+    },
+    "pixabay_349087": {
+     "ok": false,
+     "why": [
+      "text on screen (G)"
+     ],
+     "url": "https://pixabay.com/videos/id-349087/",
+     "seen": "Close-up shot of hands browsing through a large collection of filed records or archive items."
+    },
+    "pixabay_1310": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (63.4)"
+     ],
+     "url": "https://pixabay.com/videos/id-1310/",
+     "seen": "Rows of tall bookshelves filled with books inside a library archive."
+    },
+    "pixabay_275415": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-275415/",
+     "seen": "An aerial view of a bright yellow rapeseed field under a blue sky with scattered white clouds."
     }
    },
    "show": "museum storage drawers, specimen cabinets or archive shelves",
@@ -2435,6 +3576,37 @@
       "date_found": "2026-11-27",
       "license": "Pixabay Content License (free for commercial use, no attribution required)"
      }
+    },
+    {
+     "file": "library/broll/extinct-breeds/sheep_farm/pixabay_118590_0.mp4",
+     "in": 2.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_118590",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial view of a wide green pasture where a flock of sheep is grazing under sunlight.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_118590",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-118590/",
+      "creator_handle": "Trek_Jason",
+      "creator_name": "Trek_Jason",
+      "creator_url": "https://pixabay.com/users/Trek_Jason-18696359/",
+      "title": "field, meadow, sheep, grazing, hedge, aerial",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
     }
    ],
    "judged": {
@@ -2451,6 +3623,12 @@
      "why": [],
      "url": "https://pixabay.com/videos/id-12727/",
      "seen": "A single sheep is grazing on a green pasture."
+    },
+    "pixabay_118590": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-118590/",
+     "seen": "An aerial view of a wide green pasture where a flock of sheep is grazing under sunlight."
     }
    },
    "show": "sheep grazing on a farm or pasture",
@@ -2460,7 +3638,498 @@
    "anchors": [
     "sheep farming",
     "The government wanted sheep farming"
-   ]
+   ],
+   "status": "found"
+  },
+  "english_manor": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/english_manor/pixabay_120416_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_120416",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Frames show a dilapidated and overgrown manor house surrounded by overgrown vegetation and trees under a clear blue sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_120416",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-120416/",
+      "creator_handle": "Florian_Delee",
+      "creator_name": "Florian_Delee",
+      "creator_url": "https://pixabay.com/users/Florian_Delee-26562557/",
+      "title": "ruins, abandoned, former, urbex, dirty, urban, manor, chateau, exploration, scary, lost, vegetation, nightmare, halloween",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_348922": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-348922/",
+     "seen": "A wide aerial view of a large yellow rapeseed field during sunset with distant wind turbines."
+    },
+    "pixabay_120416": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-120416/",
+     "seen": "Frames show a dilapidated and overgrown manor house surrounded by overgrown vegetation and trees under a clear blue sky."
+    },
+    "pixabay_287388": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-287388/",
+     "seen": "An aerial nighttime view of Tower Bridge and the London skyline."
+    },
+    "pixabay_348928": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-348928/",
+     "seen": "Aerial view of a dirt path running between fields of bright yellow flowers under a twilight sky."
+    }
+   },
+   "show": "an English country manor or stately home and its grounds",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "English aristocrats",
+    "aristocrats"
+   ],
+   "status": "found"
+  },
+  "moscow": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/moscow/pixabay_291426_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_291426",
+     "gemini": {
+      "shows_subject": true,
+      "description": "These frames show Saint Basil's Cathedral illuminated at dusk in Red Square, Moscow.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_291426",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-291426/",
+      "creator_handle": "TungArt7",
+      "creator_name": "TungArt7",
+      "creator_url": "https://pixabay.com/users/TungArt7-38741244/",
+      "title": "church, temple, tourism, russia, moscow, kremlin, famous, catheter, square, landmark, architecture, religion, basil, saint, history, culture, city, building, travel, traditional, st basil, orthodox, d",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/moscow/pixabay_291425_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_291425",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up shot of the Spasskaya Tower clock faces at the Moscow Kremlin against a blue and cloudy sky.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_291425",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-291425/",
+      "creator_handle": "TungArt7",
+      "creator_name": "TungArt7",
+      "creator_url": "https://pixabay.com/users/TungArt7-38741244/",
+      "title": "spasskaya tower, building, spasskaya, russia, moscow, travel, tower, tourism, symbol, square, russian, red square, old, landmark, kremlin, history, famous, europe, culture, clock, architecture, tradit",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_138122": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-138122/",
+     "seen": "Frames showing a statue of Lenin in front of a grand pavilion in Moscow."
+    },
+    "pixabay_291430": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-291430/",
+     "seen": "An aerial drone view showing the main building of Moscow State University surrounded by greenery and the Moscow cityscape in the background."
+    },
+    "pixabay_291426": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-291426/",
+     "seen": "These frames show Saint Basil's Cathedral illuminated at dusk in Red Square, Moscow."
+    },
+    "pixabay_291425": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-291425/",
+     "seen": "Close-up shot of the Spasskaya Tower clock faces at the Moscow Kremlin against a blue and cloudy sky."
+    }
+   },
+   "show": "Moscow: the Kremlin, Red Square or Moscow river",
+   "chapters": [
+    5
+   ],
+   "anchors": [
+    "Moscow",
+    "the USSR",
+    "Soviet"
+   ],
+   "status": "found"
+  },
+  "soviet_era": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/soviet_era/pixabay_127602_0.mp4",
+     "in": 0.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_127602",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An abandoned, decaying room with old metal bed frames and peeling walls, suggesting a former Soviet-era hospital or school dorm.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_127602",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-127602/",
+      "creator_handle": "blackmarketmusic",
+      "creator_name": "blackmarketmusic",
+      "creator_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
+      "title": "chernobyl, nuclear, radiation, radioactive, zone, accident, catastrophe, disaster, abandoned, environment, exclusion, power, plant, city, chernobyl disaster, reactor, station, pollution, soviet, dange",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_127603": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "pixabay_127602": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-127602/",
+     "seen": "An abandoned, decaying room with old metal bed frames and peeling walls, suggesting a former Soviet-era hospital or school dorm."
+    },
+    "pixabay_136237": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-136237/",
+     "seen": "An aerial shot of a large modern roundabout with a decorative monument in the center, surrounded by hills and power lines."
+    },
+    "pixabay_35423": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-35423/",
+     "seen": "Frames show Mayan ruins and ancient stone pyramids surrounded by lush jungle with tourists visiting the site."
+    }
+   },
+   "show": "Soviet-era monuments or architecture",
+   "chapters": [
+    5
+   ],
+   "anchors": [
+    "the army's Red Star Kennels",
+    "Soviet",
+    "After World War Two"
+   ],
+   "status": "found"
+  },
+  "icy_water": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/icy_water/pixabay_336334_0.mp4",
+     "in": 2.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_336334",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A cold river flows past snow-covered banks and a large chunk of cracked ice in the foreground.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_336334",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-336334/",
+      "creator_handle": "loswin23",
+      "creator_name": "loswin23",
+      "creator_url": "https://pixabay.com/users/loswin23-15879800/",
+      "title": "nature, winter, river, forest, trees, landscape, snow, snowfall, ice, flowing, sky, season, cold, climate, outdoors, water, sunny, scene, scenery, horizontal, icy, snowy, bank",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/icy_water/pixabay_336334_1.mp4",
+     "in": 9.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_336334",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A cold river flows past snow-covered banks and a large chunk of cracked ice in the foreground.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_336334",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-336334/",
+      "creator_handle": "loswin23",
+      "creator_name": "loswin23",
+      "creator_url": "https://pixabay.com/users/loswin23-15879800/",
+      "title": "nature, winter, river, forest, trees, landscape, snow, snowfall, ice, flowing, sky, season, cold, climate, outdoors, water, sunny, scene, scenery, horizontal, icy, snowy, bank",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/icy_water/pixabay_318253_0.mp4",
+     "in": 2.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_318253",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A flowing cold river winding through a snow-dusted woodland forest landscape.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_318253",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-318253/",
+      "creator_handle": "Walton592",
+      "creator_name": "Walton592",
+      "creator_url": "https://pixabay.com/users/Walton592-30257187/",
+      "title": "river, nature, landscape, bridge, water, beutiful, beuty, life, snowy, christmas, tree, frozen, frost, icy, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/extinct-breeds/icy_water/pixabay_318253_1.mp4",
+     "in": 9.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_318253",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A flowing cold river winding through a snow-dusted woodland forest landscape.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_318253",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-318253/",
+      "creator_handle": "Walton592",
+      "creator_name": "Walton592",
+      "creator_url": "https://pixabay.com/users/Walton592-30257187/",
+      "title": "river, nature, landscape, bridge, water, beutiful, beuty, life, snowy, christmas, tree, frozen, frost, icy, forest",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_336334": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-336334/",
+     "seen": "A cold river flows past snow-covered banks and a large chunk of cracked ice in the foreground."
+    },
+    "pixabay_318253": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-318253/",
+     "seen": "A flowing cold river winding through a snow-dusted woodland forest landscape."
+    }
+   },
+   "show": "icy water: a cold river or sea with floating ice",
+   "chapters": [
+    0,
+    5
+   ],
+   "anchors": [
+    "icy water",
+    "swim through icy water",
+    "drowning people",
+    "rescue"
+   ],
+   "status": "found"
+  },
+  "old_documents": {
+   "clips": [
+    {
+     "file": "library/broll/extinct-breeds/old_documents/pixabay_113483_0.mp4",
+     "in": 1.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_113483",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up of old leather-bound books lined up on a shelf, with a hand reaching out to touch one.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": false,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_113483",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-113483/",
+      "creator_handle": "AttilaPergel",
+      "creator_name": "AttilaPergel",
+      "creator_url": "https://pixabay.com/users/AttilaPergel-17025299/",
+      "title": "antique, dictionary, dictionary page, document, encyclopedia, hand, information, inspiration, intelligence, macro, old, page, printed, reading, texture, vintage",
+      "date_found": "2026-11-27",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_113483": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-113483/",
+     "seen": "Close-up of old leather-bound books lined up on a shelf, with a hand reaching out to touch one."
+    },
+    "pixabay_20466": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-20466/",
+     "seen": "These frames show a rusted chain-link fence in front of an old, dirty window."
+    },
+    "pixabay_135320": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "not real footage"
+     ],
+     "url": "https://pixabay.com/videos/id-135320/",
+     "seen": "These frames show a 3D animated or rendered close-up portrait of an elderly man outdoors at night against a city backdrop."
+    },
+    "pixabay_30334": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-30334/",
+     "seen": "Aerial stock footage showing a desert landscape with a dirt road running alongside a vast field."
+    }
+   },
+   "show": "old paper documents or files in an archive, no readable words",
+   "chapters": [
+    5
+   ],
+   "anchors": [
+    "army file",
+    "sourcing",
+    "references",
+    "one breed writer"
+   ],
+   "status": "found"
   }
  }
 }

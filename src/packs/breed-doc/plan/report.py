@@ -79,13 +79,17 @@ def main() -> int:
         srcs = []
         if v["component"] == "archive_photo":
             srcs.append(v["image"]["src"])
+        if v["component"] == "compare_diagram":
+            srcs += [v["left"]["image"]["src"], v["right"]["image"]["src"]]
         for key in ("breed", "media"):
             m = v.get(key, {}) if isinstance(v.get(key), dict) else {}
             m = m.get("media", m) if key == "breed" else m
             if isinstance(m, dict) and m.get("kind") == "photo":
                 srcs.append(m["still"]["src"])
         for s in srcs:
-            used.setdefault(Path(s).name, []).append(fmt(t))
+            n = Path(s).name.replace("_x2.jpg", ".jpg")  # detail shots use the 2x copy of the same image
+            if not used.get(n) or used[n][-1] != fmt(t):
+                used.setdefault(n, []).append(fmt(t))
         t += b["durationInFrames"]
     for k, it in picks.items():
         for im in it.get("images", []):
@@ -96,8 +100,8 @@ def main() -> int:
             g = im.get("gemini", {})
             L.append(f"- **{it['cue']}** ({k}): \"{s['title']}\", {s['source'].replace('_', ' ')}, creator: {s.get('creator') or 'not stated'}, "
                      f"licence: {s.get('license') or 'not stated'}. {s['page']}")
-            L.append(f"  - Gemini: {g.get('depicts', '')} (match {g.get('confidence', 0):.2f}). On screen at {', '.join(used[name][:8])}.")
-    L += ["", "### Clips of living breeds", ""]
+            L.append(f"  - Gemini: {g.get('depicts', '')} (match {g.get('confidence', 0):.2f}). On screen at {', '.join(used[name][:10])}{' ...' if len(used[name]) > 10 else ''}.")
+    L += ["", "### Clips (living breeds, and location and object B-roll)", ""]
     for sid, s in (jud.get("clipSources") or {}).items():
         L.append(f"- {s.get('creator_name') or s.get('creator_handle')} ({s['platform']}), licence: {s.get('license') or 'none stated'}: {s['url']}")
 

@@ -8,6 +8,9 @@
 | Vignette | none (drawn in code, `src/packs/breed-doc/components/shared/finish.tsx`) | own work | CC0 1.0 |
 | Light leaks (chapter transitions only) | none (drawn in code, same file) | own work | CC0 1.0 |
 | Colour grade | none (CSS filters and blend layers, `shared/media.tsx`) | own work | CC0 1.0 |
+| Dust and hairs (every frame, faint) | none (drawn in code, `src/packs/breed-doc/components/inserts/Inserts.tsx`) | own work | CC0 1.0 |
+| Film burn (chapter changes only) | none (drawn in code, same file) | own work | CC0 1.0 |
+| Smoke and fire flicker on engravings | none (drawn in code, `components/archive_photo/Shot.tsx`; fire masks made by SAM2 from the archive image itself) | own work | CC0 1.0 |
 | Motion blur | none (SVG Gaussian blur, `shared/motion.tsx`) | own work | CC0 1.0 |
 
 No third-party overlay files are used. Any overlay added later must be free-licensed

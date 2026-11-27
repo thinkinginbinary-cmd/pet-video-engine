@@ -282,6 +282,8 @@ def main() -> int:
             break
         rec = picks["items"].setdefault(item["id"], {"clips": [], "judged": {}})
         rec.update({"show": item["show"], "chapters": item["chapters"], "anchors": item["anchors"]})
+        blocked = set(manifest.get("blocked") or {})
+        rec["clips"] = [c for c in rec["clips"] if c["sourceId"] not in blocked]
         have = len({c["sourceId"] for c in rec["clips"] if (ROOT / c["file"]).exists()})
         log(f"== {item['id']}: {item['show']} ({have} of {a.want})")
         if have >= a.want:
@@ -301,6 +303,9 @@ def main() -> int:
                 time.sleep(1.0)
             if len(cands) >= 12:
                 break
+        # only candidates whose own title or tags name the subject (search engines pad results with anything)
+        keys = {w for q in item["queries"] for w in q.lower().split() if len(w) >= 4} | set(item.get("keywords", []))
+        cands = [c for c in cands if any(k in c["title"].lower() for k in keys)]
         # alternate the two sources so neither dominates; shorter clips first (smaller downloads)
         px = sorted([c for c in cands if c["platform"] == "pixabay"], key=lambda c: c["duration"] or 99)
         cv = [c for c in cands if c["platform"] == "coverr"]
@@ -309,7 +314,7 @@ def main() -> int:
         for c in order:
             if have >= a.want or tries >= a.max_tries or time.time() > end:
                 break
-            if c["id"] in rec["judged"] or c["id"] in seen_global:
+            if c["id"] in rec["judged"] or c["id"] in seen_global or c["id"] in blocked:
                 continue
             why = never.check(url=c["url"], handle=c["creator"], creator_name=c["creator"])
             if why:

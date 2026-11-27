@@ -125,6 +125,8 @@ class Sequencer:
         self.regions = json.loads((planner.pdir / "regions.json").read_text(encoding="utf-8")) if (planner.pdir / "regions.json").exists() else {}
         bp = planner.pdir / "broll.picks.json"
         self.broll = json.loads(bp.read_text(encoding="utf-8"))["items"] if bp.exists() else {}
+        bm = planner.pdir / "broll.json"
+        self.blocked = set((json.loads(bm.read_text(encoding="utf-8")).get("blocked") or {}) if bm.exists() else {}) - {"_about"}
         self.stills: dict[str, Still] = {}
         # per chapter: image file -> list of runs (each a list of views); b-roll files used
         self.runs: dict[int, dict[str, list[list]]] = {}
@@ -137,6 +139,7 @@ class Sequencer:
         self.reserved: dict[int, set[str]] = {}  # chapter -> archive items a cue or mention will need
         self.notes: list[str] = []
         self.last_broll: str | None = None
+        self.prev_was_broll = False
 
     # ------------------------------------------------------------ material
     def still(self, item: str, idx: int) -> Still | None:
@@ -231,7 +234,7 @@ class Sequencer:
         return out
 
     def broll_clips(self, bid: str) -> list[dict]:
-        return [c for c in (self.broll.get(bid) or {}).get("clips", []) if (self.root / c["file"]).exists()]
+        return [c for c in (self.broll.get(bid) or {}).get("clips", []) if (self.root / c["file"]).exists() and c["sourceId"] not in self.blocked]
 
     # ------------------------------------------------------------ visuals
     def archive_visual(self, s: Still, camera: dict, annotations=None, rack=None) -> dict:
@@ -400,7 +403,7 @@ class Sequencer:
                         run = {"still": st, "views": []}
                     run["views"].append(vf)
                     self._add_view(ci, st, vf)
-            elif kind == "broll":
+            elif kind == "broll" and not (self.prev_was_broll and self.last_broll == s["e"]["broll"]):
                 e = s["e"]
                 vis = self.broll_visual(e["broll"], ci, n, k_broll)
                 if vis:
@@ -436,6 +439,7 @@ class Sequencer:
             if vis is None:
                 vis, note, run, k_broll = self.free_shot(ci, n, fa, stills, run, k_broll, why)
             out.append((vis, n, note, slow))
+            self.prev_was_broll = vis.get("component") == "broll"
             shown.append((fa, fb, run["still"] if (run and vis.get("component") == "archive_photo") else None))
         # a label spoken while a shot of that image is up, with the region in view: the ring draws on that shot
         for x in evs:
@@ -561,6 +565,35 @@ class Sequencer:
                     sent, s0 = [], None
         return None
 
+    def spoken(self, ci: int, t0: float, t1: float, max_words: int = 12) -> str | None:
+        """The script words spoken during [t0, t1), exactly as written (at most max_words, from the first)."""
+        out = []
+        for ln in self.pl.lines:
+            if ln["chapter"] != ci:
+                continue
+            for w, st in zip(ln["text"].split(), ln["wordStarts"]):
+                if t0 - 0.1 <= st < t1 - 0.3:
+                    out.append(w)
+        if len(out) < 2:
+            return None
+        # start after a clause break in the first few words, and end on one, where the words allow
+        for i in range(min(4, len(out) - 4)):
+            if re.search(r"[,.;:?!]\*?$", out[i]):
+                out = out[i + 1:]
+                break
+        out = out[:max_words]
+        ends = [i for i, w in enumerate(out) if re.search(r"[,.;:?!]\*?$", w) and i >= 3]
+        if ends:
+            out = out[:ends[-1] + 1]
+        if len(out) < 4:
+            return None
+        text = " ".join(out).replace("*", "").rstrip(",;:")
+        if out[0][:1].islower():
+            text = "…" + text  # starts mid-sentence
+        if not re.search(r"[.?!]\*?$", out[-1]):
+            text = text + "…"  # the sentence goes on into the next shot
+        return None if re.search(r"\d", text) else text
+
     def free_shot(self, ci, n, fa, stills, run, k_broll, why):
         t = fa / FPS
         # continue an archive run (wide -> details), at most 3 shots per run
@@ -599,17 +632,20 @@ class Sequencer:
                     return self.archive_visual(st, cam), f"{st.item}: wide ({why[:50]})", run, k_broll
             else:
                 bids = [bid for bid, it in self.broll.items() if ci in it.get("chapters", [])]
+                # the item whose words are spoken nearest to now goes first (B-roll follows the narration)
+                def near(b):
+                    ts = [e["t"] for e in self.anchor_events.get(ci, []) if e["broll"] == b]
+                    return min([abs(x - t) for x in ts] or [999.0])
                 bids.sort(key=lambda b: (sum(1 for c in self.broll_clips(b) if c["file"] in self.broll_used.get(ci, set())),
-                                         sum(self.broll_used_all.get(c["file"], 0) for c in self.broll_clips(b))))
-                if self.last_broll in bids and len(bids) > 1:
-                    bids.remove(self.last_broll)
-                    bids.append(self.last_broll)
+                                         round(near(b) / 10), sum(self.broll_used_all.get(c["file"], 0) for c in self.broll_clips(b))))
+                if self.last_broll in bids and self.prev_was_broll:
+                    bids.remove(self.last_broll)  # never the same subject twice in a row (two segments read as one long shot)
                 for bid in bids:
                     vis = self.broll_visual(bid, ci, n, k_broll)
                     if vis:
                         return vis, f"B-roll {bid} ({why[:50]})", None, k_broll + 1
         # nothing left: the spoken clause on a type plate (script words)
-        text, _ = self.pl.clause_at(ci, t)
+        text = self.spoken(ci, t, t + n / FPS) or self.pl.clause_at(ci, t)[0]
         b = self.pl.cfg["breeds"].get(self.pl.cfg["chapterBreed"][ci], {})
         if re.search(r"\d", text):
             text = b.get("name") or text  # a number on screen needs a source note: the breed's name instead
