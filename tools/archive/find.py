@@ -283,14 +283,26 @@ def main() -> int:
         good = [x for x in checked if x["ok"]]
         # open licence first, then confidence, then size
         good.sort(key=lambda x: ((x["cand"]["source"] in OPEN), x["ans"]["confidence"], (x["cand"].get("width") or 0)), reverse=True)
+        # A re-run keeps every earlier image whose file is still there and whose Gemini answer passes today's rule.
         images = []
+        for old in (picks["items"].get(item["id"]) or {}).get("images", []):
+            g = old.get("gemini") or {}
+            still_ok = (g.get("matches") and g.get("confidence", 0) >= 0.7 and not g.get("ai_generated") and not g.get("watermark_or_logo")
+                        and not g.get("distressing") and g.get("image_kind") != "screenshot_or_webpage"
+                        and (item.get("allowText") or not (g.get("readable_text") or "").strip()))
+            if still_ok and (ROOT / old["file"]).exists():
+                images.append(old)
+        if images:
+            print(f"   kept {len(images)} earlier image(s)")
         want = 2 if item["kind"] == "cue" else 6
         for x in good:
             if len(images) >= want:
                 break
             if any(same(x["dhash"], t) for t in taken_by_others(item["id"]) + [i["dhash"] for i in images]):
                 continue
-            got = download_full(x["cand"], LIB / a.project / item["id"], f"{item['id']}_{len(images)}")
+            used_names = {Path(i["file"]).stem for i in images}
+            stem = next(f"{item['id']}_{n}" for n in range(100) if f"{item['id']}_{n}" not in used_names)
+            got = download_full(x["cand"], LIB / a.project / item["id"], stem)
             if not got:
                 print(f"   (could not download {x['cand']['title'][:50]}; trying the next checked image)")
                 continue

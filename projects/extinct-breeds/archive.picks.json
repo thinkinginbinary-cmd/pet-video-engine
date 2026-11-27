@@ -772,9 +772,199 @@
      },
      "depth_ok": true,
      "near_fraction": 0.362
+    },
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_1.jpg",
+     "width": 1118,
+     "height": 908,
+     "downloaded_from": "https://grantkeddie.com/wp-content/uploads/2024/02/word-image-3270-21.jpeg",
+     "dhash": 2540935317353215941,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old black and white photograph of a Tahltan bear dog on a leash.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.5,
+      "subject_y": 0.48,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Indigenous “Bear Dogs” of Northwestern Canada – Grant Keddie",
+      "page": "https://grantkeddie.com/2024/02/indigenous-bear-dogs-of-northwestern-canada/",
+      "creator": "Grant Keddie",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_1_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.598
+    },
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_2.jpg",
+     "width": 1000,
+     "height": 792,
+     "downloaded_from": "https://grantkeddie.com/wp-content/uploads/2024/02/word-image-3270-9.jpeg",
+     "dhash": 17790176405261608518,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old black and white photograph of a Tahltan bear dog standing outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Indigenous “Bear Dogs” of Northwestern Canada – Grant Keddie",
+      "page": "https://grantkeddie.com/2024/02/indigenous-bear-dogs-of-northwestern-canada/",
+      "creator": "Grant Keddie",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_2_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.353
+    },
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_3.jpg",
+     "width": 612,
+     "height": 328,
+     "downloaded_from": "https://grantkeddie.com/wp-content/uploads/2024/02/word-image-3270-20.jpeg",
+     "dhash": 10331073223889408991,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old photograph showing two views of a Tahltan bear dog.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.51,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Indigenous “Bear Dogs” of Northwestern Canada – Grant Keddie",
+      "page": "https://grantkeddie.com/2024/02/indigenous-bear-dogs-of-northwestern-canada/",
+      "creator": "Grant Keddie",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_3_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.503
+    },
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_4.jpg",
+     "width": 450,
+     "height": 622,
+     "downloaded_from": "https://i.pinimg.com/474x/12/61/42/12614240a2cdb9088d7a7f86b7e78712.jpg",
+     "dhash": 1160034963345314591,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old photograph of a man posing with two Tahltan bear dogs.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Tahltan Bear Dog (Extinct) Dog Breed Information",
+      "page": "https://www.pinterest.com/pin/tahltan-bear-dog-extinct-dog-breed-information--776237685761600599/",
+      "creator": "Pinterest",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_4_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.633
+    },
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_5.jpg",
+     "width": 386,
+     "height": 314,
+     "downloaded_from": "https://grantkeddie.com/wp-content/uploads/2024/02/word-image-3270-13.jpeg",
+     "dhash": 6944670847309441638,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old black and white photograph of a Tahltan bear dog standing outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.53,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Indigenous “Bear Dogs” of Northwestern Canada – Grant Keddie",
+      "page": "https://grantkeddie.com/2024/02/indigenous-bear-dogs-of-northwestern-canada/",
+      "creator": "Grant Keddie",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_5_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.531
     }
    ],
-   "checked": 14,
+   "checked": 28,
    "closest_rejected": null
   },
   "sjwd_extra": {
