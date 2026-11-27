@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import io
 import json
 import re
@@ -79,7 +80,9 @@ def prompt(item: dict) -> str:
     )
 
 
-PAUSED: dict[str, int] = {}  # host -> rate-limit failures in a row; at 3 the host is paused for this run
+PAUSED: dict[str, int] = {}  # host -> rate-limit failures; one URL refused after both waits pauses the host for this run
+UPLOAD_GAP = float(os.environ.get("WIKIMEDIA_GAP_SECONDS") or 4.0)  # seconds between upload.wikimedia.org requests
+PAUSE_AFTER = 1  # time budget (owner rule 2026-11-27): stop asking a refusing host early, use other sources
 
 
 def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
@@ -87,12 +90,12 @@ def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
     only response to a limit (CLAUDE.md). A host that keeps refusing is paused for the rest of the run and its
     files are skipped (the next checked candidate from another source is used)."""
     host = url.split("/")[2]
-    if PAUSED.get(host, 0) >= 3:
+    if PAUSED.get(host, 0) >= PAUSE_AFTER:
         return None
     waits = [60, 180]
     for attempt in range(len(waits) + 1):
         if "wikimedia.org" in host:
-            gap = S._last.get("upload", 0) + 4.0 - time.time()
+            gap = S._last.get("upload", 0) + UPLOAD_GAP - time.time()
             if gap > 0:
                 time.sleep(gap)
             S._last["upload"] = time.time()
@@ -101,7 +104,6 @@ def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
         except requests.RequestException:
             r = None
         if r is not None and r.status_code not in (429, 503):
-            PAUSED[host] = 0
             return r
         if attempt < len(waits):
             ra = r.headers.get("Retry-After") if r is not None else None
@@ -109,7 +111,7 @@ def polite_get(url: str, timeout: int = 60) -> requests.Response | None:
             print(f"      (rate limited by {host}, waiting {w} s)", flush=True)
             time.sleep(w)
     PAUSED[host] = PAUSED.get(host, 0) + 1
-    if PAUSED[host] >= 3:
+    if PAUSED[host] >= PAUSE_AFTER:
         print(f"      {host} keeps refusing (rate limit): paused for the rest of this run", flush=True)
     return None
 
@@ -175,6 +177,7 @@ def download_full(c: dict, dest_dir: Path, stem: str) -> dict | None:
     else:
         r = polite_get(url, 120)
         if r is None or r.status_code != 200:
+            print(f"      download refused: {url.split('/')[2]} -> {'paused or no answer' if r is None else 'HTTP ' + str(r.status_code)}", flush=True)
             return None
         content = r.content
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +185,8 @@ def download_full(c: dict, dest_dir: Path, stem: str) -> dict | None:
     try:
         im = Image.open(io.BytesIO(content))
         im.load()
-    except Exception:
+    except Exception as e:
+        print(f"      not an image file: {url.split('/')[2]} ({content[:40]!r}, {type(e).__name__})", flush=True)
         return None
     im = im.convert("RGB")
     if max(im.size) > 3000:

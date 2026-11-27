@@ -34,7 +34,7 @@ NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 def toks(s: str) -> list[str]:
     s = s.lower().replace("’", "'").replace("‘", "'")
-    return [t.strip("'") for t in re.findall(r"[a-z0-9.'~%-]+", s) for t in re.split(r"[-~%]", t) if t.strip("'.")]
+    return [t.strip("'.") for t in re.findall(r"[a-z0-9.'~%-]+", s) for t in re.split(r"[-~%]", t) if t.strip("'.")]
 
 
 def on_screen(v, path="") -> list[tuple[str, str]]:

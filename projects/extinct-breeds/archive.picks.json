@@ -4,27 +4,97 @@
    "kind": "cue",
    "cue": "Whiskey taxidermy turnspit, Abergavenny Museum display case",
    "breed": "turnspit dog",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/whiskey_case/whiskey_case_0.jpg",
+     "width": 1288,
+     "height": 768,
+     "downloaded_from": "https://i.redd.it/hz0goto4syz81.png",
+     "dhash": 7237452537567142499,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A taxidermied small dog inside a display case with a blue background and artificial flowers.",
+      "image_kind": "museum_object_photo",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.5,
+      "subject_y": 0.57,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Whiskey\" is the last surviving taxidermied specimen of the extinct turnspit  dog, a small cooking canine that was bred to run in a wheel that turned a  roasting spit in cavernous kitchen",
+      "page": "https://www.reddit.com/r/interestingasfuck/comments/uregls/whiskey_is_the_last_surviving_taxidermied/",
+      "creator": "Reddit",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Whiskey turnspit dog Abergavenny Museum"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/whiskey_case/whiskey_case_0_far.jpg",
+      "near": "library/archive/extinct-breeds/whiskey_case/whiskey_case_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.506
+    }
+   ],
    "checked": 10,
-   "closest_rejected": {
-    "title": "Whiskey\" is the last surviving taxidermied specimen of the extinct turnspit  dog, a small cooking canine that was bred to run in a wheel that turned a  roasting spit in cavernous kitchen",
-    "page": "https://www.reddit.com/r/interestingasfuck/comments/uregls/whiskey_is_the_last_surviving_taxidermied/",
-    "depicts": "A taxidermied small dog inside a display case with a blue background and artificial flowers."
-   }
+   "closest_rejected": null
   },
   "wheel_engraving_1800": {
    "kind": "cue",
    "cue": "dog wheel engraving, \"Remarks on a Tour to North and South Wales\" 1800",
    "breed": "turnspit dog",
-   "status": "missing",
-   "images": [],
-   "checked": 8,
-   "closest_rejected": {
-    "title": "Langollen, from Remarks on a Tour to North and South Wales, in the year 1797 MET DP884257.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Langollen,_from_Remarks_on_a_Tour_to_North_and_South_Wales,_in_the_year_1797_MET_DP884257.jpg",
-    "depicts": "An engraving of a landscape scene in Llangollen featuring a bridge, river, and cattle."
-   }
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0.jpg",
+     "width": 1157,
+     "height": 762,
+     "downloaded_from": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Turnspit_Dog_Working.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+     "dhash": 1954371917742689629,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old engraving of a kitchen interior showing a turnspit dog running inside a wall-mounted wheel.",
+      "image_kind": "engraving_or_print",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.41,
+      "subject_y": 0.22,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Turnspit Dog Working.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Turnspit_Dog_Working.jpg",
+      "creator": "Henry Wigstead",
+      "date": "1799",
+      "license": "Public domain",
+      "license_url": "",
+      "query": "incategory:Turnspit_dog"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_far.jpg",
+      "near": "library/archive/extinct-breeds/wheel_engraving_1800/wheel_engraving_1800_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.399
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
   },
   "wheel_newcastle_1869": {
    "kind": "cue",
@@ -32,11 +102,718 @@
    "breed": "turnspit dog",
    "status": "missing",
    "images": [],
-   "checked": 8,
+   "checked": 10,
    "closest_rejected": {
-    "title": "19th century turnspits.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:19th_century_turnspits.jpg",
-    "depicts": "A modern photograph of two antique metal roasting jacks or clockwork spit mechanisms on a floor."
+    "title": "Turnspit Dog Working.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Turnspit_Dog_Working.jpg",
+    "depicts": "A 19th-century engraving showing a turnspit dog inside a wheel in an inn kitchen."
+   }
+  },
+  "clock_jack": {
+   "kind": "cue",
+   "cue": "18th-century clock jack / roasting jack mechanism",
+   "breed": null,
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/clock_jack/clock_jack_0.jpg",
+     "width": 768,
+     "height": 1024,
+     "downloaded_from": "https://a.1stdibscdn.com/18th-century-french-weight-driven-roasting-spit-jack-for-sale-picture-4/f_9737/f_354827021690794826030/P1125268_master.jpg?width=768",
+     "dhash": 10413667603965830160,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An antique clockwork roasting jack mechanism with rope and a heavy drive weight.",
+      "image_kind": "museum_object_photo",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "18th Century French Weight-Driven Roasting Spit Jack at 1stDibs | clockwork roasting  jack for sale, french coils, clockwork rotisserie",
+      "page": "https://www.1stdibs.com/furniture/building-garden/fireplace-tools-chimney-pots/18th-century-french-weight-driven-roasting-spit-jack/id-f_35482702/",
+      "creator": "1stDibs",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "18th century clock jack roasting spit mechanism museum"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/clock_jack/clock_jack_0_far.jpg",
+      "near": "library/archive/extinct-breeds/clock_jack/clock_jack_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.225
+    },
+    {
+     "file": "library/archive/extinct-breeds/clock_jack/clock_jack_1.jpg",
+     "width": 430,
+     "height": 696,
+     "downloaded_from": "https://i.pinimg.com/originals/c0/0f/60/c00f60b0c89b590bd8968041ec23b2c0.jpg",
+     "dhash": 11007948845723787195,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.99,
+      "depicts": "An antique mechanical smoke jack or roasting jack mechanism with gears and weights mounted on a wall.",
+      "image_kind": "museum_object_photo",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "20 Antique Clockwork Spit Jack ideas | 18th century pulley system, vintage roasting  jack, historical pulley mechanism",
+      "page": "https://www.pinterest.com/stuckey936/antique-clockwork-spit-jack/",
+      "creator": "Pinterest",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "18th century clock jack roasting spit mechanism museum"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/clock_jack/clock_jack_1_far.jpg",
+      "near": "library/archive/extinct-breeds/clock_jack/clock_jack_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.547
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
+  },
+  "salish_blanket": {
+   "kind": "cue",
+   "cue": "Coast Salish classic-style blanket with dog wool, Smithsonian",
+   "breed": null,
+   "status": "missing",
+   "images": [],
+   "checked": 10,
+   "closest_rejected": {
+    "title": "Red Horn in Biological Laboratory at Flathead Lake 1899-1920.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Horn_in_Biological_Laboratory_at_Flathead_Lake_1899-1920.jpg",
+    "depicts": "An elderly person sitting at a desk in a log cabin interior, with handwritten text in the lower margin."
+   }
+  },
+  "kane_weaving": {
+   "kind": "cue",
+   "cue": "Paul Kane painting, Coast Salish woman weaving with woolly dog, 1840s",
+   "breed": "salish woolly dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/kane_weaving/kane_weaving_0.jpg",
+     "width": 1468,
+     "height": 756,
+     "downloaded_from": "http://salishblanketco.com/cdn/shop/articles/Woolly_Dog_Image_ROM.png?v=1791502465",
+     "dhash": 4485073020292302336,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A painting by Paul Kane depicting a Coast Salish woman weaving at a loom with a woolly dog nearby.",
+      "image_kind": "painting",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Salish Woolly Dog – Salish Blanket Co.",
+      "page": "https://salishblanketco.com/blogs/news/salish-woolly-dog?srsltid=AYCX9vLVKKuuVpfHiPKcS5XAFTkdjqlMRKAHh0OdiDeCelXrVR87N2gE",
+      "creator": "Salish Blanket Co.",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Paul Kane A Woman Weaving a Blanket painting woolly dog"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/kane_weaving/kane_weaving_0_far.jpg",
+      "near": "library/archive/extinct-breeds/kane_weaving/kane_weaving_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.202
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
+  },
+  "mutton_pelt": {
+   "kind": "cue",
+   "cue": "Mutton's pelt with handwritten tag, Smithsonian collection",
+   "breed": "salish woolly dog",
+   "status": "missing",
+   "images": [],
+   "checked": 10,
+   "closest_rejected": {
+    "title": "Researchers, Coast Salish People Analyze 160-Year-Old Indigenous Dog Pelt  in the Smithsonian's Collection | Smithsonian Institution",
+    "page": "https://www.si.edu/newsdesk/releases/researchers-coast-salish-people-analyze-160-year-old-indigenous-dog-pelt",
+    "depicts": "An illustration of several dogs and wolves against a textured background."
+   }
+  },
+  "mutton_reconstruction": {
+   "kind": "cue",
+   "cue": "Smithsonian forensic reconstruction of Mutton",
+   "breed": "salish woolly dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/mutton_reconstruction/mutton_reconstruction_0.jpg",
+     "width": 1200,
+     "height": 630,
+     "downloaded_from": "https://www.ancient-origins.net/sites/default/files/field/image/woolly-dog.jpg",
+     "dhash": 11795656086607275618,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A Smithsonian forensic reconstruction showing a lifelike model of a small white long-haired woolly dog next to its preserved hide.",
+      "image_kind": "museum_object_photo",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.28,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Mutton's Legacy: The Last Woolly Dogs of the Americas | Ancient Origins",
+      "page": "https://www.ancient-origins.net/news-general/woolly-dog-0020068",
+      "creator": "Ancient Origins",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Mutton woolly dog reconstruction illustration Smithsonian"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/mutton_reconstruction/mutton_reconstruction_0_far.jpg",
+      "near": "library/archive/extinct-breeds/mutton_reconstruction/mutton_reconstruction_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.616
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
+  },
+  "tahltan_man": {
+   "kind": "cue",
+   "cue": "Tahltan man with bear dog, early 1900s photo",
+   "breed": "tahltan bear dog",
+   "status": "missing",
+   "images": [],
+   "checked": 10,
+   "closest_rejected": {
+    "title": "Robe with Frog design made by Dempsey Bob for and danced by Ernest Smeltzer. Button Blanket, circa 2000. Tahltan and Tlingit. Totem Heritage Center, Ketchikan, Alaska.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Robe_with_Frog_design_made_by_Dempsey_Bob_for_and_danced_by_Ernest_Smeltzer._Button_Blanket,_circa_2000._Tahltan_and_Tlingit._Totem_Heritage_Center,_Ketchikan,_Alaska.jpg",
+    "depicts": "A museum display showing a green and red indigenous cloak featuring animal motifs."
+   }
+  },
+  "nell_1856": {
+   "kind": "cue",
+   "cue": "\"Nell,\" St. John's water dog photograph, c.1856",
+   "breed": "st. john's water dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/nell_1856/nell_1856_0.jpg",
+     "width": 447,
+     "height": 367,
+     "downloaded_from": "https://retrieverman.wordpress.com/files/2008/12/nell.jpg?w=640",
+     "dhash": 7991397421303722489,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An early photograph of the St. John's water dog named Nell lying on the ground.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.52,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Nell the St. John's water dog – Natural History",
+      "page": "https://retrieverman.wordpress.com/2008/12/19/nell-the-st-johns-water-dog/",
+      "creator": "Natural History - WordPress.com",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Nell St John's water dog 1856 Earl of Home photograph"
+     },
+     "found": "2026-11-26",
+     "layers": false,
+     "depth_ok": false
+    },
+    {
+     "file": "library/archive/extinct-breeds/nell_1856/nell_1856_1.jpg",
+     "width": 382,
+     "height": 270,
+     "downloaded_from": "https://retrieverman.wordpress.com/files/2009/05/last-st-johns-water-dogs.jpg?w=640",
+     "dhash": 2394811350121716856,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An old photograph of two St. John's water dogs, featuring the famous dog Nell standing in the foreground.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.42,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Farley Mowat's St. John's Water Dog – Natural History",
+      "page": "https://retrieverman.wordpress.com/2009/05/26/farley-mowats-st-johns-water-dog/",
+      "creator": "Natural History - WordPress.com",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Nell St. John's water dog 1856 photograph"
+     },
+     "found": "2026-11-26",
+     "layers": false,
+     "depth_ok": false
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
+  },
+  "la_poile_1971": {
+   "kind": "cue",
+   "cue": "outport fisherman with young St. John's water dog, La Poile, Newfoundland, 1971",
+   "breed": "st. john's water dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/la_poile_1971/la_poile_1971_0.jpg",
+     "width": 500,
+     "height": 336,
+     "downloaded_from": "http://farm4.static.flickr.com/3385/3515964338_508d643d4a.jpg",
+     "dhash": 8393641788023898640,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A photograph of a fisherman crouching next to a black St. John's water dog with a white chest patch outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "St. John's water dog, Grand Bruit, Newfoundland, late 1970's – Natural  History",
+      "page": "https://retrieverman.wordpress.com/2011/08/27/st-johns-water-dog-grand-bruit-newfoundland-late-1970s/",
+      "creator": "Natural History - WordPress.com",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "St. John's water dog La Poile Newfoundland 1971 photo"
+     },
+     "found": "2026-11-27",
+     "layers": false,
+     "depth_ok": false
+    }
+   ],
+   "checked": 10,
+   "closest_rejected": null
+  },
+  "red_star": {
+   "kind": "cue",
+   "cue": "Soviet Red Star Kennel, post-war military working dogs",
+   "breed": null,
+   "status": "missing",
+   "images": [],
+   "checked": 10,
+   "closest_rejected": {
+    "title": "Soviet women enjoy Pepsi and hot dogs with a sailor and the captain of the Aegis guided missile cruiser USS THOMAS S. GATES (CG 51). GATES and the guided missile frigate USS KAUFFMA - DPLA - 96aeefa955cfe90dedee65fabc63c2b9.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Soviet_women_enjoy_Pepsi_and_hot_dogs_with_a_sailor_and_the_captain_of_the_Aegis_guided_missile_cruiser_USS_THOMAS_S._GATES_(CG_51)._GATES_and_the_guided_missile_frigate_USS_KAUFFMA_-_DPLA_-_96aeefa955cfe90dedee65fabc63c2b9.jpeg",
+    "depicts": "A US Navy officer and personnel interacting with civilians while handing out Pepsi cans on a ship."
+   }
+  },
+  "turnspit_extra": {
+   "kind": "extra",
+   "cue": "more turnspit dog archive images",
+   "breed": "turnspit dog",
+   "status": "missing",
+   "images": [],
+   "checked": 14,
+   "closest_rejected": {
+    "title": "Turnspit Dog Working.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Turnspit_Dog_Working.jpg",
+    "depicts": "An old engraving showing a turnspit dog inside a wheel in a kitchen next to a fireplace."
+   }
+  },
+  "kitchen_spit": {
+   "kind": "extra",
+   "cue": "a big old kitchen roasting meat on a spit in front of an open fire",
+   "breed": null,
+   "status": "missing",
+   "images": [],
+   "checked": 14,
+   "closest_rejected": {
+    "title": "The cub's frolic at Holland-House or The pig basted LCCN2006685182.tif",
+    "page": "https://commons.wikimedia.org/wiki/File:The_cub's_frolic_at_Holland-House_or_The_pig_basted_LCCN2006685182.tif",
+    "depicts": "An old satirical engraving showing a kitchen interior with a pig roasting on a spit before an open fire."
+   }
+  },
+  "salish_extra": {
+   "kind": "extra",
+   "cue": "more Coast Salish woolly dog archive images",
+   "breed": "salish woolly dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_0.jpg",
+     "width": 1470,
+     "height": 904,
+     "downloaded_from": "https://qmackie.com/wp-content/uploads/2019/01/screen-shot-2019-01-03-at-12.02.48-pm.png",
+     "dhash": 15844209741653863933,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old black and white photograph of a Coast Salish woolly dog standing on the ground.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.58,
+      "subject_y": 0.38,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Coast Salish “Woolly Dogs,” ca. 1946 – Northwest Coast Archaeology",
+      "page": "https://qmackie.com/2019/01/03/coast-salish-woolly-dogs-ca-1946/",
+      "creator": "Northwest Coast Archaeology",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Salish woolly dog historical photograph"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_0_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.555
+    },
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_1.jpg",
+     "width": 1000,
+     "height": 750,
+     "downloaded_from": "https://smartcdn.gprod.postmedia.digital/vancouversun/wp-content/uploads/2025/04/0517-5-things-woolly-dog-kid-dog_295130606.jpeg",
+     "dhash": 17357120229058558200,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old black-and-white photograph showing a child, a cat eating from a bowl, and a small white woolly dog near a wooden house.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.28,
+      "subject_y": 648.0,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "5 facts about B.C.'s long-extinct Coast Salish Woolly Dog | Vancouver Sun",
+      "page": "https://vancouversun.com/entertainment/5-things-to-know-about-the-coast-salish-woolly-dog",
+      "creator": "Vancouver Sun",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Salish woolly dog historical photograph"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_1_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.318
+    },
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_2.jpg",
+     "width": 700,
+     "height": 1223,
+     "downloaded_from": "https://smartcdn.gprod.postmedia.digital/vancouversun/wp-content/uploads/2017/06/girls-with-dog-jpg.jpg",
+     "dhash": 3474594678666363723,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.99,
+      "depicts": "An old photograph of two Indigenous women posing together while holding a Coast Salish woolly dog.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.52,
+      "subject_y": 0.51,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Hair from extinct B.C. woolly dog found in old Coast Salish blanket |  Vancouver Sun",
+      "page": "https://vancouversun.com/news/local-news/hair-from-extinct-b-c-woolly-dog-found-in-old-coast-salish-blanket",
+      "creator": "Vancouver Sun",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Salish woolly dog historical photograph"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_2_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.49
+    },
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_3.jpg",
+     "width": 1200,
+     "height": 675,
+     "downloaded_from": "https://d26toa8f6ahusa.cloudfront.net/wp-content/uploads/2023/12/15123848/woolly-pup-16x9-1.jpg",
+     "dhash": 490874523024303798,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An illustration of a Coast Salish woolly dog overlaid on a background of sketches of dogs.",
+      "image_kind": "modern_illustration",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.31,
+      "subject_y": 0.58,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Origin and disappearance of Coast Salish Woolly Dog – @theU",
+      "page": "https://attheu.utah.edu/facultystaff/origin-and-disappearance-of-coast-salish-woolly-dog/",
+      "creator": "@theU - The University of Utah",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Coast Salish wool dog photo 1900s"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_3_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.345
+    },
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_4.jpg",
+     "width": 1024,
+     "height": 782,
+     "downloaded_from": "https://www.historylink.org/Content/Media/Photos/Large/95_woolly_dog_02.jpeg",
+     "dhash": 2620065943747268401,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An old sketch showing two dogs, often identified as Coast Salish woolly dogs.",
+      "image_kind": "drawing",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Coast Salish Woolly Dogs - HistoryLink.org",
+      "page": "https://www.historylink.org/File/11243",
+      "creator": "HistoryLink.org",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Salish woolly dog historical photograph"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_4_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.309
+    },
+    {
+     "file": "library/archive/extinct-breeds/salish_extra/salish_extra_5.jpg",
+     "width": 1024,
+     "height": 637,
+     "downloaded_from": "https://www.historylink.org/Content/Media/Photos/Large/95_woolly_dog_01.jpeg",
+     "dhash": 12661852656665938160,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An oil painting showing Coast Salish people weaving, with a small white woolly dog sitting on the ground.",
+      "image_kind": "painting",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.63,
+      "subject_y": 0.81,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Coast Salish Woolly Dogs - HistoryLink.org",
+      "page": "https://www.historylink.org/File/11243",
+      "creator": "HistoryLink.org",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Salish woolly dog historical photograph"
+     },
+     "found": "2026-11-26",
+     "layers": {
+      "far": "library/archive/extinct-breeds/salish_extra/salish_extra_5_far.jpg",
+      "near": "library/archive/extinct-breeds/salish_extra/salish_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.318
+    }
+   ],
+   "checked": 14,
+   "closest_rejected": null
+  },
+  "tahltan_extra": {
+   "kind": "extra",
+   "cue": "more Tahltan bear dog archive images",
+   "breed": "tahltan bear dog",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0.jpg",
+     "width": 1280,
+     "height": 1056,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Tahltan_Bear_Dog_sketch2.jpg/1280px-Tahltan_Bear_Dog_sketch2.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+     "dhash": 6929132292423259057,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "An old drawing of a Tahltan bear dog standing in profile.",
+      "image_kind": "engraving_or_print",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Tahltan Bear Dog - Wikipedia",
+      "page": "https://en.wikipedia.org/wiki/Tahltan_Bear_Dog",
+      "creator": "Wikipedia",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "Tahltan bear dog photograph"
+     },
+     "found": "2026-11-27",
+     "layers": {
+      "far": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0_far.jpg",
+      "near": "library/archive/extinct-breeds/tahltan_extra/tahltan_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.362
+    }
+   ],
+   "checked": 14,
+   "closest_rejected": null
+  },
+  "sjwd_extra": {
+   "kind": "extra",
+   "cue": "more St. John's water dog archive images",
+   "breed": "st. john's water dog",
+   "status": "missing",
+   "images": [],
+   "checked": 14,
+   "closest_rejected": {
+    "title": "StJohnWaterDogPuppy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:StJohnWaterDogPuppy.jpg",
+    "depicts": "A modern photograph of a black and white puppy sitting on a wooden deck."
+   }
+  },
+  "newfoundland_fishing": {
+   "kind": "extra",
+   "cue": "old Newfoundland fishing outport",
+   "breed": null,
+   "status": "missing",
+   "images": [],
+   "checked": 14,
+   "closest_rejected": {
+    "title": "Canadian school geography (1922) (14578038009).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Canadian_school_geography_(1922)_(14578038009).jpg",
+    "depicts": "An old photograph of the fishing village of Quidi Vidi in Newfoundland."
+   }
+  },
+  "moscow_extra": {
+   "kind": "extra",
+   "cue": "Moscow water dog archive image",
+   "breed": "moscow water dog",
+   "status": "missing",
+   "images": [],
+   "checked": 14,
+   "closest_rejected": {
+    "title": "Flint Lake Views, 1905 - Valparaiso, Indiana (50795510816).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flint_Lake_Views,_1905_-_Valparaiso,_Indiana_(50795510816).jpg",
+    "depicts": "An old postcard or montage of photographs titled 'Flint Lake Views' showing a hotel, woodland, and people by a lake."
    }
   }
  }

@@ -358,7 +358,19 @@ class Planner:
                     return
                 items = [i for i in self.cfg["chapterItems"][str(ci)] if self.images(i)]
                 if not items:
-                    raise SystemExit(f"chapter {ci} has no archive images at all")
+                    # No surviving image of this chapter's subject could be used: the words carry it. A type plate
+                    # over a dark graded plate prints the clause being spoken (script words, never another breed).
+                    text, t_end = self.clause_at(ci, cursor / FPS)
+                    stop = min(until, max(cursor + int(1.5 * FPS), int(round(t_end * FPS))))
+                    n = min(left, stop - cursor)
+                    if beats and beats[-1]["visual"].get("component") == "type_plate" and beats[-1]["visual"].get("text") == text:
+                        beats[-1]["durationInFrames"] += n
+                        cursor_add(n)
+                        continue
+                    b = self.cfg["breeds"].get(self.cfg["chapterBreed"][ci], {})
+                    add({"component": "type_plate", "text": text, **({"accent": b["accent"]} if b.get("accent") else {})}, n,
+                        f"between cues: no usable image of {self.cfg['chapterBreed'][ci]}; the spoken words on a type plate ({why})", ci)
+                    continue
                 k = pools.get(ci, 0)
                 pools[ci] = k + 1
                 item = items[k % len(items)]
@@ -398,15 +410,26 @@ class Planner:
                 if min(end, total_f) > cursor:
                     filler(min(end, total_f), ci, "after " + cue[:40])
             elif r["kind"] == "breed":
-                frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                # A breed is shown only while its line names it: the clips end where the line ends, even when
+                # an earlier visual started them late.
+                frames = min(int(round((r["t"] + r["dur"]) * FPS)) - cursor, total_f - cursor)
+                if frames < int(1.2 * FPS):
+                    self.judgement.append(f"{r['why']}: under 1.2 s left after the previous visual, so no clip there.")
+                    continue
                 self.breed_clips(r, frames, ci, add, filler, cur)
             elif r["kind"] == "mention":
-                frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                frames = min(int(round((r["t"] + r["dur"]) * FPS)) - cursor, total_f - cursor)
+                if frames < int(1.2 * FPS):
+                    continue
                 v = self.archive_visual(r["mention"]["item"])
                 if v:
                     add(v, frames, r["why"], ci)
             else:
                 frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
+                nk = reqs[i + 1]["kind"] if i + 1 < len(reqs) else None
+                if nk in ("breed", "mention") and r["kind"] in ("map", "card"):
+                    # make room for a line that names a breed: a card or map gives way (never under 3 s)
+                    frames = min(frames, max(int(3.0 * FPS), nxt - cursor))
                 add(r["visual"], frames, r["why"], ci)
         if cursor < total_f:
             filler(total_f, self.lines[-1]["chapter"], "end")
@@ -456,6 +479,41 @@ class Planner:
                      "showTag": k == 0}, n, r["why"] + " (photo)", ci)
             left -= n
             k += 1
+
+    def clause_at(self, ci: int, t: float, max_words: int = 14) -> tuple[str, float]:
+        """The clause (split at , . ? ! ; :) being spoken at time t in chapter ci, exactly as in the script, and when it
+        ends. A clause longer than max_words, or a gap between lines, falls back to the chapter breed's name."""
+        clauses = []
+        for ln in self.lines:
+            if ln["chapter"] != ci:
+                continue
+            ws, st = ln["text"].split(), ln["wordStarts"]
+            cur: list[str] = []
+            c0 = None
+            for i, w in enumerate(ws):
+                if c0 is None:
+                    c0 = st[i]
+                cur.append(w)
+                if re.search(r"[,.?!;:]$", w) or i == len(ws) - 1:
+                    end = st[i + 1] if i + 1 < len(ws) else ln["end"]
+                    clauses.append((" ".join(cur).rstrip(",;:"), c0, end))
+                    cur, c0 = [], None
+        name = self.cfg["breeds"].get(self.cfg["chapterBreed"][ci], {}).get("name", "")
+        # the clause being spoken, or (in a pause) the one about to start
+        idx = next((j for j, (_, a, e) in enumerate(clauses) if a - 0.15 <= t < e - 0.1), None)
+        if idx is None:
+            idx = next((j for j, c in enumerate(clauses) if c[1] > t - 0.15 and c[2] - 0.1 > t), None)
+            if idx is None or clauses[idx][1] - t > 1.5:
+                return name, (clauses[idx][1] if idx is not None else t + 3.0)
+        text, a, e = clauses[idx]
+        # short clauses join the next one (a plate should stay up for at least ~2.2 s)
+        while e - max(a, t) < 2.2 and idx + 1 < len(clauses) and clauses[idx + 1][1] - e < 0.6                 and len((text + " " + clauses[idx + 1][0]).split()) <= max_words:
+            idx += 1
+            text = text + ", " + clauses[idx][0] if not re.search(r"[.?!]$", text) else text + " " + clauses[idx][0]
+            e = clauses[idx][2]
+        if len(text.split()) > max_words:
+            return name, e
+        return text.replace("*", ""), e
 
     def blurred_plate(self, group: str) -> dict | None:
         """A still from the sharpest sub-720p clip of this breed, for blurred backgrounds only (never another breed)."""
