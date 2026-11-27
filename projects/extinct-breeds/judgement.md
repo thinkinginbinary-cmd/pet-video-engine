@@ -36,3 +36,5 @@
 - Preview checked: 1800 frames, -14.0 LUFS, peak -1.7 dBTP, about 20 cuts in 60 s by scene detection (plus slower pushes and annotations between them).
 - The "short bent legs" ring on Whiskey runs slightly off the bottom-left edge, because the legs sit at the frame edge in that crop. Left as is: the label is readable and the ring still marks the legs. Clamp the ring inside the frame if the owner minds.
 - Full render queued straight after the preview, reusing the preview's two pieces. The owner's viewing of the preview counts as the style-frame approval for the new looks (annotations, paper pull lines, film burn, dust); anything they reject is re-rendered piece by piece.
+- Owner approved the preview (style and pacing) on 2026-11-27. Full render uses the same plan unchanged.
+- Music: assets-inbox\music holds only an empty tracks.txt, so the final has no music bed (voice + sound effects only). Nothing was downloaded to fill the gap, because music comes from the owner's inbox.
