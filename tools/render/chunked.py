@@ -233,7 +233,13 @@ def main() -> int:
 
     log("5. soundtrack (voice + sound effects), loudness, joining")
     wav = work / "soundtrack.wav"
-    job("soundtrack", ["audio", bundle, str(render_props), str(wav)], lambda: wav.exists() and wav.stat().st_size > 1000)
+    stamp = wav.with_suffix(".props.sha1")
+    sound_key = hashlib.sha1(props_path.read_bytes()).hexdigest()  # the plan as written: same plan, same sound
+    if wav.exists() and stamp.exists() and stamp.read_text() == sound_key:
+        log("  soundtrack already rendered for these props: kept")
+    else:
+        job("soundtrack", ["audio", bundle, str(render_props), str(wav)], lambda: wav.exists() and wav.stat().st_size > 1000)
+        stamp.write_text(sound_key)
     m = loudness(wav)
     target = f"I={a.lufs}:TP=-1.0:LRA=11"
     af = (f"loudnorm={target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
