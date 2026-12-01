@@ -90,14 +90,16 @@
       "query": "siberian husky",
       "subreddits": ["husky", "siberianhusky"],
       "commons": { "categories": ["Category:Siberian Husky"], "search": "siberian husky" },
-      "prompts": ["a photo of a Siberian Husky, a medium-sized sled dog with a thick double coat and a mask-like face"]
+      "prompts": ["a photo of a Siberian Husky, a medium-sized sled dog with a thick double coat and a mask-like face"],
+      "geminiOnlyContrast": ["a photo of an Alaskan Malamute"]
     },
     "greyhound": {
       "name": "Greyhound",
       "query": "greyhound dog",
       "subreddits": ["greyhounds"],
       "commons": { "categories": ["Category:Greyhound"], "search": "greyhound dog" },
-      "prompts": ["a photo of a Greyhound, a tall slim sighthound with a deep chest and a long narrow head"]
+      "prompts": ["a photo of a Greyhound, a tall slim sighthound with a deep chest and a long narrow head"],
+      "geminiOnlyContrast": ["a photo of a Whippet", "a photo of an Italian Greyhound"]
     },
     "american_pit_bull_terrier": {
       "name": "American Pit Bull Terrier",
@@ -105,7 +107,8 @@
       "subreddits": ["pitbulls"],
       "commons": { "categories": ["Category:American Pit Bull Terrier"], "search": "american pit bull terrier" },
       "prompts": ["a photo of an American Pit Bull Terrier"],
-      "excludeContrast": ["a photo of an American Pit Bull Terrier", "a photo of an American Staffordshire Terrier", "a photo of a Staffordshire Bull Terrier"]
+      "excludeContrast": ["a photo of an American Pit Bull Terrier"],
+      "geminiOnlyContrast": ["a photo of an American Staffordshire Terrier", "a photo of a Staffordshire Bull Terrier"]
     },
     "golden_retriever": {
       "name": "Golden Retriever",
@@ -147,7 +150,7 @@
   },
 
   "breedCheck": {
-    "_about": "A shot is kept for a breed only if CLIP ranks that breed first among these look-alikes and its share is at least minScore. Gemini is used as a second check only when GEMINI_API_KEY is in .env.",
+    "_about": "A shot is kept for a breed only if CLIP ranks that breed first among these look-alikes and its share is at least minScore. A breed's excludeContrast lines are its own name (never compared with itself); its geminiOnlyContrast lines are near-identical breeds CLIP cannot separate, left to the Gemini check. Gemini is used as a second check only when GEMINI_API_KEY is in .env.",
     "minScore": 0.45,
     "contrast": [
       "a photo of a Doberman Pinscher",

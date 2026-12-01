@@ -18,13 +18,14 @@ import sys
 import threading
 import time
 
+sys.stdout.reconfigure(errors="replace")  # a character the window can't show becomes "?", never a crash
 args = sys.argv[1:]
 search = args and args[0] == "--search"
 if search:
     args = args[1:]
 log, cmd = args[0], args[1:]
 end = float(os.environ.get("JOB_END") or 0)
-env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8:replace"}  # UTF-8 output for children run without -I (clipfinder); -I tools reconfigure stdout themselves
 if end:
     env["JOB_MINUTES_LEFT"] = str(max(1, int((end - time.time()) / 60)))
 

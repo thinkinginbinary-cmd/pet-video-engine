@@ -25,6 +25,8 @@ ALL_LANES = ["links", "serper", "youtube", "vimeo", "stock"]
 
 
 def main(argv=None):
+    # Titles and handles can hold emoji or other scripts; a cp1252 console or pipe must not crash the run.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="clipfinder")
     ap.add_argument("--pack", default="talking-dog")
     sub = ap.add_subparsers(dest="cmd", required=True)

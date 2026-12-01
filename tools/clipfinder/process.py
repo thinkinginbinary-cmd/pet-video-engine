@@ -226,7 +226,10 @@ def _breed_check(cand: dict, emb, pack: dict) -> str | None:
         return f"breed '{key}' is not in the pack's breed list"
     bc = pack.get("breedCheck", {})
     others = {k: v["prompts"] for k, v in breeds.items() if k != key}
-    others.update({c: [c] for c in bc.get("contrast", []) if c not in breeds[key].get("excludeContrast", [])})
+    # geminiOnlyContrast: near-identical look-alikes CLIP can't separate (husky / malamute). CLIP skips them; the
+    # Gemini second check still names them as the alternatives it must rule out.
+    skip = set(breeds[key].get("excludeContrast", [])) | set(breeds[key].get("geminiOnlyContrast", []))
+    others.update({c: [c] for c in bc.get("contrast", []) if c not in skip})
     r = vision.breed_check(emb, breeds[key]["prompts"], others)
     cand["breed_check"] = r
     if not r["top"] or r["score"] < bc.get("minScore", 0.45):
