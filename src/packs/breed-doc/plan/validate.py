@@ -33,7 +33,7 @@ import parse  # noqa: E402
 
 FPS = 30
 TEXT_KEYS = {"title", "text", "headline", "quote", "outlet", "date", "name", "display", "label", "countryName", "breedName", "source", "when",
-             "verb", "attribution"}
+             "verb", "attribution", "vsText"}
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 

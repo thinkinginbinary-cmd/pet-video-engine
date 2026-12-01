@@ -88,7 +88,7 @@ export const PowerVersus: React.FC<VersusSplitProps & { durationInFrames: number
     <AbsoluteFill style={{ backgroundColor: doc.ink }}>
       <PowerHalf side="left" breed={left} ticks={sl} won={winL} lost={winR} hit={hit} durationInFrames={durationInFrames} hero={result?.winner === "left"} />
       <PowerHalf side="right" breed={right} ticks={sr} won={winR} lost={winL} hit={hit} durationInFrames={durationInFrames} hero={result?.winner === "right"} />
-      <div
+      {vsText === "" ? null : <div
         style={{
           position: "absolute",
           left: width / 2,
@@ -103,7 +103,7 @@ export const PowerVersus: React.FC<VersusSplitProps & { durationInFrames: number
         }}
       >
         <div style={{ ...powerStyle(96), marginTop: 6 }}>{vsText ?? "vs"}</div>
-      </div>
+      </div>}
       {title ? (
         <div style={{ position: "absolute", top: 78, left: 0, width, display: "flex", justifyContent: "center" }}>
           <div style={{ ...labelStyle(38, doc.text), letterSpacing: "0.24em", padding: "16px 32px", backgroundColor: doc.ink }}>{title}</div>
