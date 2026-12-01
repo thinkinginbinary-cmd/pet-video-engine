@@ -2,6 +2,8 @@
 
 For each breed the run goes through the sources in the pack's order and stops once the
 breed has `target` good shots in the library:
+  0. Free stock video first (Pexels, Pixabay, Coverr): HD, no logos or text; other sources wait until
+     the stock candidates are used up.
   1. Wikimedia Commons: breed photos and videos under a free license (CC0, public domain,
      CC BY, CC BY-SA), credited to their authors. Photos are animated later (pan and zoom).
   2. Stock: Pixabay and Coverr breed footage.
@@ -40,7 +42,8 @@ FREE_LICENSE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by(-sa
 VIDEO_MIME = ("video/webm", "video/ogg", "video/mp4")
 PHOTO_MIME = ("image/jpeg", "image/png", "image/webp")
 MAX_COMMONS_VIDEO_BYTES = 80 * 2**20
-ALL_BREED_LANES = ["wikimedia", "stock", "serper", "youtube"]
+ALL_BREED_LANES = ["stock", "wikimedia", "serper", "youtube"]
+STOCK = ("pexels", "pixabay", "coverr")  # free stock video sites, searched and downloaded first
 
 
 def _plain(htmltext: str) -> str:
@@ -133,8 +136,8 @@ def stock_breed_candidates(pack: dict, breed_key: str, breed: dict, env: dict, r
     out = []
     for tmpl in pack.get("stockSubject", {}).get("queries", ["{subject}"]):
         q = tmpl.format(subject=breed["query"])
-        for name, fn in (("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
-            if name in run.stopped:
+        for name, fn in (("pexels", lanes.pexels_search), ("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
+            if name in run.stopped or (name == "pexels" and not env.get("PEXELS_API_KEY")):
                 continue
             try:
                 found = fn(q, env, run)
@@ -224,7 +227,9 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
                 run.log(f"  wikimedia: {len(cands)} free-license files")
             elif lane == "stock":
                 cands = stock_breed_candidates(pack, key, breed, env, run)
-                run.log(f"  stock: {len(cands)} Pixabay/Coverr results")
+                n = Counter(c["platform"] for c in cands)
+                run.log(f"  stock: {len(cands)} results ({', '.join(f'{p} {k}' for p, k in n.most_common()) or 'none'}"
+                        f"{'' if env.get('PEXELS_API_KEY') else '; Pexels skipped: no PEXELS_API_KEY in .env'})")
             elif lane == "serper":
                 cands = serper_breed_candidates(pack, key, breed, env, run)
                 n = Counter(c["platform"] for c in cands)
@@ -258,9 +263,13 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
                 run.log(f"  {breed['name']}: this breed's share of the time budget is used up; moving on")
                 break
             moved = False
-            for plat in list(pools):
+            # Owner rule (2026-12-02): free stock sites first for every breed (HD, no logos or text, so few are
+            # rejected); the other platforms take turns only once the stock candidates are used up. Every clip
+            # still goes through the same checks, Gemini's breed check included.
+            stock_left = [p for p in STOCK if pools.get(p) and p not in run.stopped]
+            for plat in (stock_left or list(pools)):
                 q = pools[plat]
-                if not q or (plat != "youtube" and downloads >= max_downloads) or plat in run.stopped:
+                if not q or (plat not in ("youtube", *STOCK) and downloads >= max_downloads) or plat in run.stopped:
                     pools.pop(plat, None)
                     continue
                 if plat == "youtube":

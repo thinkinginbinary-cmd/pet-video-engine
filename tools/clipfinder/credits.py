@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 PLATFORM_NAME = {"wikimedia": "Wikimedia Commons", "tiktok": "TikTok", "instagram": "Instagram", "pinterest": "Pinterest", "youtube": "YouTube",
-                 "vimeo": "Vimeo", "pixabay": "Pixabay", "coverr": "Coverr", "reddit": "Reddit", "dailymotion": "Dailymotion",
+                 "vimeo": "Vimeo", "pexels": "Pexels", "pixabay": "Pixabay", "coverr": "Coverr", "reddit": "Reddit", "dailymotion": "Dailymotion",
                  "facebook": "Facebook", "other": "Web"}
 
 
@@ -24,7 +24,7 @@ def build_credits(sources: list[dict], title: str = "") -> str:
     lines = [f"CREDITS{(' - ' + title) if title else ''}", "",
              "Clips in this video belong to their creators. Thank you! If you are a creator and want a clip removed,",
              "message the channel and it will be taken out.", ""]
-    free = ("pixabay", "coverr", "wikimedia")
+    free = ("pexels", "pixabay", "coverr", "wikimedia")
     footage = [(k, v) for k, v in by_creator.items() if k[0] not in free]
     stock = [(k, v) for k, v in by_creator.items() if k[0] in free]
     if footage:

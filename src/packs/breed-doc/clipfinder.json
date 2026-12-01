@@ -213,8 +213,8 @@
   "vimeo": { "query": "{subject} {query}" },
 
   "stockSubject": {
-    "_about": "Pixabay and Coverr searches for breed footage (not POV cutaways).",
-    "queries": ["{subject}", "{subject} dog", "{subject} running", "{subject} portrait"]
+    "_about": "Free stock video searches for breed footage (Pexels when PEXELS_API_KEY is set, Pixabay, Coverr), searched and downloaded before any other source.",
+    "queries": ["{subject}", "{subject} dog", "{subject} running", "{subject} portrait", "{subject} puppy", "{subject} walking", "{subject} playing"]
   },
 
   "pov": {},

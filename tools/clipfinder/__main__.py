@@ -69,7 +69,7 @@ def main(argv=None):
                     help="JSON {breed_key: shots} from src/packs/breed-doc/plan/shot_targets.py (script seconds + 50%%)")
     fb.add_argument("--budget-min", type=float, default=float(__import__("os").environ.get("JOB_MINUTES_LEFT") or 90),
                     help="time budget for the whole run (default: what the RUN-NEXT job has left, else 90 min)")
-    fb.add_argument("--lanes", nargs="+", default=["wikimedia", "stock", "serper", "youtube"],
+    fb.add_argument("--lanes", nargs="+", default=["stock", "wikimedia", "serper", "youtube"],
                     choices=["wikimedia", "stock", "serper", "youtube"],
                     help="serper = Instagram, Pinterest, Reddit, Dailymotion, Facebook via Google results; "
                          "youtube = official API search, paced (1 a minute, max 60 a run)")

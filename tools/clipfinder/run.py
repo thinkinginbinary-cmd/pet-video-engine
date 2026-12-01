@@ -501,7 +501,7 @@ def recheck(pack_name: str, lanes_sel: list[str], run_id: str) -> Run:
             for sid in rec.get("shots", []):
                 (PROXIES / f"{sid}.mp4").unlink(missing_ok=True)
             shutil.rmtree(CLIPS / rec["source_id"] / "shots", ignore_errors=True)
-            kind = "pov" if rec["lane"] in ("pixabay", "coverr") else "subject"
+            kind = "pov" if rec["lane"] in ("pexels", "pixabay", "coverr") and not rec.get("breed") else "subject"
             rec["shots"] = []
             mark_for_processing(rec, files, kind, rec.get("tag_hint") if kind == "pov" else None)
             run.add_source(rec["source_id"])

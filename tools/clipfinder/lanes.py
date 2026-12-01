@@ -262,6 +262,33 @@ def pixabay_search(q: str, env: dict, run, n: int = 10) -> list[dict]:
     return out
 
 
+def pexels_search(q: str, env: dict, run, n: int = 15) -> list[dict]:
+    """Pexels videos (free Pexels License, credited to the videographer). Needs PEXELS_API_KEY in .env."""
+    params = {"query": q, "per_page": n, "orientation": "landscape"}
+
+    def call():
+        return web.get_json("https://api.pexels.com/videos/search", params=params,
+                            headers={"Authorization": env["PEXELS_API_KEY"]})
+
+    data, cached = web.cached_call("pexels", params, call)
+    run.count("pexels", cached)
+    out = []
+    for h in data.get("videos", []):
+        files = [f for f in h.get("video_files", []) if f.get("link") and (f.get("file_type") or "").endswith("mp4")
+                 and 0 < (f.get("width") or 0) <= 1920]
+        if not files:
+            continue
+        pick = max(files, key=lambda f: f["width"])
+        u = h.get("user") or {}
+        slug = (h.get("url") or "").rstrip("/").split("/")[-1]
+        out.append({"platform": "pexels", "platform_id": str(h["id"]), "url": h.get("url"),
+                    "handle": u.get("name") or "Pexels", "creator_name": u.get("name"), "creator_url": u.get("url"),
+                    "title": slug.replace("-", " "), "description": "", "license": "Pexels License",
+                    "license_url": "https://www.pexels.com/license/", "lane": "pexels", "query": q,
+                    "extra": {"duration": h.get("duration"), "file_url": pick["link"]}})
+    return out
+
+
 def coverr_search(q: str, env: dict, run, n: int = 10) -> list[dict]:
     params = {"query": q, "urls": "true", "page_size": n}
 
