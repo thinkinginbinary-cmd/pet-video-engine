@@ -13,6 +13,9 @@ import { createRequire } from "node:module";
 import path from "node:path";
 
 const TIMEOUT_MS = 120000;
+// Tabs per job: 1 on the laptop (8 GB); the cloud render (Colab) sets more. A Chrome binary can be given too.
+const CONCURRENCY = Math.max(1, Number(process.env.RENDER_CONCURRENCY || 1));
+const BROWSER = process.env.REMOTION_BROWSER || null;
 const tmp = path.resolve("cache", "tmp");
 fs.mkdirSync(tmp, { recursive: true });
 process.env.TEMP = tmp;
@@ -30,7 +33,7 @@ const { openBrowser, renderMedia, selectComposition } = require("@remotion/rende
 const [mode, ...args] = process.argv.slice(2);
 
 const withBrowser = async (fn) => {
-  const browser = await openBrowser("chrome");
+  const browser = await openBrowser("chrome", { browserExecutable: BROWSER });
   try {
     return await fn(browser);
   } finally {
@@ -58,7 +61,7 @@ if (mode === "bundle") {
   const inputProps = JSON.parse(fs.readFileSync(propsPath, "utf-8"));
   await withBrowser(async (browser) => {
     const composition = await selectComposition({ serveUrl, id: "BreedDocVideo", inputProps, puppeteerInstance: browser, timeoutInMilliseconds: TIMEOUT_MS });
-    const common = { composition, serveUrl, inputProps, outputLocation: out, puppeteerInstance: browser, concurrency: 1,
+    const common = { composition, serveUrl, inputProps, outputLocation: out, puppeteerInstance: browser, concurrency: CONCURRENCY,
       timeoutInMilliseconds: TIMEOUT_MS, overwrite: true, logLevel: "error" };
     if (mode === "chunk") {
       await renderMedia({ ...common, codec: "h264", crf: 18, pixelFormat: "yuv420p", imageFormat: "jpeg", jpegQuality: 90, muted: true,
@@ -73,7 +76,7 @@ if (mode === "bundle") {
   const inputProps = JSON.parse(fs.readFileSync(propsPath, "utf-8"));
   await withBrowser(async (browser) => {
     const composition = await selectComposition({ serveUrl, id: "ArchivePhotoClip", inputProps, puppeteerInstance: browser, timeoutInMilliseconds: TIMEOUT_MS });
-    await renderMedia({ composition, serveUrl, inputProps, outputLocation: out, puppeteerInstance: browser, concurrency: 1,
+    await renderMedia({ composition, serveUrl, inputProps, outputLocation: out, puppeteerInstance: browser, concurrency: CONCURRENCY,
       timeoutInMilliseconds: TIMEOUT_MS, overwrite: true, logLevel: "error", codec: "h264", crf: 16, pixelFormat: "yuv420p",
       imageFormat: "jpeg", jpegQuality: 92, muted: true });
   });

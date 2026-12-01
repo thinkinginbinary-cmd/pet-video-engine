@@ -43,4 +43,10 @@ moving on.
    `tools/render/stills.mjs` and look at them. Fix and re-check until the validator passes and the stills are right.
 8. **Second RUN-NEXT.bat:** the chunked render (`tools/render/chunked.py`: 30-second pieces, one browser per piece, 3 retries, archive moves pre-rendered once, resumable) and the report
    (`src/packs/breed-doc/plan/report.py`). Tell the owner to double-click it, then check the video and the report.
+   **Or render on Google Colab** (faster, the laptop stays free; Google AI Pro includes Colab compute units): put the
+   report step alone in RUN-NEXT.bat and tell the owner: double-click `send-to-google.bat` (copies the code, only the
+   media this video uses, and the plan into Google Drive), wait until Drive says up to date, open
+   `dog-render/render_on_colab.ipynb` from Drive in Colab, choose the L4 runtime, Run all, keep the tab open. Pieces are
+   saved in Drive, so a disconnect resumes; Colab disconnects itself when done. The video lands in
+   `dog-render/projects/<name>/render/`.
 9. Commit after every working step.
