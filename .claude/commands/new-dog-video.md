@@ -13,6 +13,10 @@ moving on.
 1. **Project.** Create `projects/<name>/`, copy the script in as `script.pdf` (or `script.txt`), and write
    `project.json` (`title`, `pack: "breed-doc"`, `script`). Run `tools/script/parse.py` and write `script.txt`
    (one paragraph per block). List any unknown cues.
+   Then run the script check (`src/packs/breed-doc/plan/script_check.py <script> --project <name>`, report in
+   `out/<name>/plan/`). If it lists anything under "Must fix before voicing", stop here and show the owner those
+   items in plain words: voicing costs money and a broken tag would be silently lost. Otherwise put its "Would make
+   it more addictive" items under "Judgement calls" (the owner decides; never rewrite the script) and continue.
 2. **Voice.** Run `tools/voice/voice.py --project <name>` with the locked channel voice
    (`src/packs/breed-doc/voice.json`, never changed per video). Report the length per chapter. Only changed lines
    regenerate.

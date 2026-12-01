@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools" / "script"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse  # noqa: E402
+import story_rules as sr  # noqa: E402
 
 FILLER = ["without further ado", "let's dive in", "let's get into it", "in this video", "before we begin", "make sure to subscribe",
           "smash that like", "let's get started", "stay tuned"]
@@ -82,25 +84,25 @@ def main() -> int:
     item("Open loop present", bool(loops), " | ".join(f"\"{s}\"" for s in loops) or "no open loop found in the cold open")
     for s, hits in paid:
         item(f"Open loop paid off: \"{s[:70]}\"", bool(hits), ("later lines pick up: " + ", ".join(hits[:5])) if hits else "nothing later picks it up")
-    flowers = "flowers" in cold_text.lower() and "flowers" in " ".join(l["text"] for l in lines if l["chapter"] == len(chapters) - 1).lower()
-    item("Finale returns to the cold open", flowers, "the last chapter returns to Whiskey and the flowers" if flowers else "the finale does not return to the cold open's image")
+    back = sr.returns_to_open(cold_text, " ".join(l["text"] for l in lines if l["chapter"] == len(chapters) - 1))
+    item("Finale returns to the cold open", bool(back),
+         f"the last chapter picks up the opening image ({', '.join(back[:3])})" if back else "the finale does not return to the cold open's image")
 
     # cliffhangers
     for ci in range(1, len(chapters)):
         prev = [l for l in lines if l["chapter"] == ci - 1]
         last = sentences(prev[-1]["text"])[-1]
-        item(f"Cliffhanger before chapter card '{chapters[ci]['title']}'", bool(TEASE.search(last)),
-             f"previous chapter ends: \"{last}\"" + ("" if TEASE.search(last) else " (a statement, not a question or tease)"))
+        item(f"Cliffhanger before chapter card '{chapters[ci]['title']}'", sr.is_tease(last),
+             f"previous chapter ends: \"{last}\"" + ("" if sr.is_tease(last) else " (a statement, not a question or tease)"))
 
     # twist ~70%
     t70 = total * 0.7
-    near = [l for l in lines if abs(l["start"] - t70) < 45]
-    twist = [l["text"] for l in near if re.search(r"\b(but|actually|turns out|in fact|that something new|ancestor|not sure it counts)\b", l["text"], re.I)]
-    item("Twist about 70% in", bool(twist), (f"around {fmt(t70)}: \"{twist[0][:120]}\"") if twist else f"no reversal found near {fmt(t70)}")
+    twist = sr.find_twist(lines, total)
+    item("Twist about 70% in", bool(twist), (f"around {fmt(t70)}: \"{twist[:120]}\"") if twist else f"no reversal found near {fmt(t70)}")
 
     # filler
     low = " ".join(l["text"] for l in lines).lower()
-    found = [f for f in FILLER if f in low]
+    found = sr.filler(low)
     item("No filler phrases", not found, ", ".join(found) or "none found")
 
     # 90 s without a new fact/reveal/visual mode
