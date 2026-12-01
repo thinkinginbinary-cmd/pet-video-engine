@@ -34,6 +34,38 @@
      ],
      "url": "https://pixabay.com/videos/id-14205/",
      "seen": "These frames show a scenic view of a turquoise alpine lake surrounded by mountains and a cloudy sky."
+    },
+    "pixabay_364783": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-364783/",
+     "seen": "An aerial drone view of a wide river bordered by dense evergreen forests and rugged cliffs in a Pacific Northwest landscape."
+    },
+    "pixabay_29790": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-29790/",
+     "seen": "An aerial shot showing a modern exhibition center with rooftop solar panels in an urban setting with a river in the background."
+    },
+    "pixabay_91744": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-91744/",
+     "seen": "An aerial view of a large modern metropolis skyline with numerous high-rise glass skyscrapers during sunset."
+    },
+    "pixabay_168811": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-168811/",
+     "seen": "An aerial drone shot looking straight down at a modern roundabout with moving cars and paved walkways."
     }
    },
    "show": "a small American city or town from above or a quiet residential street, Pacific Northwest look if possible",
@@ -184,7 +216,70 @@
    "status": "found"
   },
   "laptop_night": {
-   "clips": [],
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/laptop_night/pixabay_1058_0.mp4",
+     "in": 1.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_1058",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A person is typing on a laptop keyboard at night in a dark room with screen glow.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_1058",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-1058/",
+      "creator_handle": "Coverr-Free-Footage",
+      "creator_name": "Coverr-Free-Footage",
+      "creator_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+      "title": "laptop, notebook, student, studying, typing, writing, computer, technology, business, screen, laptop screen, office, internet, computer technology, computer screen, work, mobile, communication, woman,",
+      "date_found": "2026-12-02",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/laptop_night/pixabay_3160_0.mp4",
+     "in": 2.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_3160",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Close-up of a person typing on a laptop keyboard.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_3160",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-3160/",
+      "creator_handle": "Coverr-Free-Footage",
+      "creator_name": "Coverr-Free-Footage",
+      "creator_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+      "title": "laptop, keyboard, typing, writing, notebook, computer, work, business, technology, office, communication, working, education, desk, programmer, computer keyboard, programming, hands, fingers",
+      "date_found": "2026-12-02",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
    "judged": {
     "pixabay_203260": {
      "ok": false,
@@ -216,6 +311,26 @@
      ],
      "url": "https://pixabay.com/videos/id-3174/",
      "seen": "Close-up of a person with dark nail polish typing on a white wireless keyboard in a brightly lit environment."
+    },
+    "pixabay_1058": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-1058/",
+     "seen": "A person is typing on a laptop keyboard at night in a dark room with screen glow."
+    },
+    "pixabay_117": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-117/",
+     "seen": "An overhead shot shows a person typing on a laptop keyboard with headphones and a drink nearby in a brightly lit setting."
+    },
+    "pixabay_3160": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-3160/",
+     "seen": "Close-up of a person typing on a laptop keyboard."
     }
    },
    "show": "a person typing on a laptop keyboard at night in a dark room, screen glow, no readable text",
@@ -227,7 +342,7 @@
     "next to the keyboard",
     "spent a weekend reading"
    ],
-   "status": "missing"
+   "status": "found"
   },
   "apartment_building": {
    "clips": [
@@ -261,6 +376,37 @@
       "date_found": "2026-12-02",
       "license": "Coverr License (free for commercial use, no attribution required)"
      }
+    },
+    {
+     "file": "library/broll/husky-greyhound/apartment_building/pixabay_50043_0.mp4",
+     "in": 1.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_50043",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An aerial drone view showing an unfinished multi-story apartment building under construction.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_50043",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-50043/",
+      "creator_handle": "mariancroitoru",
+      "creator_name": "mariancroitoru",
+      "creator_url": "https://pixabay.com/users/mariancroitoru-18064700/",
+      "title": "building, apartment, construction, tower crane, tower, crane, residential, architecture, safety, growth, development, property, urban, modern, progress, arm, housing, flat, asset, block",
+      "date_found": "2026-12-02",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
     }
    ],
    "judged": {
@@ -293,6 +439,28 @@
      ],
      "url": "https://coverr.co/videos/nyc-on-a-cloudy-day-lrsrq31nte",
      "seen": "These frames show a distant view of the Manhattan skyline across a body of water."
+    },
+    "pixabay_110715": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-110715/",
+     "seen": "An exterior view of a brightly colored Hindu temple surrounded by lush greenery and a cloudy blue sky."
+    },
+    "coverr_2lP31rjsLG": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/snow-falling-in-a-city-at-dusk-2lp31rjslg",
+     "seen": "An exterior street scene showing apartment buildings covered in snow during a winter storm."
+    },
+    "pixabay_50043": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-50043/",
+     "seen": "An aerial drone view showing an unfinished multi-story apartment building under construction."
     }
    },
    "show": "an apartment building or a small apartment interior",
@@ -342,6 +510,39 @@
      ],
      "url": "https://pixabay.com/videos/id-26368/",
      "seen": "Frames show someone panning for gold in a modern black pan containing water and sand."
+    },
+    "pixabay_137603": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-137603/",
+     "seen": "Laundry hanging on a clothesline outdoors in front of green foliage."
+    },
+    "pixabay_33220": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Whirlpool, Wash Temp, Hot, Warm, Cool, Cold, Tap Cold, Normal, Deep Water Wash, Heavy Duty, Bulky Items, Drain & Spin, Rinse & Spin, Clean Washer with affresh, Soak, Quick Wash, Delicate, Casual, Cold Wash, Progress, Sensing, Wash, Rinse, Spin, Done, Locked)"
+     ],
+     "url": "https://pixabay.com/videos/id-33220/",
+     "seen": "Frames show a person operating a modern Whirlpool washing machine in a domestic setting."
+    },
+    "pixabay_26366": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-26366/",
+     "seen": "A person is panning for gold in a shallow river, swirling a black pan filled with water and gravel."
+    },
+    "pixabay_5644": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-5644/",
+     "seen": "The footage shows the view through a wet windshield inside an automatic car wash."
     }
    },
    "show": "a laundromat with rows of washing machines, no signs or text",
@@ -415,6 +616,38 @@
      ],
      "url": "https://pixabay.com/videos/id-149267/",
      "seen": "Two horses stand in a grassy paddock behind an electric wire fence on a foggy morning."
+    },
+    "pixabay_46308": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-46308/",
+     "seen": "Close up of a heavy iron link chain hanging outdoors against an out of focus field and machinery backdrop during sunset."
+    },
+    "pixabay_15216": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-15216/",
+     "seen": "A close-up view of a bicycle rear wheel and gear mechanism in motion."
+    },
+    "pixabay_131926": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-131926/",
+     "seen": "A white goat's head is visible near a wooden fence and a hanging metal chain."
+    },
+    "pixabay_202831": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-202831/",
+     "seen": "A calico cat sitting on a rustic wooden fence against a background of autumn trees."
     }
    },
    "show": "a chain-link fence close up",
@@ -490,6 +723,38 @@
      ],
      "url": "https://pixabay.com/videos/id-166401/",
      "seen": "A purple plastic bag floating in the water."
+    },
+    "pixabay_41849": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-41849/",
+     "seen": "Frames show a polluted canal with debris and vegetation near a concrete structure."
+    },
+    "pixabay_19539": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-19539/",
+     "seen": "These frames show a discarded plastic bottle and debris resting amongst pebbles on a beach."
+    },
+    "pixabay_36472": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-36472/",
+     "seen": "An aerial view of a landfill or recycling facility with trucks and machinery."
+    },
+    "pixabay_19541": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-19541/",
+     "seen": "Plastic debris and rope washed up on a stony beach."
     }
    },
    "show": "a full black or white kitchen trash bag",
@@ -537,6 +802,38 @@
      ],
      "url": "https://pixabay.com/videos/id-111280/",
      "seen": "A person opens and reads an old book by candlelight on a wooden table."
+    },
+    "pixabay_11169": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-11169/",
+     "seen": "These frames show a still umbrella covered in raindrops rather than an umbrella popping open."
+    },
+    "pixabay_148236": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-148236/",
+     "seen": "Several women are working together to craft and decorate a traditional umbrella."
+    },
+    "pixabay_133208": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-133208/",
+     "seen": "An aerial drone view of a sandy beach with ocean waves, beach umbrellas, and people walking."
+    },
+    "pixabay_30791": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-30791/",
+     "seen": "A person holding an umbrella walks along a pebble beach next to a rough sea with a pier in the background."
     }
    },
    "show": "an umbrella popping open",
@@ -644,6 +941,39 @@
      ],
      "url": "https://coverr.co/videos/walking-through-the-subway-acjlincagu",
      "seen": "People walking in a modern subway station corridor and up and down a staircase."
+    },
+    "pixabay_26558": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-26558/",
+     "seen": "Footage shows people walking up outdoor stone steps in a city square surrounded by historic buildings."
+    },
+    "coverr_j0XUr6Bumj": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/photographer-in-nature-j0xur6bumj",
+     "seen": "A man with a backpack and cap climbs outdoor jungle stairs while drinking water."
+    },
+    "pixabay_3171": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (NIKE)"
+     ],
+     "url": "https://pixabay.com/videos/id-3171/",
+     "seen": "A person walks outdoors through an orchard or grove, away from the camera, wearing sneakers with visible brand text."
+    },
+    "coverr_9oyZ4ffoqn": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/tranquil-beachside-stroll",
+     "seen": "A person walks down an outdoor coastal staircase leading toward a beach."
     }
    },
    "show": "someone walking up indoor apartment stairs, or a staircase",
@@ -752,6 +1082,38 @@
      "why": [],
      "url": "https://coverr.co/videos/mystery-in-the-shadows",
      "seen": "A woman stands inside an elevator while the doors close in front of her."
+    },
+    "pixabay_10810": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-10810/",
+     "seen": "Frames show a ski lift cable car moving across cables against a sky with pine trees, not an elevator with doors opening or closing."
+    },
+    "coverr_0AFvgw2k2Y": {
+     "ok": false,
+     "why": [
+      "text on screen (Red safety sign on the right wall with elevator and fire pictograms)"
+     ],
+     "url": "https://coverr.co/videos/solo-elevator-ride",
+     "seen": "A blonde woman stands inside a modern elevator as the doors close in front of her."
+    },
+    "pixabay_187863": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-187863/",
+     "seen": "An aerial shot showing the Cristo Rei monument in Almada, Portugal."
+    },
+    "coverr_AGTsRkDwp9": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/mysterious-doorway-at-night",
+     "seen": "A woman stands near an elevator and then walks through a modern hallway toward an exit door."
     }
    },
    "show": "an elevator with doors opening or closing",
@@ -797,6 +1159,38 @@
      ],
      "url": "https://pixabay.com/videos/id-9636/",
      "seen": "These frames show large pink hollyhock flowers in the foreground with an apartment building and a garden in the background."
+    },
+    "pixabay_9637": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9637/",
+     "seen": "Close up footage of wild daisies and green grass outdoors."
+    },
+    "pixabay_204803": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-204803/",
+     "seen": "The footage shows a close-up of white peony flower petals instead of bed sheets."
+    },
+    "pixabay_21285": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-21285/",
+     "seen": "These frames show a close-up time-lapse or movement of billowing white cumulus clouds in a dark sky."
+    },
+    "pixabay_9634": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9634/",
+     "seen": "These frames show a close-up view of orange daylilies blooming in a garden."
     }
    },
    "show": "white bed sheets on a bed, close up",
@@ -843,6 +1237,38 @@
      ],
      "url": "https://pixabay.com/videos/id-186535/",
      "seen": "A woman wearing a Santa hat and plaid shirt uses her smartphone in front of a lit Christmas tree."
+    },
+    "pixabay_63749": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-63749/",
+     "seen": "An abandoned, overgrown brick courtyard viewed behind a chain-link fence."
+    },
+    "pixabay_138495": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-138495/",
+     "seen": "The footage shows a long, dimly lit indoor hallway or corridor with tiled floors and glass storefronts."
+    },
+    "pixabay_20267": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-20267/",
+     "seen": "The footage shows an abandoned and ruined interior of a room overgrown with vines and filled with debris."
+    },
+    "pixabay_186537": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-186537/",
+     "seen": "A woman wearing a Santa hat opens a glowing Christmas present in a living room."
     }
    },
    "show": "a quiet living room with a closed door, nobody in it",

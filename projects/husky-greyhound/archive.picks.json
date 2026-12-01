@@ -43,6 +43,76 @@
      },
      "depth_ok": true,
      "near_fraction": 0.414
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1.jpg",
+     "width": 1080,
+     "height": 1378,
+     "downloaded_from": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Baby_Siberian_Husky_of_Kolyma_Wolves_kennel_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+     "dhash": 16556545642185959474,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "A close-up photograph of a fluffy husky puppy with snow sprinkled on its head, outdoors in winter.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.53,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Baby Siberian Husky of Kolyma Wolves kennel (cropped).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Baby_Siberian_Husky_of_Kolyma_Wolves_kennel_(cropped).jpg",
+      "creator": "Kolyma wolves",
+      "date": "2021-02-10 10:09:05",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "siberian husky puppy snow"
+     },
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.638
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_2.jpg",
+     "width": 1400,
+     "height": 700,
+     "downloaded_from": "https://static.vecteezy.com/system/resources/thumbnails/070/855/171/small_2x/siberian-husky-dog-with-blue-eyes-stares-intensely-in-winter-snow-photo.jpg",
+     "dhash": 7518817786663071984,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "A close-up photograph of a Siberian Husky with striking blue eyes outdoors with snow flakes falling.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.49,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Siberian Husky dog with blue eyes stares intensely in winter snow 70855171  Stock Photo at Vecteezy",
+      "page": "https://www.vecteezy.com/photo/70855171-siberian-husky-dog-with-blue-eyes-stares-intensely-in-winter-snow",
+      "creator": "Vecteezy",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "blue eyed siberian husky puppy in snow photo"
+     },
+     "found": "2026-12-02"
     }
    ],
    "checked": 12,
@@ -52,144 +122,2069 @@
    "kind": "extra",
    "cue": "more Siberian Husky photos",
    "breed": "siberian husky",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/husky_extra/husky_extra_0.jpg",
+     "width": 1920,
+     "height": 2560,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Velikaya_Gertsoginya_Anastasija.jpg/1920px-Velikaya_Gertsoginya_Anastasija.jpg",
+     "dhash": 3560504630875264259,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A white Siberian Husky sitting in grass near a wall and fence.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.53,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Velikaya Gertsoginya Anastasija.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Velikaya_Gertsoginya_Anastasija.jpg",
+      "creator": "Northern Siberian Sleddog",
+      "date": "2026-06-26 14:38:36",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Siberian_Husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_extra/husky_extra_1.jpg",
+     "width": 1920,
+     "height": 2400,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%A1%D0%B5%D0%BB%D0%BE_%D0%9E%D1%80%D1%82%D0%B0_%D0%94%D0%B5%D1%80%D0%B5%D1%81%D0%B8%D0%BD%2C_%D0%9A%D0%B0%D1%80%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D1%85%D0%B0%D1%81%D0%BA%D0%B8.jpg/1920px-%D0%A1%D0%B5%D0%BB%D0%BE_%D0%9E%D1%80%D1%82%D0%B0_%D0%94%D0%B5%D1%80%D0%B5%D1%81%D0%B8%D0%BD%2C_%D0%9A%D0%B0%D1%80%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D1%85%D0%B0%D1%81%D0%BA%D0%B8.jpg",
+     "dhash": 5461181239157424172,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A Siberian Husky resting in the shade underneath a large vehicle.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Село Орта Дересин, Карагандинская область, хаски.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Село_Орта_Дересин,_Карагандинская_область,_хаски.jpg",
+      "creator": "ElenaLitera",
+      "date": "2026-06-04 16:52:50",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Siberian_Husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_extra/husky_extra_2.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Siberianhuskywhite1.jpg/1920px-Siberianhuskywhite1.jpg",
+     "dhash": 7554912502971336218,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A white Siberian Husky sleeping curled up on a patterned blanket on a couch.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.49,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberianhuskywhite1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberianhuskywhite1.jpg",
+      "creator": "John A. Taylor",
+      "date": "2010-08-17 23:44:18",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Siberian_Husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_extra/husky_extra_3.jpg",
+     "width": 1280,
+     "height": 586,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Siberian_Husky_heterchromia_edit.jpg/1280px-Siberian_Husky_heterchromia_edit.jpg",
+     "dhash": 5316720269391524592,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A close-up photograph of a Siberian Husky's face, highlighting its distinct heterochromatic eyes.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian Husky heterchromia edit.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_Husky_heterchromia_edit.jpg",
+      "creator": "user:Przykuta, corrected by Pharaoh Hound",
+      "date": "01.10.06. Edit performed on February 25, 2007",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "query": "incategory:Siberian_Husky"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Siberian Husky 03(js), Nome (Alaska).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Siberian_Husky_03(js),_Nome_(Alaska).jpg",
-    "depicts": "Several Siberian Huskies wearing harnesses and attached to pull lines."
-   }
+   "closest_rejected": null
   },
   "husky_sled": {
    "kind": "extra",
    "cue": "Siberian Huskies pulling sleds",
    "breed": "siberian husky",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_0.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Husky_trekkhunder_sled_dogs_-6.JPG/1920px-Husky_trekkhunder_sled_dogs_-6.JPG",
+     "dhash": 7551074696121722852,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "Siberian Huskies pulling a dog sled over snow on a sunny winter day.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.55,
+      "subject_y": 0.65,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Husky trekkhunder sled dogs -6.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-6.JPG",
+      "creator": "Øyvind Holmstad",
+      "date": "2014-04-19 13:47:36",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_1.jpg",
+     "width": 960,
+     "height": 638,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Winterdance_Canada_Dog_Sledding_Huskies_%284834248241%29.jpg/960px-Winterdance_Canada_Dog_Sledding_Huskies_%284834248241%29.jpg",
+     "dhash": 9277545173368122380,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "Siberian Huskies are pulling a dog sled through a snowy forest.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.55,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Winterdance Canada Dog Sledding Huskies (4834248241).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Winterdance_Canada_Dog_Sledding_Huskies_(4834248241).jpg",
+      "creator": "EveryDamnNameIsInUse",
+      "date": "2010-01-04 20:07",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_2.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Husky_trekkhunder_sled_dogs_-7.JPG/1920px-Husky_trekkhunder_sled_dogs_-7.JPG",
+     "dhash": 15626589437203572446,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A team of Siberian Huskies pulling a dog sled across a snowy landscape.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.62,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Husky trekkhunder sled dogs -7.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-7.JPG",
+      "creator": "Øyvind Holmstad",
+      "date": "2014-04-19 13:47:36",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_3.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Husky_trekkhunder_sled_dogs_-3.JPG/1920px-Husky_trekkhunder_sled_dogs_-3.JPG",
+     "dhash": 16483412861435165868,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A team of Siberian Huskies pulling a sled across a snowy landscape.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Husky trekkhunder sled dogs -3.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-3.JPG",
+      "creator": "Øyvind Holmstad",
+      "date": "2014-04-19 13:31:51",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_4.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Husky_trekkhunder_sled_dogs_-4.JPG/1920px-Husky_trekkhunder_sled_dogs_-4.JPG",
+     "dhash": 877690268857582531,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A team of sled dogs pulling a dog sled with people standing nearby in a snowy mountain landscape.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.55,
+      "subject_y": 0.65,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Husky trekkhunder sled dogs -4.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-4.JPG",
+      "creator": "Øyvind Holmstad",
+      "date": "2014-04-19 13:33:03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/husky_sled/husky_sled_5.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Husky_trekkhunder_sled_dogs_-5.JPG/1920px-Husky_trekkhunder_sled_dogs_-5.JPG",
+     "dhash": 11428132557589789560,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.9,
+      "depicts": "A photograph of people and dogs pulling a sled over snow under a bright blue sky.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.65,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Husky trekkhunder sled dogs -5.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-5.JPG",
+      "creator": "Øyvind Holmstad",
+      "date": "2014-04-19 13:33:20",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Sled_dogs husky"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Husky trekkhunder sled dogs -6.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-6.JPG",
-    "depicts": "Siberian Huskies pulling a dog sled over snow on a sunny winter day."
-   }
+   "closest_rejected": null
   },
   "greyhound_extra": {
    "kind": "extra",
    "cue": "more Greyhound photos",
    "breed": "greyhound",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_0.jpg",
+     "width": 1920,
+     "height": 984,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Greyhound_Sleeping.jpg/1920px-Greyhound_Sleeping.jpg",
+     "dhash": 12064666266271366237,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A greyhound resting upside down in a dog bed.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.35,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Greyhound Sleeping.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Greyhound_Sleeping.jpg",
+      "creator": "Levethane",
+      "date": "2019-01-22",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Greyhound"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_1.jpg",
+     "width": 1920,
+     "height": 2560,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Greyhound_smiling.JPG/1920px-Greyhound_smiling.JPG",
+     "dhash": 17356921512977994549,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A brindle greyhound resting happily on a soft couch.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.51,
+      "subject_y": 0.55,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Greyhound smiling.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Greyhound_smiling.JPG",
+      "creator": "L. Bower",
+      "date": "2015-03-25 15:14:21",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Greyhound"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2.jpg",
+     "width": 1280,
+     "height": 1047,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Sighthound_head.jpg/1280px-Sighthound_head.jpg",
+     "dhash": 13525214963768415154,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A white and fawn greyhound resting comfortably on a couch next to a pillow.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.54,
+      "subject_y": 0.51,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Sighthound head.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sighthound_head.jpg",
+      "creator": "Badgernet",
+      "date": "2010-10-10",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Greyhound"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3.jpg",
+     "width": 960,
+     "height": 720,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Greyhound_resting_in_sunbeam.jpg/960px-Greyhound_resting_in_sunbeam.jpg",
+     "dhash": 222421804303112691,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A light brown Greyhound resting comfortably on a dog bed indoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.35,
+      "subject_y": 0.38,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Greyhound resting in sunbeam.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Greyhound_resting_in_sunbeam.jpg",
+      "creator": "Chaoticfluffy",
+      "date": "2010-09-21 01:00:26",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Greyhound"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5.jpg",
+     "width": 1920,
+     "height": 1471,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Greyhound...JPG/1920px-Greyhound...JPG",
+     "dhash": 14284654719884579696,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A brindle and white greyhound standing on grass outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.49,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Greyhound...JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Greyhound...JPG",
+      "creator": "Adam.J.W.C.",
+      "date": "2009-01",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "query": "incategory:Greyhound"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Sighthound head.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sighthound_head.jpg",
-    "depicts": "A white and fawn greyhound resting comfortably on a couch next to a pillow."
-   }
+   "closest_rejected": null
   },
   "pitbull_extra": {
    "kind": "extra",
    "cue": "more American Pit Bull Terrier photos",
    "breed": "american pit bull terrier",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_0.jpg",
+     "width": 2400,
+     "height": 3000,
+     "downloaded_from": "https://images.pexels.com/photos/29985318/pexels-photo-29985318/free-photo-of-happy-american-pit-bull-terrier-sitting-outdoors.jpeg",
+     "dhash": 16552300849750626384,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A happy American Pit Bull Terrier looking up with its tongue out.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.49,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "Happy American Pit Bull Terrier Sitting Outdoors · Free Stock Photo",
+      "page": "https://www.pexels.com/photo/happy-american-pit-bull-terrier-sitting-outdoors-29985318/",
+      "creator": "Pexels",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "american pit bull terrier dog photo happy"
+     },
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.279
+    },
+    {
+     "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_1.jpg",
+     "width": 1920,
+     "height": 1275,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Caminata_por_los_perros_y_animales_Maracaibo_2012_%2833%29.jpg/1920px-Caminata_por_los_perros_y_animales_Maracaibo_2012_%2833%29.jpg",
+     "dhash": 5285278300047683732,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A calm light brown American Pit Bull Terrier standing on a paved outdoor area on a leash held by a person.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.44,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Caminata por los perros y animales Maracaibo 2012 (33).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Caminata_por_los_perros_y_animales_Maracaibo_2012_(33).jpg",
+      "creator": "Wilfredor",
+      "date": "2012-11-03 08:22:10",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:American_Pit_Bull_Terrier"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_3.jpg",
+     "width": 1920,
+     "height": 2464,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Shake_on_you_%2815479251566%29.jpg/1920px-Shake_on_you_%2815479251566%29.jpg",
+     "dhash": 16411918980642714545,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A tan and white American Pit Bull Terrier walking across wet rocks.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.51,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Shake on you (15479251566).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shake_on_you_(15479251566).jpg",
+      "creator": "Sheila Sund from Salem, United States",
+      "date": "2014-09-14 17:02",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:American_Pit_Bull_Terrier"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4.jpg",
+     "width": 1920,
+     "height": 1555,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Pit_Bull_1.jpg/1920px-Pit_Bull_1.jpg",
+     "dhash": 16359182652797085643,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A brown American Pit Bull Terrier standing on a paved walkway on a leash.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.53,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Pit Bull 1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pit_Bull_1.jpg",
+      "creator": "Sciencia58",
+      "date": "2023-02-09",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:American_Pit_Bull_Terrier"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5.jpg",
+     "width": 1920,
+     "height": 1920,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Voodoo_the_pitbull.jpg/1920px-Voodoo_the_pitbull.jpg",
+     "dhash": 1345898466209834807,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A black American Pit Bull Terrier standing in a grassy area with its mouth slightly open.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.44,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Voodoo the pitbull.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Voodoo_the_pitbull.jpg",
+      "creator": "2dogspaws",
+      "date": "2019-05-25 14:11:10",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:American_Pit_Bull_Terrier"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Caminata por los perros y animales Maracaibo 2012 (38).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Caminata_por_los_perros_y_animales_Maracaibo_2012_(38).jpg",
-    "depicts": "A young smiling girl hugging a happy American Pit Bull Terrier outdoors."
-   }
+   "closest_rejected": null
   },
   "golden_extra": {
    "kind": "extra",
    "cue": "more Golden Retriever photos",
    "breed": "golden retriever",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_0.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/A_Golden_Retriever-9_%28Barras%29.JPG/1920px-A_Golden_Retriever-9_%28Barras%29.JPG",
+     "dhash": 14924701951558034752,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A Golden Retriever is lying down on the grass in a backyard.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.54,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "A Golden Retriever-9 (Barras).JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-9_(Barras).JPG",
+      "creator": "Barras",
+      "date": "2012-04-07",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_1.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_Golden_Retriever-2_%28Barras%29.JPG/1920px-A_Golden_Retriever-2_%28Barras%29.JPG",
+     "dhash": 13035552128883436435,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A Golden Retriever standing on a dirt path in a wooded area covered with fallen leaves.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "A Golden Retriever-2 (Barras).JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-2_(Barras).JPG",
+      "creator": "Barras",
+      "date": "2012-03-31",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_2.jpg",
+     "width": 960,
+     "height": 638,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Golden_Retriever_Hund_Dog.JPG/960px-Golden_Retriever_Hund_Dog.JPG",
+     "dhash": 17358221184782278606,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a healthy adult Golden Retriever outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.49,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Golden Retriever Hund Dog.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_Hund_Dog.JPG",
+      "creator": "Kintaiyo",
+      "date": "02.07.2005",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_3.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Golden_Retriever_2020_4.jpg/1920px-Golden_Retriever_2020_4.jpg",
+     "dhash": 17362072459497073387,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.99,
+      "depicts": "A Golden Retriever sitting on grass covered with fallen leaves.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Golden Retriever 2020 4.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2020_4.jpg",
+      "creator": "Johannnes89",
+      "date": "2020-12-12 15:29:34",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_4.jpg",
+     "width": 960,
+     "height": 861,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Golden_Retriever_2.JPG/960px-Golden_Retriever_2.JPG",
+     "dhash": 9857334261697496798,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "A Golden Retriever standing indoors on a blue floor.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.51,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Golden Retriever 2.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2.JPG",
+      "creator": "Canarian",
+      "date": "2008-12-13 17:38:42",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/golden_extra/golden_extra_5.jpg",
+     "width": 1920,
+     "height": 1442,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Vitoria_-_Campo_de_los_Palacios_-_Fuente_03.jpg/1920px-Vitoria_-_Campo_de_los_Palacios_-_Fuente_03.jpg",
+     "dhash": 13232738999024638586,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A Golden Retriever drinking water from a public fountain operated by a person.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.72,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Vitoria - Campo de los Palacios - Fuente 03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Campo_de_los_Palacios_-_Fuente_03.jpg",
+      "creator": "Basotxerri",
+      "date": "2017-09-03 12:50:25",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Golden_Retriever"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "A Golden Retriever-9 (Barras).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-9_(Barras).JPG",
-    "depicts": "A Golden Retriever is lying down on the grass in a backyard."
-   }
+   "closest_rejected": null
   },
   "chihuahua_extra": {
    "kind": "extra",
    "cue": "more Chihuahua photos",
    "breed": "chihuahua",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_0.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Alicia_Gauthier_2017_%28Unsplash%29.jpg/1920px-Alicia_Gauthier_2017_%28Unsplash%29.jpg",
+     "dhash": 4812744976361113840,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a small tan Chihuahua resting indoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.55,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Alicia Gauthier 2017 (Unsplash).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alicia_Gauthier_2017_(Unsplash).jpg",
+      "creator": "Alicia Gauthier femalecamper",
+      "date": "2017-05-07",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Racib%C3%B3rz_2007_064.jpg/1920px-Racib%C3%B3rz_2007_064.jpg",
+     "dhash": 17779147906011547560,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A long-haired Chihuahua dog sitting on grass next to a person's legs.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.51,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Racibórz 2007 064.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Racibórz_2007_064.jpg",
+      "creator": "Pleple2000",
+      "date": "2007-06",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2.jpg",
+     "width": 1920,
+     "height": 1532,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Petcon_%2881110%29a.jpg/1920px-Petcon_%2881110%29a.jpg",
+     "dhash": 13165063858377783031,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A long-haired Chihuahua wearing a leopard-print outfit.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.35,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Petcon (81110)a.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Petcon_(81110)a.jpg",
+      "creator": "Rhododendrites",
+      "date": "2018-11-18 14:09:08",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_3.jpg",
+     "width": 1920,
+     "height": 2880,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Chihuahua_sitting.jpg/1920px-Chihuahua_sitting.jpg",
+     "dhash": 10420141168278452254,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A small Chihuahua dog sitting on a bed.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.53,
+      "subject_y": 0.49,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Chihuahua sitting.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Chihuahua_sitting.jpg",
+      "creator": "sirraychen",
+      "date": "2008-01-21 17:35:26",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Chihuahua_Lupe.jpg/1920px-Chihuahua_Lupe.jpg",
+     "dhash": 10129956570604043280,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A small black and tan Chihuahua standing in a kitchen near a food bowl.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.22,
+      "subject_y": 0.35,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Chihuahua Lupe.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Chihuahua_Lupe.jpg",
+      "creator": "Sdosmil77",
+      "date": "2017-10-23",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5.jpg",
+     "width": 960,
+     "height": 1392,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Chihuahua-black-with-marks.jpg/960px-Chihuahua-black-with-marks.jpg",
+     "dhash": 3471465003296196099,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A small black and tan Chihuahua sitting indoors while holding a yellow and green toy in its mouth.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.49,
+      "subject_y": 0.47,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Chihuahua-black-with-marks.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Chihuahua-black-with-marks.jpg",
+      "creator": "Mjcruz",
+      "date": "2020-02-01",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Chihuahua_(dog)"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Petcon (81110)a.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Petcon_(81110)a.jpg",
-    "depicts": "A long-haired Chihuahua wearing a leopard-print outfit."
-   }
+   "closest_rejected": null
   },
   "great_dane_extra": {
    "kind": "extra",
    "cue": "more Great Dane photos",
    "breed": "great dane",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_0.jpg",
+     "width": 1920,
+     "height": 1284,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Hondententoonstelling_in_RAI%2C_Amsterdam_winnaar_met_Duitse_Dog%2C_Bestanddeelnr_924-0316.jpg/1920px-Hondententoonstelling_in_RAI%2C_Amsterdam_winnaar_met_Duitse_Dog%2C_Bestanddeelnr_924-0316.jpg",
+     "dhash": 13138352296684976240,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A historical photograph of a man holding a harlequin Great Dane in a crowded indoor setting.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.65,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Hondententoonstelling in RAI, Amsterdam winnaar met Duitse Dog, Bestanddeelnr 924-0316.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hondententoonstelling_in_RAI,_Amsterdam_winnaar_met_Duitse_Dog,_Bestanddeelnr_924-0316.jpg",
+      "creator": "Rob Mieremet / Anefo",
+      "date": "1970-11-22",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Great_Dane"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_1.jpg",
+     "width": 1920,
+     "height": 2897,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Hondententoonstelling_in_RAI%2C_Amsterdam_winnaar_met_Duitse_Dog%2C_Bestanddeelnr_924-0317.jpg/1920px-Hondententoonstelling_in_RAI%2C_Amsterdam_winnaar_met_Duitse_Dog%2C_Bestanddeelnr_924-0317.jpg",
+     "dhash": 216894648080584395,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A man hugging a large harlequin Great Dane standing on its hind legs at an event.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.55,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Hondententoonstelling in RAI, Amsterdam winnaar met Duitse Dog, Bestanddeelnr 924-0317.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hondententoonstelling_in_RAI,_Amsterdam_winnaar_met_Duitse_Dog,_Bestanddeelnr_924-0317.jpg",
+      "creator": "Rob Mieremet / Anefo",
+      "date": "1970-11-22",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Great_Dane"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2.jpg",
+     "width": 1920,
+     "height": 1037,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Mt._Comfort_Airport_%282755918195%29.jpg/1920px-Mt._Comfort_Airport_%282755918195%29.jpg",
+     "dhash": 1508825483769031874,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A blue Great Dane lying in the grass in front of an airplane landing gear.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.44,
+      "subject_y": 0.53,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Mt. Comfort Airport (2755918195).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mt._Comfort_Airport_(2755918195).jpg",
+      "creator": "Serge Melki from Indianapolis, USA",
+      "date": "2008-08-09 13:25",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Great_Dane"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_3.jpg",
+     "width": 1920,
+     "height": 1279,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Great_dane_%28495409142%29.jpg/1920px-Great_dane_%28495409142%29.jpg",
+     "dhash": 17791108151306070232,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A harlequin Great Dane standing outdoors on a gravel path wearing a small party hat.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.49,
+      "subject_y": 0.54,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Great dane (495409142).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Great_dane_(495409142).jpg",
+      "creator": "Lian Chang from New York City",
+      "date": "2007-05-12 20:04",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Great_Dane"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5.jpg",
+     "width": 960,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Great_Dane_%285009486965%29.jpg/960px-Great_Dane_%285009486965%29.jpg",
+     "dhash": 5693398232399809379,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a large black Great Dane wearing a collar and leash indoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.53,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Great Dane (5009486965).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Great_Dane_(5009486965).jpg",
+      "creator": "Rexness",
+      "date": "2010-09-20 11:12",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "query": "incategory:Great_Dane"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Great dane (495409142).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Great_dane_(495409142).jpg",
-    "depicts": "A harlequin Great Dane standing outdoors on a gravel path wearing a small party hat."
-   }
+   "closest_rejected": null
   },
   "sphynx_cat": {
    "kind": "extra",
    "cue": "Sphynx cat photos",
    "breed": "sphynx",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_0.jpg",
+     "width": 1920,
+     "height": 1519,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Cat_Sphynx._Kittens._img_20.jpg/1920px-Cat_Sphynx._Kittens._img_20.jpg",
+     "dhash": 1823156507897110412,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An adult Sphynx cat lying on a white blanket nursing several hairless kittens.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Cat Sphynx. Kittens. img 20.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cat_Sphynx._Kittens._img_20.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-16 17:39:10",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1.jpg",
+     "width": 1920,
+     "height": 1304,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Sphynx_-_cat._img_008.jpg/1920px-Sphynx_-_cat._img_008.jpg",
+     "dhash": 5890109548186536568,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A healthy Sphynx cat lying on its back and looking at the camera.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Sphynx - cat. img 008.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sphynx_-_cat._img_008.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-24 17:02:29",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2.jpg",
+     "width": 1920,
+     "height": 1336,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Gato_Sphynx.jpg/1920px-Gato_Sphynx.jpg",
+     "dhash": 13871254538663901703,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a hairless Sphynx cat with wrinkled skin and large ears.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Gato Sphynx.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Gato_Sphynx.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-24 17:11:46",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3.jpg",
+     "width": 1920,
+     "height": 1342,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cat_Sphynx._Kittens._img_11.jpg/1920px-Cat_Sphynx._Kittens._img_11.jpg",
+     "dhash": 3919689696917559062,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A photograph of a healthy and calm Sphynx kitten with wrinkled skin and large ears.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.54,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Cat Sphynx. Kittens. img 11.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cat_Sphynx._Kittens._img_11.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-16 17:16:08",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_4.jpg",
+     "width": 1920,
+     "height": 2226,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/1_adult_cat_Sphynx._img_047.jpg/1920px-1_adult_cat_Sphynx._img_047.jpg",
+     "dhash": 6972807299241840614,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a healthy, calm Sphynx cat with wrinkled skin and large ears.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "1 adult cat Sphynx. img 047.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:1_adult_cat_Sphynx._img_047.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-16 16:35:05",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_5.jpg",
+     "width": 1920,
+     "height": 2829,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sphynx_-_cat._img_014.jpg/1920px-Sphynx_-_cat._img_014.jpg",
+     "dhash": 8733481944842899102,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A close-up photograph of a Sphynx cat looking towards the camera.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.35,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Sphynx - cat. img 014.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sphynx_-_cat._img_014.jpg",
+      "creator": "Dmitry Makeev",
+      "date": "2016-04-24 17:09:56",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "sphynx cat"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Cat Sphynx. Kittens. img 11.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cat_Sphynx._Kittens._img_11.jpg",
-    "depicts": "A photograph of a healthy and calm Sphynx kitten with wrinkled skin and large ears."
-   }
+   "closest_rejected": null
   },
   "siberian_cat": {
    "kind": "extra",
    "cue": "Siberian cat photos",
    "breed": "siberian",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_0.jpg",
+     "width": 1280,
+     "height": 1707,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Siberian_cat_in_summercoat.JPG/1280px-Siberian_cat_in_summercoat.JPG",
+     "dhash": 15025878543357204987,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A fluffy long-haired Siberian cat sitting on a wooden fence outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.38,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian cat in summercoat.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_cat_in_summercoat.JPG",
+      "creator": "Roswitha BuddeCattery vom Hohen Timp",
+      "date": "2011-10-31",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_1.jpg",
+     "width": 960,
+     "height": 1259,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Siberian_cat_in_summercoat_%28cropped2%29.JPG/960px-Siberian_cat_in_summercoat_%28cropped2%29.JPG",
+     "dhash": 11684218623641449692,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A long-haired Siberian cat sitting on a wooden rail outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.35,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian cat in summercoat (cropped2).JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_cat_in_summercoat_(cropped2).JPG",
+      "creator": "Roswitha BuddeCattery vom Hohen Timp",
+      "date": "2011-10-31",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_2.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Siberian_black_tabby_blotched_cat_03.jpg/1920px-Siberian_black_tabby_blotched_cat_03.jpg",
+     "dhash": 7093752365553049929,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A close-up photograph of a long-haired tabby cat, likely a Siberian or similar forest cat breed, looking toward the camera.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.53,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian black tabby blotched cat 03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_black_tabby_blotched_cat_03.jpg",
+      "creator": "Tadeáš Bednarz",
+      "date": "2019-02-15 18:58:11",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_3.jpg",
+     "width": 1920,
+     "height": 1023,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Sleeping_Siberian_Cat.jpg/1920px-Sleeping_Siberian_Cat.jpg",
+     "dhash": 6964284782652667685,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A long-haired cat sleeping curled up on a patterned cushion.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.52,
+      "subject_y": 0.44,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Sleeping Siberian Cat.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sleeping_Siberian_Cat.jpg",
+      "creator": "Puedes",
+      "date": "2021-06-04 10:08:35",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_4.jpg",
+     "width": 1920,
+     "height": 2560,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Siberian_cat_9.jpg/1920px-Siberian_cat_9.jpg",
+     "dhash": 14105419933286844123,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A long-haired tabby cat sitting outside in front of glass doors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.54,
+      "subject_y": 0.48,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian cat 9.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_cat_9.jpg",
+      "creator": "Medinabegim",
+      "date": "2023-12-18 13:59:11",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_5.jpg",
+     "width": 1920,
+     "height": 2880,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Siberian_black_tabby_blotched_cat_01.jpg/1920px-Siberian_black_tabby_blotched_cat_01.jpg",
+     "dhash": 8553174589599390964,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A fluffy long-haired kitten sitting behind a shoe.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.43,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Siberian black tabby blotched cat 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Siberian_black_tabby_blotched_cat_01.jpg",
+      "creator": "Tadeáš Bednarz",
+      "date": "2019-02-16 09:37:23",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "siberian cat"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Siberian cat in summercoat.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Siberian_cat_in_summercoat.JPG",
-    "depicts": "A fluffy long-haired Siberian cat sitting on a wooden fence outdoors."
-   }
+   "closest_rejected": null
   },
   "border_collie_extra": {
    "kind": "extra",
    "cue": "more Border Collie photos",
    "breed": "border collie",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_0.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Border_Collie_at_beach.jpg/1920px-Border_Collie_at_beach.jpg",
+     "dhash": 11859726289594294496,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A black and white Border Collie standing on a sandy beach with its tongue out.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Border Collie at beach.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Border_Collie_at_beach.jpg",
+      "creator": "Rebeccakhawk",
+      "date": "2018-04-11 02:23:21",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Border_collie_noir_et_blanc_trottant.jpg/1920px-Border_collie_noir_et_blanc_trottant.jpg",
+     "dhash": 17578635795043312112,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.98,
+      "depicts": "A black and white Border Collie running on a dirt ground in front of a metal fence.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.49,
+      "subject_y": 0.51,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Border collie noir et blanc trottant.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Border_collie_noir_et_blanc_trottant.jpg",
+      "creator": "Aliénor Wayne",
+      "date": "2022-07-16 09:53:09",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2.jpg",
+     "width": 1920,
+     "height": 1282,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Moutons_g%C3%A9r%C3%A9s_par_un_border_collie.jpg/1920px-Moutons_g%C3%A9r%C3%A9s_par_un_border_collie.jpg",
+     "dhash": 11975133087401917680,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A Border Collie herding sheep in a grassy field.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": false,
+      "subject_x": 0.53,
+      "subject_y": 0.55,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Moutons gérés par un border collie.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Moutons_gérés_par_un_border_collie.jpg",
+      "creator": "Aliénor Wayne",
+      "date": "2026-09-20 16:47:58",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Frankie_the_Border_Collie_%28aka_%22Border_Collie_Frankie%22%29.jpg/1920px-Frankie_the_Border_Collie_%28aka_%22Border_Collie_Frankie%22%29.jpg",
+     "dhash": 6528180863279853170,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A black and white Border Collie wearing a bow tie is sitting up on its hind legs in front of a green hedge.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.35,
+      "subject_y": 0.55,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Frankie the Border Collie (aka \"Border Collie Frankie\").jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Frankie_the_Border_Collie_(aka_\"Border_Collie_Frankie\").jpg",
+      "creator": "Artgeller",
+      "date": "2019-12-29",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4.jpg",
+     "width": 1920,
+     "height": 1280,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Border_collie_dog_snow_sephia.jpg/1920px-Border_collie_dog_snow_sephia.jpg",
+     "dhash": 8869319018724911077,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A close-up photograph of a black and white Border Collie in the snow.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Border collie dog snow sephia.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Border_collie_dog_snow_sephia.jpg",
+      "creator": "Michelle Buntin",
+      "date": "Not given\n\nTransferred by Fæ on 2013-02-25",
+      "license": "Public domain",
+      "license_url": "",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5.jpg",
+     "width": 1920,
+     "height": 1535,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/A_Red_Border_Collie.jpg/1920px-A_Red_Border_Collie.jpg",
+     "dhash": 14612816555598963832,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A brown and white Border Collie standing in the grass.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.52,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "A Red Border Collie.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Red_Border_Collie.jpg",
+      "creator": "sally9258",
+      "date": "2008-08-23 11:16:05",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Border_Collie"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "Border Collie at beach.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Border_Collie_at_beach.jpg",
-    "depicts": "A black and white Border Collie standing on a sandy beach with its tongue out."
-   }
+   "closest_rejected": null
   },
   "bulldog_extra": {
    "kind": "extra",
    "cue": "more Bulldog photos",
    "breed": "bulldog",
-   "status": "missing",
-   "images": [],
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0.jpg",
+     "width": 1920,
+     "height": 1621,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/AKC_English_Bulldog_Great_Falls_June_2011.jpg/1920px-AKC_English_Bulldog_Great_Falls_June_2011.jpg",
+     "dhash": 11176009344899030812,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A real photograph of a healthy English Bulldog sitting on a floor on a leash next to a handler.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.44,
+      "subject_y": 0.49,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "AKC English Bulldog Great Falls June 2011.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:AKC_English_Bulldog_Great_Falls_June_2011.jpg",
+      "creator": "SheltieBoy",
+      "date": "2011-06-25 08:51:20",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1.jpg",
+     "width": 1280,
+     "height": 931,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/English_Bulldog_-Dog-220489-1280.jpg/1280px-English_Bulldog_-Dog-220489-1280.jpg",
+     "dhash": 11265986077814859681,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "A healthy English Bulldog standing on green grass outdoors.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.45,
+      "subject_y": 0.52,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "English Bulldog -Dog-220489-1280.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:English_Bulldog_-Dog-220489-1280.jpg",
+      "creator": "https://pixabay.com/pt/users/kaz-19203/",
+      "date": "2013-11-28",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2.jpg",
+     "width": 1280,
+     "height": 1699,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ott%C5%AFv_slovn%C3%ADk_nau%C4%8Dn%C3%BD_-_obr%C3%A1zek_%C4%8D._3086.JPG/1280px-Ott%C5%AFv_slovn%C3%ADk_nau%C4%8Dn%C3%BD_-_obr%C3%A1zek_%C4%8D._3086.JPG",
+     "dhash": 15840135633808904179,
+     "gemini": {
+      "matches": true,
+      "confidence": 1.0,
+      "depicts": "An old photograph of an English Bulldog head study.",
+      "image_kind": "engraving_or_print",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.44,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Ottův slovník naučný - obrázek č. 3086.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Ottův_slovník_naučný_-_obrázek_č._3086.JPG",
+      "creator": "Hadonos",
+      "date": "2014-07-25 08:10:03",
+      "license": "Public domain",
+      "license_url": "",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3.jpg",
+     "width": 1920,
+     "height": 1440,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Oates_The_Bulldog%2C_light_conformation.jpg/1920px-Oates_The_Bulldog%2C_light_conformation.jpg",
+     "dhash": 17139508193669656934,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A white English bulldog standing on a sandy beach near the water.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.49,
+      "subject_y": 0.42,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Oates The Bulldog, light conformation.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Oates_The_Bulldog,_light_conformation.jpg",
+      "creator": "Andrea Arden",
+      "date": "2008-06-09 08:38:40",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_4.jpg",
+     "width": 1920,
+     "height": 2560,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/English_Bulldog_Ouside.jpg/1920px-English_Bulldog_Ouside.jpg",
+     "dhash": 14540189947915079471,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An English Bulldog standing on a stone patio near a stone wall.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.5,
+      "subject_y": 0.5,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "English Bulldog Ouside.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:English_Bulldog_Ouside.jpg",
+      "creator": "OtisGD",
+      "date": "2026-03-06",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    },
+    {
+     "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5.jpg",
+     "width": 1280,
+     "height": 854,
+     "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Stilyagi_film1.jpg/1280px-Stilyagi_film1.jpg",
+     "dhash": 4630030934587092619,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "An English Bulldog resting in the passenger seat of a red vintage convertible car with several people around.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.43,
+      "subject_y": 0.81,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "wikimedia_commons",
+      "title": "Stilyagi film1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Stilyagi_film1.jpg",
+      "creator": "Tatyana Pankratova",
+      "date": "2007-06-22",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "query": "incategory:Bulldog"
+     },
+     "found": "2026-12-02"
+    }
+   ],
    "checked": 12,
-   "closest_rejected": {
-    "title": "AKC English Bulldog Great Falls June 2011.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:AKC_English_Bulldog_Great_Falls_June_2011.jpg",
-    "depicts": "A real photograph of a healthy English Bulldog sitting on a floor on a leash next to a handler."
-   }
+   "closest_rejected": null
   }
  }
 }

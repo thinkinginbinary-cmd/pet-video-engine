@@ -68,7 +68,8 @@
   "1": [
    "husky_sled",
    "husky_extra",
-   "greyhound_extra"
+   "greyhound_extra",
+   "husky_snow_puppy"
   ],
   "2": [
    "pitbull_extra",

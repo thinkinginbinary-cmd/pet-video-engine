@@ -501,7 +501,13 @@ class Planner:
                 beats[-1]["durationInFrames"] += left  # too short to cut to: the previous shot holds
                 cursor_add(left)
                 return
-            for vis, n, note, slow in self.seq.fill(cursor, until, ci, items if items is not None else self.cfg["chapterItems"][str(ci)], why,
+            if items is None:
+                # Between named lines only the chapter's own breed (or items of no breed) is shown: in a versus
+                # chapter the second breed appears only while a line names it (right breed, never a stand-in).
+                cb = self.cfg["chapterBreed"][ci]
+                items = [it for it in self.cfg["chapterItems"][str(ci)]
+                         if (self.picks.get(it) or {}).get("breed") in (None, "", cb) or it == first_item]
+            for vis, n, note, slow in self.seq.fill(cursor, until, ci, items, why,
                                                     first_item=first_item, slow_region=slow_region):
                 add(vis, n, note, ci, slow)
 

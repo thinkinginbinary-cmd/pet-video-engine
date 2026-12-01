@@ -90,5 +90,141 @@
     "interest": 3
    }
   ]
+ },
+ "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1.jpg": {
+  "item": "husky_snow_puppy",
+  "width": 1080,
+  "height": 1378,
+  "hires": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1_x2.jpg",
+  "regions": [
+   {
+    "what": "the fluffy husky puppy",
+    "box": [
+     0.085,
+     0.093,
+     1.0,
+     1.0
+    ],
+    "phrase": "the husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the puppy's head with snow",
+    "box": [
+     0.091,
+     0.094,
+     0.888,
+     0.558
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the puppy's blue eyes",
+    "box": [
+     0.287,
+     0.4975,
+     0.663,
+     0.6175
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the puppy's left ear",
+    "box": [
+     0.115,
+     0.094,
+     0.375,
+     0.451
+    ],
+    "phrase": "left ear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "snow sprinkled on its head",
+    "box": [
+     0.342,
+     0.182,
+     0.69,
+     0.532
+    ],
+    "phrase": "snow",
+    "motion": "none",
+    "interest": 5
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_0.jpg": {
+  "item": "pitbull_extra",
+  "width": 2400,
+  "height": 3000,
+  "hires": null,
+  "regions": [
+   {
+    "what": "American Pit Bull Terrier",
+    "box": [
+     0.14,
+     0.113,
+     0.761,
+     0.928
+    ],
+    "phrase": "American Pit Bull Terriers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Tongue and mouth",
+    "box": [
+     0.298,
+     0.363,
+     0.67,
+     0.706
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Eyes",
+    "box": [
+     0.3065,
+     0.2545,
+     0.4265,
+     0.3745
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "ears",
+    "box": [
+     0.138,
+     0.113,
+     0.756,
+     0.3
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "paws",
+    "box": [
+     0.231,
+     0.737,
+     0.6,
+     0.925
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
  }
 }
