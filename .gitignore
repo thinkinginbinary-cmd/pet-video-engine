@@ -78,3 +78,4 @@ clips-inbox/**/*.png
 # Local-only settings
 .claude/settings.local.json
 backup-target.txt
+cloud-target.txt

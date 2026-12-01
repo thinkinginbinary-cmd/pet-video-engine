@@ -1,7 +1,10 @@
 """Chunked render for a low-memory laptop (8 GB): the video in 30-second pieces, then joined.
 
   tools/.venv/Scripts/python -I tools/render/chunked.py --props out/<p>/plan/props.json --out out/<p>/render/<name>.mp4
-      [--chunk 900] [--lufs -14]
+      [--chunk 900] [--lufs -14] [--parallel 1]
+
+On the laptop everything runs one job at a time (the defaults). On a big cloud machine (colab/render_on_colab.ipynb)
+--parallel renders several pieces and archive moves at once, and RENDER_CONCURRENCY gives each job more browser tabs.
 
 Every browser job runs in its own process (tools/render/render.mjs) with one tab (concurrency 1) and a fresh
 browser that is closed when the job ends, so memory is given back between jobs. A job that fails is retried up to
@@ -25,6 +28,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 import re
 import shutil
 import subprocess
@@ -38,8 +43,20 @@ ROOT = Path(__file__).resolve().parents[2]
 NODE = "node"
 RENDER = str(ROOT / "tools" / "render" / "render.mjs")
 RETRIES = 3
+PARALLEL = 1  # set from --parallel
 W, H = 1920, 1080
 CLIP_VERSION = "archive-move-v1"
+
+
+def run_all(tasks: list) -> None:
+    """Runs the jobs one after another (laptop) or PARALLEL at a time (cloud). The first failure stops the render."""
+    if PARALLEL == 1:
+        for t in tasks:
+            t()
+        return
+    with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+        for f in [ex.submit(t) for t in tasks]:
+            f.result()
 
 
 def log(msg: str) -> None:
@@ -51,10 +68,8 @@ def frames_of(path: Path) -> int:
         return -1
     r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets",
                         "-of", "csv=p=0", str(path)], capture_output=True, text=True)
-    try:
-        return int(r.stdout.strip())
-    except ValueError:
-        return -1
+    m = re.search(r"\d+", r.stdout)  # some ffprobe versions print "90," instead of "90"
+    return int(m.group(0)) if m else -1
 
 
 def loudness(path: Path) -> dict:
@@ -73,8 +88,10 @@ def job(label: str, args: list[str], ok) -> None:
         if r.returncode == 0 and ok():
             return
         log(f"  {label}: failed (exit {r.returncode}){'; retrying in 20 s' if attempt < RETRIES else ''}")
-        # a browser left behind by a crashed job would hold memory: close it before the next try
-        subprocess.run(["taskkill", "/F", "/IM", "chrome-headless-shell.exe"], capture_output=True)
+        # a browser left behind by a crashed job would hold memory: close it before the next try (laptop only: with
+        # several jobs at once it would also close the healthy ones)
+        if os.name == "nt" and PARALLEL == 1:
+            subprocess.run(["taskkill", "/F", "/IM", "chrome-headless-shell.exe"], capture_output=True)
         time.sleep(20)
     raise SystemExit(f"{label}: failed {1 + RETRIES} times; the render stops here (finished pieces are kept)")
 
@@ -147,19 +164,26 @@ def prerender_moves(props: dict, project: str, bundle: str, done_until: int, unt
             todo.append(b)
         start += d
     log(f"archive moves: {len(todo)} to pre-render (once; kept for later runs)")
+    tasks, done = [], []
     for i, b in enumerate(todo, 1):
         vis = {k: v for k, v in b["visual"].items() if k != "prerendered"}
         clip_props = {"visual": vis, "durationInFrames": b["durationInFrames"]}
         key = hashlib.sha1((CLIP_VERSION + json.dumps(clip_props, sort_keys=True)).encode()).hexdigest()[:16]
         out = pub / rel / f"{key}.mp4"
+        done.append((b, out))
         if frames_of(out) != b["durationInFrames"]:
             pf = ROOT / "cache" / "tmp" / f"clip_{key}.json"
             pf.parent.mkdir(parents=True, exist_ok=True)
             pf.write_text(json.dumps(clip_props), encoding="utf-8")
-            part = out.with_suffix(".part.mp4")
-            log(f"  move {i}/{len(todo)}: {b['id']} ({vis.get('archiveId')}, {b['durationInFrames']} frames)")
-            job(f"move {b['id']}", ["clip", bundle, str(pf), str(part)], lambda: frames_of(part) == b["durationInFrames"])
-            part.replace(out)
+
+            def task(b=b, out=out, pf=pf, i=i, vis=vis):
+                part = out.with_suffix(".part.mp4")
+                log(f"  move {i}/{len(todo)}: {b['id']} ({vis.get('archiveId')}, {b['durationInFrames']} frames)")
+                job(f"move {b['id']}", ["clip", bundle, str(pf), str(part)], lambda: frames_of(part) == b["durationInFrames"])
+                part.replace(out)
+            tasks.append(task)
+    run_all(tasks)
+    for b, out in done:
         # the bundle serves a copy of public/ made when it was built: newer clips are copied into it
         served = Path(bundle) / "public" / rel / out.name
         if not served.exists() or served.stat().st_size != out.stat().st_size:
@@ -178,7 +202,10 @@ def main() -> int:
     ap.add_argument("--lufs", type=float, default=-14.0)
     ap.add_argument("--until", type=int, default=None, help="preview: render only frames before this one")
     ap.add_argument("--preview-out", default=None, help="preview: where the short video goes (pieces stay with --out for the full render)")
+    ap.add_argument("--parallel", type=int, default=1, help="pieces rendered at once (1 on the laptop; more on a cloud machine)")
     a = ap.parse_args()
+    global PARALLEL
+    PARALLEL = max(1, a.parallel)
     props_path = ROOT / a.props
     props = json.loads(props_path.read_text(encoding="utf-8"))
     project = props_path.parent.parent.name
@@ -227,10 +254,10 @@ def main() -> int:
     render_props = props_path.with_name("props.render.json")
     render_props.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
 
-    log(f"4. picture: {total} frames in pieces of {a.chunk} (30 s), one browser tab, closed after each piece")
+    log(f"4. picture: {total} frames in pieces of {a.chunk} (30 s), a fresh browser for each piece")
     if a.until and total % a.chunk:
         raise SystemExit("--until must be a whole number of pieces")
-    pieces, cursor = [], 0
+    pieces, cursor, tasks = [], 0, []
     while cursor < total:
         found = [s for s in work.glob(f"seg_{cursor:06d}_*.mp4") if frames_of(s) == int(s.stem.split("_")[2]) - cursor + 1]
         if found:
@@ -241,13 +268,20 @@ def main() -> int:
             continue
         end = min(total, cursor + a.chunk) - 1
         f = work / f"seg_{cursor:06d}_{end:06d}.mp4"
-        part = work / f"seg_{cursor:06d}_{end:06d}.part.mp4"
-        log(f"  frames {cursor}-{end} ({cursor / 30:.0f}-{(end + 1) / 30:.0f} s of {total / 30:.0f} s)")
-        want = end - cursor + 1
-        job(f"piece {cursor}-{end}", ["chunk", bundle, str(render_props), str(part), str(cursor), str(end)], lambda: frames_of(part) == want)
-        part.replace(f)
+
+        def task(cursor=cursor, end=end, f=f):
+            part = work / f"seg_{cursor:06d}_{end:06d}.part.mp4"
+            log(f"  frames {cursor}-{end} ({cursor / 30:.0f}-{(end + 1) / 30:.0f} s of {total / 30:.0f} s)")
+            want = end - cursor + 1
+            job(f"piece {cursor}-{end}", ["chunk", bundle, str(render_props), str(part), str(cursor), str(end)], lambda: frames_of(part) == want)
+            part.replace(f)
+            log(f"  frames {cursor}-{end}: done")
+        tasks.append(task)
         pieces.append(f)
         cursor = end + 1
+    if PARALLEL > 1 and tasks:
+        log(f"  {len(tasks)} piece(s) to render, {PARALLEL} at a time")
+    run_all(tasks)
 
     log("5. soundtrack (voice + sound effects), loudness, joining")
     wav = work / ("soundtrack.wav" if not a.until else f"soundtrack_0_{total}.wav")
