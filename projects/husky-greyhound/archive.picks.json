@@ -1,0 +1,195 @@
+{
+ "items": {
+  "husky_snow_puppy": {
+   "kind": "extra",
+   "cue": "husky puppy in snow, blue eyes (stand-in for the Medford listing photo)",
+   "breed": "siberian husky",
+   "status": "found",
+   "images": [
+    {
+     "file": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_0.jpg",
+     "width": 240,
+     "height": 350,
+     "downloaded_from": "https://static.vecteezy.com/system/resources/thumbnails/061/480/089/small/a-black-and-white-husky-puppy-with-blue-eyes-and-a-red-collar-running-in-the-snow-blurred-background-photo.jpeg",
+     "dhash": 7595756807756631288,
+     "gemini": {
+      "matches": true,
+      "confidence": 0.95,
+      "depicts": "A Siberian Husky puppy with striking blue eyes running through the snow.",
+      "image_kind": "photograph",
+      "ai_generated": false,
+      "watermark_or_logo": false,
+      "readable_text": "",
+      "text_in_margin_only": true,
+      "subject_x": 0.51,
+      "subject_y": 0.45,
+      "distressing": false,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source": "web_image_search",
+      "title": "A black and white husky puppy with blue eyes and a red collar running in  the snow, blurred background 61480089 Stock Photo at Vecteezy",
+      "page": "https://www.vecteezy.com/photo/61480089-a-black-and-white-husky-puppy-with-blue-eyes-and-a-red-collar-running-in-the-snow-blurred-background",
+      "creator": "Vecteezy",
+      "date": "",
+      "license": "unknown (found by web image search; credit and takedown on request)",
+      "license_url": "",
+      "query": "blue eyed siberian husky puppy in snow photo"
+     },
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_0_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.414
+    }
+   ],
+   "checked": 12,
+   "closest_rejected": null
+  },
+  "husky_extra": {
+   "kind": "extra",
+   "cue": "more Siberian Husky photos",
+   "breed": "siberian husky",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Siberian Husky 03(js), Nome (Alaska).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Siberian_Husky_03(js),_Nome_(Alaska).jpg",
+    "depicts": "Several Siberian Huskies wearing harnesses and attached to pull lines."
+   }
+  },
+  "husky_sled": {
+   "kind": "extra",
+   "cue": "Siberian Huskies pulling sleds",
+   "breed": "siberian husky",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Husky trekkhunder sled dogs -6.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Husky_trekkhunder_sled_dogs_-6.JPG",
+    "depicts": "Siberian Huskies pulling a dog sled over snow on a sunny winter day."
+   }
+  },
+  "greyhound_extra": {
+   "kind": "extra",
+   "cue": "more Greyhound photos",
+   "breed": "greyhound",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Sighthound head.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sighthound_head.jpg",
+    "depicts": "A white and fawn greyhound resting comfortably on a couch next to a pillow."
+   }
+  },
+  "pitbull_extra": {
+   "kind": "extra",
+   "cue": "more American Pit Bull Terrier photos",
+   "breed": "american pit bull terrier",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Caminata por los perros y animales Maracaibo 2012 (38).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Caminata_por_los_perros_y_animales_Maracaibo_2012_(38).jpg",
+    "depicts": "A young smiling girl hugging a happy American Pit Bull Terrier outdoors."
+   }
+  },
+  "golden_extra": {
+   "kind": "extra",
+   "cue": "more Golden Retriever photos",
+   "breed": "golden retriever",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "A Golden Retriever-9 (Barras).JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-9_(Barras).JPG",
+    "depicts": "A Golden Retriever is lying down on the grass in a backyard."
+   }
+  },
+  "chihuahua_extra": {
+   "kind": "extra",
+   "cue": "more Chihuahua photos",
+   "breed": "chihuahua",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Petcon (81110)a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petcon_(81110)a.jpg",
+    "depicts": "A long-haired Chihuahua wearing a leopard-print outfit."
+   }
+  },
+  "great_dane_extra": {
+   "kind": "extra",
+   "cue": "more Great Dane photos",
+   "breed": "great dane",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Great dane (495409142).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_dane_(495409142).jpg",
+    "depicts": "A harlequin Great Dane standing outdoors on a gravel path wearing a small party hat."
+   }
+  },
+  "sphynx_cat": {
+   "kind": "extra",
+   "cue": "Sphynx cat photos",
+   "breed": "sphynx",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Cat Sphynx. Kittens. img 11.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cat_Sphynx._Kittens._img_11.jpg",
+    "depicts": "A photograph of a healthy and calm Sphynx kitten with wrinkled skin and large ears."
+   }
+  },
+  "siberian_cat": {
+   "kind": "extra",
+   "cue": "Siberian cat photos",
+   "breed": "siberian",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Siberian cat in summercoat.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Siberian_cat_in_summercoat.JPG",
+    "depicts": "A fluffy long-haired Siberian cat sitting on a wooden fence outdoors."
+   }
+  },
+  "border_collie_extra": {
+   "kind": "extra",
+   "cue": "more Border Collie photos",
+   "breed": "border collie",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "Border Collie at beach.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Border_Collie_at_beach.jpg",
+    "depicts": "A black and white Border Collie standing on a sandy beach with its tongue out."
+   }
+  },
+  "bulldog_extra": {
+   "kind": "extra",
+   "cue": "more Bulldog photos",
+   "breed": "bulldog",
+   "status": "missing",
+   "images": [],
+   "checked": 12,
+   "closest_rejected": {
+    "title": "AKC English Bulldog Great Falls June 2011.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AKC_English_Bulldog_Great_Falls_June_2011.jpg",
+    "depicts": "A real photograph of a healthy English Bulldog sitting on a floor on a leash next to a handler."
+   }
+  }
+ }
+}

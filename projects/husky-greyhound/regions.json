@@ -1,0 +1,94 @@
+{
+ "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_0.jpg": {
+  "item": "husky_snow_puppy",
+  "width": 240,
+  "height": 350,
+  "hires": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The Siberian Husky puppy",
+    "box": [
+     0.3,
+     0.18,
+     0.738,
+     0.83
+    ],
+    "phrase": "The husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The puppy's striking blue eyes",
+    "box": [
+     0.38,
+     0.339,
+     0.617,
+     0.459
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The left ear of the puppy that never stood all the way up",
+    "box": [
+     0.537,
+     0.197,
+     0.681,
+     0.333
+    ],
+    "phrase": "her left ear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Snow behind the puppy",
+    "box": [
+     0,
+     0.297,
+     1.0,
+     0.872
+    ],
+    "phrase": "Snow behind her",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "eyes or face",
+    "box": [
+     0.342,
+     0.217,
+     0.667,
+     0.55
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "paws",
+    "box": [
+     0.317,
+     0.597,
+     0.5,
+     0.839
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.306,
+     0.397,
+     0.489,
+     0.683
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ }
+}

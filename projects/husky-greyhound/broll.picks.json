@@ -1,0 +1,1033 @@
+{
+ "items": {
+  "small_city": {
+   "clips": [],
+   "judged": {
+    "pixabay_160767": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-160767/",
+     "seen": "An overhead aerial shot looking straight down at ocean waves crashing against rocky shores with white foam."
+    },
+    "pixabay_18390": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-18390/",
+     "seen": "An aerial view above a dense layer of thick white clouds under a bright sun and blue sky."
+    },
+    "pixabay_18388": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-18388/",
+     "seen": "An aerial night view of a large modern city skyline featuring numerous skyscrapers and illuminated historic buildings in the foreground."
+    },
+    "pixabay_14205": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-14205/",
+     "seen": "These frames show a scenic view of a turquoise alpine lake surrounded by mountains and a cloudy sky."
+    }
+   },
+   "show": "a small American city or town from above or a quiet residential street, Pacific Northwest look if possible",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "Medford, Oregon",
+    "the Medford listing"
+   ],
+   "status": "missing"
+  },
+  "phone_scroll": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/phone_scroll/coverr_C1mOxZnVI2_0.mp4",
+     "in": 2.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_C1mOxZnVI2",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up shot of hands scrolling and tapping on a modern smartphone screen.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_C1mOxZnVI2",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/texting-at-twilight",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Close-Up of Woman Scrolling Through her Phone in the Park: A close-up shot of a woman browsing on her smartphone in the evening. The serene setting emphasizes the blend of nature and technology during",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/phone_scroll/coverr_C1mOxZnVI2_1.mp4",
+     "in": 8.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_C1mOxZnVI2",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up shot of hands scrolling and tapping on a modern smartphone screen.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_C1mOxZnVI2",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/texting-at-twilight",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Close-Up of Woman Scrolling Through her Phone in the Park: A close-up shot of a woman browsing on her smartphone in the evening. The serene setting emphasizes the blend of nature and technology during",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/phone_scroll/coverr_1KvfraQt7Y_0.mp4",
+     "in": 1.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_1KvfraQt7Y",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up shot shows a person's hand scrolling on a smartphone screen resting on their lap.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_1KvfraQt7Y",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/scrolling-on-a-phone-1kvfraqt7y",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Scrolling on a phone : A still shot of a woman with red-painted nails scrolling on an iPhone.",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_88686": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "coverr_C1mOxZnVI2": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/texting-at-twilight",
+     "seen": "A close-up shot of hands scrolling and tapping on a modern smartphone screen."
+    },
+    "pixabay_47743": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-47743/",
+     "seen": "The footage shows a close-up of a person holding a smartphone, but the back of the phone faces the camera rather than the screen."
+    },
+    "coverr_1KvfraQt7Y": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/scrolling-on-a-phone-1kvfraqt7y",
+     "seen": "A close-up shot shows a person's hand scrolling on a smartphone screen resting on their lap."
+    }
+   },
+   "show": "hands scrolling a smartphone screen (no readable text or logos on the screen)",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "The listing says",
+    "listing again yesterday",
+    "saved on their phone"
+   ],
+   "status": "found"
+  },
+  "laptop_night": {
+   "clips": [],
+   "judged": {
+    "pixabay_203260": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "pixabay_1656": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-1656/",
+     "seen": "Close-up of a person typing on a white keyboard during daytime in a brightly lit room."
+    },
+    "pixabay_10822": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (The keyboard keys display letters and symbols such as 7, 8, U, I, J, K, N, M.)"
+     ],
+     "url": "https://pixabay.com/videos/id-10822/",
+     "seen": "Close-up shots of hands typing on a modern keyboard during the day."
+    },
+    "pixabay_3174": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-3174/",
+     "seen": "Close-up of a person with dark nail polish typing on a white wireless keyboard in a brightly lit environment."
+    }
+   },
+   "show": "a person typing on a laptop keyboard at night in a dark room, screen glow, no readable text",
+   "chapters": [
+    0
+   ],
+   "anchors": [
+    "at 2am",
+    "next to the keyboard",
+    "spent a weekend reading"
+   ],
+   "status": "missing"
+  },
+  "apartment_building": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/apartment_building/coverr_4udCtcO9dz_0.mp4",
+     "in": 2.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_4udCtcO9dz",
+     "gemini": {
+      "shows_subject": true,
+      "description": "An exterior view showing apartment buildings and urban rooftops in daylight.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_4udCtcO9dz",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/a-building-on-a-sunny-day-4udctco9dz",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "A building on a sunny day : A still shot of a building in a city, with a clear, blue sky in the background.",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_110713": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-110713/",
+     "seen": "An aerial drone view of a modern high-rise city skyline with extensive highways at sunset."
+    },
+    "coverr_4udCtcO9dz": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/a-building-on-a-sunny-day-4udctco9dz",
+     "seen": "An exterior view showing apartment buildings and urban rooftops in daylight."
+    },
+    "pixabay_110710": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-110710/",
+     "seen": "The footage shows a historic medieval fortress and a church by a river with a small drone flying near the towers."
+    },
+    "coverr_lRSrQ31nte": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://coverr.co/videos/nyc-on-a-cloudy-day-lrsrq31nte",
+     "seen": "These frames show a distant view of the Manhattan skyline across a body of water."
+    }
+   },
+   "show": "an apartment building or a small apartment interior",
+   "chapters": [
+    0,
+    1,
+    3
+   ],
+   "anchors": [
+    "our apartment",
+    "a one-bedroom",
+    "live in apartments"
+   ],
+   "status": "found"
+  },
+  "laundromat": {
+   "clips": [],
+   "judged": {
+    "pixabay_30704": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-30704/",
+     "seen": "A close-up view of colored clothes washing inside the spinning drum of a modern front-load washing machine."
+    },
+    "pixabay_2030": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-2030/",
+     "seen": "Close-up footage of the front end and headlight of a modern dark-colored car getting sprayed with water."
+    },
+    "pixabay_26367": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-26367/",
+     "seen": "Footage shows a sluice box and a shovel resting in a rocky stream bed."
+    },
+    "pixabay_26368": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-26368/",
+     "seen": "Frames show someone panning for gold in a modern black pan containing water and sand."
+    }
+   },
+   "show": "a laundromat with rows of washing machines, no signs or text",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "above a laundromat"
+   ],
+   "status": "missing"
+  },
+  "chain_link_fence": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/chain_link_fence/pixabay_148373_0.mp4",
+     "in": 1.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_148373",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A small hummingbird perched on top of a wire fence against a blurred green background.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_148373",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-148373/",
+      "creator_handle": "BlenderTimer",
+      "creator_name": "BlenderTimer",
+      "creator_url": "https://pixabay.com/users/BlenderTimer-9538909/",
+      "title": "hummingbird, bird, animal, nature, wild, wildlife, closeup, fence",
+      "date_found": "2026-12-02",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_32033": {
+     "ok": false,
+     "why": [
+      "no 5 s stretch without a cut"
+     ]
+    },
+    "pixabay_130789": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-130789/",
+     "seen": "A tabby and white domestic cat perched on a wooden fence against a brick wall background."
+    },
+    "pixabay_148373": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-148373/",
+     "seen": "A small hummingbird perched on top of a wire fence against a blurred green background."
+    },
+    "pixabay_149267": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-149267/",
+     "seen": "Two horses stand in a grassy paddock behind an electric wire fence on a foggy morning."
+    }
+   },
+   "show": "a chain-link fence close up",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "chain-link fence"
+   ],
+   "status": "found"
+  },
+  "trash_bag": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/trash_bag/coverr_CYgKoo9LXl_0.mp4",
+     "in": 1.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_CYgKoo9LXl",
+     "gemini": {
+      "shows_subject": true,
+      "description": "Two people working with shovels near a black trash bag indoors.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_CYgKoo9LXl",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/putting-trash-in-garbage-bag-cygkoo9lxl",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Putting trash in garbage bag: Slow-motion shot of people putting trash in a garbage bag. ",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_155845": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-155845/",
+     "seen": "An aerial drone view showing an isolated small cabin and a blue container in a remote mountainous landscape."
+    },
+    "coverr_CYgKoo9LXl": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/putting-trash-in-garbage-bag-cygkoo9lxl",
+     "seen": "Two people working with shovels near a black trash bag indoors."
+    },
+    "pixabay_41869": {
+     "ok": false,
+     "why": [
+      "text on screen (Visible race numbers and promotional signage in the background.)"
+     ],
+     "url": "https://pixabay.com/videos/id-41869/",
+     "seen": "Frames show a full black trash bag overflowing with plastic water bottles and cups in an outdoor setting with people in the background."
+    },
+    "pixabay_166401": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-166401/",
+     "seen": "A purple plastic bag floating in the water."
+    }
+   },
+   "show": "a full black or white kitchen trash bag",
+   "chapters": [
+    1
+   ],
+   "anchors": [
+    "kitchen trash bag"
+   ],
+   "status": "found"
+  },
+  "umbrella_open": {
+   "clips": [],
+   "judged": {
+    "pixabay_148230": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-148230/",
+     "seen": "A woman in traditional attire wearing a tall headdress and holding a decorative open parasol stands amidst a crowd."
+    },
+    "pixabay_426": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (OPEN, AK FRESH SEAFOOD, BUBBLY MERMAID CHAMPAGNE & OYSTER BAR, F.D.C., Club Paris, COCKTAILS DINING, ginger, Art Gallery)"
+     ],
+     "url": "https://pixabay.com/videos/id-426/",
+     "seen": "A woman walks down a city street holding a red umbrella under overcast rainy conditions."
+    },
+    "pixabay_424": {
+     "ok": false,
+     "why": [
+      "text on screen (NO PARKING)"
+     ],
+     "url": "https://pixabay.com/videos/id-424/",
+     "seen": "A woman stands in front of a building opening a red umbrella while holding it."
+    },
+    "pixabay_111280": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Printed text on the pages of the open book)"
+     ],
+     "url": "https://pixabay.com/videos/id-111280/",
+     "seen": "A person opens and reads an old book by candlelight on a wooden table."
+    }
+   },
+   "show": "an umbrella popping open",
+   "chapters": [
+    2
+   ],
+   "anchors": [
+    "an umbrella popping open"
+   ],
+   "status": "missing"
+  },
+  "staircase": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/staircase/coverr_UZYCouYK63_0.mp4",
+     "in": 3.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_UZYCouYK63",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A person walks up indoor stairs towards a bright light source.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_UZYCouYK63",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/walking-up-the-stairs-uzycouyk63",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Walking up the stairs: A low-angle shot of a woman walking up the stairs into a well-lit area. ",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/staircase/coverr_UZYCouYK63_1.mp4",
+     "in": 10.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_UZYCouYK63",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A person walks up indoor stairs towards a bright light source.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_UZYCouYK63",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/walking-up-the-stairs-uzycouyk63",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Walking up the stairs: A low-angle shot of a woman walking up the stairs into a well-lit area. ",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_1383": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-1383/",
+     "seen": "Silhouettes of people sitting inside by a large window overlooking an airport runway."
+    },
+    "coverr_UZYCouYK63": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/walking-up-the-stairs-uzycouyk63",
+     "seen": "A person walks up indoor stairs towards a bright light source."
+    },
+    "pixabay_329674": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-329674/",
+     "seen": "A person walks along a snow-covered wooden bridge over water outdoors in a winter landscape."
+    },
+    "coverr_AcJLinCaGu": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Exit)"
+     ],
+     "url": "https://coverr.co/videos/walking-through-the-subway-acjlincagu",
+     "seen": "People walking in a modern subway station corridor and up and down a staircase."
+    }
+   },
+   "show": "someone walking up indoor apartment stairs, or a staircase",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "up the stairs",
+    "stairs are rough"
+   ],
+   "status": "found"
+  },
+  "elevator": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/elevator/coverr_1vJ2SSDGgl_0.mp4",
+     "in": 4.05,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_1vJ2SSDGgl",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A woman stands inside an elevator while the doors close in front of her.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_1vJ2SSDGgl",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/mystery-in-the-shadows",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Woman Awaits Elevator Arrival in the Dark and Steps In: A woman stands in a dimly lit hallway, patiently waiting for the elevator to arrive. As the doors open, she steps inside, creating a sense of an",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/elevator/coverr_1vJ2SSDGgl_1.mp4",
+     "in": 12.55,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_1vJ2SSDGgl",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A woman stands inside an elevator while the doors close in front of her.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_1vJ2SSDGgl",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/mystery-in-the-shadows",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Woman Awaits Elevator Arrival in the Dark and Steps In: A woman stands in a dimly lit hallway, patiently waiting for the elevator to arrive. As the doors open, she steps inside, creating a sense of an",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_130783": {
+     "ok": false,
+     "why": [
+      "text on screen (EXIT)"
+     ],
+     "url": "https://pixabay.com/videos/id-130783/",
+     "seen": "An elevator door opens in a modern indoor hallway next to two closed white doors."
+    },
+    "coverr_R3kzEM1prg": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (Red sign with white pictograms on the right wall)"
+     ],
+     "url": "https://coverr.co/videos/woman-with-groceries-in-elevator",
+     "seen": "A woman stands inside a modern elevator with closed doors, holding bags and waiting."
+    },
+    "pixabay_3611": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-3611/",
+     "seen": "These frames show a moving escalator ascending inside a modern building."
+    },
+    "coverr_1vJ2SSDGgl": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/mystery-in-the-shadows",
+     "seen": "A woman stands inside an elevator while the doors close in front of her."
+    }
+   },
+   "show": "an elevator with doors opening or closing",
+   "chapters": [
+    3
+   ],
+   "anchors": [
+    "there's an elevator"
+   ],
+   "status": "found"
+  },
+  "bedsheets": {
+   "clips": [],
+   "judged": {
+    "pixabay_111179": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-111179/",
+     "seen": "White fluffy cumulus clouds against a bright blue sky."
+    },
+    "pixabay_9638": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9638/",
+     "seen": "A close-up shot of yellow black-eyed Susan flowers growing amongst green grass and foliage."
+    },
+    "pixabay_9639": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9639/",
+     "seen": "These frames show a close-up of bright yellow flowers blooming amidst lush green grass and foliage."
+    },
+    "pixabay_9636": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-9636/",
+     "seen": "These frames show large pink hollyhock flowers in the foreground with an apartment building and a garden in the background."
+    }
+   },
+   "show": "white bed sheets on a bed, close up",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "on your sheets"
+   ],
+   "status": "missing"
+  },
+  "closed_room": {
+   "clips": [],
+   "judged": {
+    "pixabay_37417": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-37417/",
+     "seen": "An empty playground swing sways back and forth outdoors."
+    },
+    "pixabay_20269": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-20269/",
+     "seen": "These frames show a ruined, derelict room filled with debris and overgrown with vegetation."
+    },
+    "pixabay_846": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "text on screen (library classification codes on book shelves)"
+     ],
+     "url": "https://pixabay.com/videos/id-846/",
+     "seen": "A camera pans along a bright modern library hallway filled with bookshelves and large windows."
+    },
+    "pixabay_186535": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-186535/",
+     "seen": "A woman wearing a Santa hat and plaid shirt uses her smartphone in front of a lit Christmas tree."
+    }
+   },
+   "show": "a quiet living room with a closed door, nobody in it",
+   "chapters": [
+    4
+   ],
+   "anchors": [
+    "sit in a closed room"
+   ],
+   "status": "missing"
+  },
+  "running_shoes": {
+   "clips": [
+    {
+     "file": "library/broll/husky-greyhound/running_shoes/coverr_lWxIsgzJom_0.mp4",
+     "in": 3.3,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_lWxIsgzJom",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up view of a person running with running shoes and leggings on a paved path.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_lWxIsgzJom",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/active-morning-jog-on-cobblestone",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Close-Up of Woman's Legs as She is Running on Cobblestone: A close-up shot of a woman's legs as she is jogging on cobblestone pavement, providing a dynamic sense of movement. The woman is wearing grey",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/running_shoes/coverr_lWxIsgzJom_1.mp4",
+     "in": 10.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "coverr_lWxIsgzJom",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A close-up view of a person running with running shoes and leggings on a paved path.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "coverr_lWxIsgzJom",
+      "platform": "coverr",
+      "url": "https://coverr.co/videos/active-morning-jog-on-cobblestone",
+      "creator_handle": "Coverr",
+      "creator_name": "Coverr",
+      "creator_url": "https://coverr.co",
+      "title": "Close-Up of Woman's Legs as She is Running on Cobblestone: A close-up shot of a woman's legs as she is jogging on cobblestone pavement, providing a dynamic sense of movement. The woman is wearing grey",
+      "date_found": "2026-12-02",
+      "license": "Coverr License (free for commercial use, no attribution required)"
+     }
+    },
+    {
+     "file": "library/broll/husky-greyhound/running_shoes/pixabay_27539_0.mp4",
+     "in": 0.8,
+     "seconds": 5.0,
+     "width": 1920,
+     "height": 1080,
+     "sourceId": "pixabay_27539",
+     "gemini": {
+      "shows_subject": true,
+      "description": "A person jogs wearing running shoes across a small bridge surrounded by trees.",
+      "on_screen_text": false,
+      "text_seen": "",
+      "dog_visible": false,
+      "animal_harmed": false,
+      "modern_objects": true,
+      "real_footage": true,
+      "quality_ok": true,
+      "model": "gemini-3.5-flash-lite"
+     },
+     "source": {
+      "source_id": "pixabay_27539",
+      "platform": "pixabay",
+      "url": "https://pixabay.com/videos/id-27539/",
+      "creator_handle": "socialsudo",
+      "creator_name": "socialsudo",
+      "creator_url": "https://pixabay.com/users/socialsudo-9680172/",
+      "title": "running, bridge, mountains, men running, running in morning, running in winters, running on old bridge, drone view running, running aerial view, men running in morning, monsoon running, men running in",
+      "date_found": "2026-12-02",
+      "license": "Pixabay Content License (free for commercial use, no attribution required)"
+     }
+    }
+   ],
+   "judged": {
+    "pixabay_34121": {
+     "ok": false,
+     "why": [
+      "does not show the subject",
+      "a dog is visible"
+     ],
+     "url": "https://pixabay.com/videos/id-34121/",
+     "seen": "Frames show a low-angle view of a path in a park while someone jogs past."
+    },
+    "coverr_lWxIsgzJom": {
+     "ok": true,
+     "why": [],
+     "url": "https://coverr.co/videos/active-morning-jog-on-cobblestone",
+     "seen": "A close-up view of a person running with running shoes and leggings on a paved path."
+    },
+    "pixabay_27539": {
+     "ok": true,
+     "why": [],
+     "url": "https://pixabay.com/videos/id-27539/",
+     "seen": "A person jogs wearing running shoes across a small bridge surrounded by trees."
+    }
+   },
+   "show": "running shoes on a person jogging",
+   "chapters": [
+    0,
+    6
+   ],
+   "anchors": [
+    "someone who runs",
+    "running shoes"
+   ],
+   "status": "found"
+  },
+  "big_yard": {
+   "clips": [],
+   "judged": {
+    "pixabay_123494": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-123494/",
+     "seen": "Frames show a grassy lawn with dandelions being cut by a string trimmer."
+    },
+    "coverr_rKa8aH0jFk": {
+     "ok": false,
+     "why": [
+      "a dog is visible"
+     ],
+     "url": "https://coverr.co/videos/two-dogs-playing-together-rka8ah0jfk",
+     "seen": "Two dogs play and stand on a green backyard lawn with a fence and a small pool."
+    },
+    "pixabay_6394": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-6394/",
+     "seen": "Footage shows a modern swimming pool with a water feature cascading into it from a contemporary structure."
+    },
+    "pixabay_6580": {
+     "ok": false,
+     "why": [
+      "does not show the subject"
+     ],
+     "url": "https://pixabay.com/videos/id-6580/",
+     "seen": "A close-up view of a person using a hand trowel to dig into grass and soil."
+    }
+   },
+   "show": "a big green backyard lawn with a fence",
+   "chapters": [
+    6
+   ],
+   "anchors": [
+    "a big yard"
+   ],
+   "status": "missing"
+  }
+ }
+}
