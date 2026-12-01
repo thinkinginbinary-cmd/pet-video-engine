@@ -28,3 +28,53 @@ public/media/
 
 # Example videos and reference clips shipped with the motion skills (large; reinstall with npx skills)
 .claude/skills/**/*.mp4
+
+# ---- Safety net (added for GitHub) ----
+# Secrets: API keys live only in .env and the owner's key PDF, never in git
+.env.*
+!.env.example
+*.pem
+*.key
+*key*.pdf
+*Key*.pdf
+*KEY*.pdf
+*secret*.pdf
+*password*.pdf
+
+# Media anywhere in the project (clips, voice, music, renders).
+# Tracked overlay images in public/overlays and skill reference images are not affected.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.aac
+projects/**/*.jpg
+projects/**/*.jpeg
+projects/**/*.png
+projects/**/*.webp
+assets-inbox/**/*.jpg
+assets-inbox/**/*.png
+clips-inbox/**/*.jpg
+clips-inbox/**/*.png
+
+# Models, venvs, caches anywhere
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+**/.venv/
+*.pyc
+.pytest_cache/
+.eslintcache
+
+# Local-only settings
+.claude/settings.local.json
+backup-target.txt
