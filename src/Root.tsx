@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Thumbnail, thumbnailSchema, THUMB_W, THUMB_H } from "./packs/breed-doc/components/thumbnail/Thumbnail";
 import { ChapterCard } from "./packs/talking-dog/components/chapter_card/ChapterCard";
 import { chapterCardSchema } from "./packs/talking-dog/components/chapter_card/schema";
 import { PopCaption } from "./packs/talking-dog/components/pop_caption/PopCaption";
@@ -72,6 +73,21 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      {/* YouTube thumbnail still (tools/render/thumbnails.py picks the image and the script's words). */}
+      <Still
+        id="Thumbnail"
+        component={Thumbnail}
+        schema={thumbnailSchema}
+        defaultProps={{
+          layout: "archive" as const,
+          image: { src: "media/placeholder.jpg", width: 16, height: 9 },
+          focus: [0.5, 0.5] as [number, number],
+          title: ["Test fixture"],
+          fixtureLabel: true,
+        }}
+        width={THUMB_W}
+        height={THUMB_H}
       />
       <Folder name="style-frames">
         {STYLE_FRAMES.map((f, i) => (
