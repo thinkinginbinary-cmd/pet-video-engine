@@ -501,7 +501,7 @@ class Planner:
                 beats[-1]["durationInFrames"] += left  # too short to cut to: the previous shot holds
                 cursor_add(left)
                 return
-            for vis, n, note, slow in self.seq.fill(cursor, until, ci, items or self.cfg["chapterItems"][str(ci)], why,
+            for vis, n, note, slow in self.seq.fill(cursor, until, ci, items if items is not None else self.cfg["chapterItems"][str(ci)], why,
                                                     first_item=first_item, slow_region=slow_region):
                 add(vis, n, note, ci, slow)
 
@@ -543,7 +543,7 @@ class Planner:
                 if frames < int(1.2 * FPS):
                     self.judgement.append(f"{r['why']}: under 1.2 s left after the previous visual, so no clip there.")
                     continue
-                self.breed_clips(r, frames, ci, add, filler, cur)
+                self.breed_clips(r, frames, ci, add, filler, cur, shots)
             elif r["kind"] == "mention":
                 frames = min(int(round((r["t"] + r["dur"]) * FPS)) - cursor, total_f - cursor)
                 if frames < int(1.2 * FPS):
@@ -579,7 +579,7 @@ class Planner:
                 break
         return {"beats": beats, "totalFrames": total_f}
 
-    def breed_clips(self, r: dict, frames: int, ci: int, add, filler, cur):
+    def breed_clips(self, r: dict, frames: int, ci: int, add, filler, cur, shots=None):
         name = r["mention"]["breed"]
         b = self.cfg["breeds"][name]
         left = frames
@@ -606,7 +606,20 @@ class Planner:
                     media = self.breed_photo(name)
                     v = {"component": "breed_card", "breed": {"name": b["name"], "accent": b["accent"], **({"media": media} if media else {})}, "rows": []}
                     self.missing.append(f"only {k} checked clip(s) of {b['name']} for '{r['mention']['from']}...': the rest is a {b['name']} name card")
-                add(v, left, r["why"] + " (fallback, not enough clips)", ci)
+                # Pacing (never a slideshow): the fallback holds at most 4 s, then the rest of the line is cut as short
+                # shots of this same breed's photos (crops, details), the chapter's B-roll (no animals) and type plates
+                # in the script's words. Never another breed's image.
+                if shots and same and not plate:
+                    # photos of this breed exist: the shot sequencer cuts them into wides, details and focus pulls
+                    # (at most two runs per image per chapter), with B-roll between
+                    shots(cur() + left, ci, r["why"] + " (fallback: photos of this breed)", items=same)
+                    return
+                first = min(left, int(4.0 * FPS)) if shots else left
+                if left - first < int(1.2 * FPS):
+                    first = left
+                add(v, first, r["why"] + " (fallback, not enough clips)", ci)
+                if left > first:
+                    shots(cur() + left - first, ci, r["why"] + " (fallback shots)", items=same)
                 return
             if got["kind"] == "video":
                 add({"component": "breed_clip", "shot": got["shot"], "breed": {"name": b["name"], "accent": b["accent"]}, "showTag": k == 0}, n, r["why"], ci)

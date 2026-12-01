@@ -169,6 +169,13 @@ def rank(item: dict, cands: list[dict]) -> list[dict]:
 
 def download_full(c: dict, dest_dir: Path, stem: str) -> dict | None:
     url = S.ia_full(c) if c["source"] == "internet_archive" else c.get("full")
+    if c["source"] == "wikimedia_commons" and c.get("thumb") and re.search(r"/\d+px-", c["thumb"]):
+        # Wikimedia rate-limits original files hard (HTTP 429 since 2026) but serves its standard thumbnail sizes
+        # from the cache: ask for the largest standard width up to 1920 px (enough for a 1080p frame with a push-in).
+        w = c.get("width") or 0
+        step = next((s for s in (1920, 1280, 960) if w > s), None)
+        if step:
+            url = re.sub(r"/\d+px-", f"/{step}px-", c["thumb"].split("?")[0], count=1)
     if not url:
         return None
     f = CACHE / "full" / (hashlib.sha1(url.encode()).hexdigest() + ".bin")
