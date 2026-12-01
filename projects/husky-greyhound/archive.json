@@ -1,0 +1,210 @@
+{
+ "_about": "Archive images for this video (tools/archive/find.py). The script has no [ARCHIVE:] cues, so every item is an 'extra': checked photos of each chapter's own breed for the lines between breed clips (and the cat chapter, whose breeds the clip finder cannot search). 'breed' is the breed the image shows; 'show' is what Gemini must see.",
+ "items": [
+  {
+   "id": "husky_snow_puppy",
+   "kind": "extra",
+   "cue": "husky puppy in snow, blue eyes (stand-in for the Medford listing photo)",
+   "breed": "siberian husky",
+   "show": "a Siberian Husky puppy or young husky with blue eyes, outdoors in snow, real photograph",
+   "queries": {
+    "commons": [
+     "incategory:Siberian_Husky puppy",
+     "siberian husky puppy snow"
+    ],
+    "serper": [
+     "blue eyed siberian husky puppy in snow photo",
+     "husky puppy snow blue eyes"
+    ]
+   }
+  },
+  {
+   "id": "husky_extra",
+   "kind": "extra",
+   "cue": "more Siberian Husky photos",
+   "breed": "siberian husky",
+   "show": "a real photograph of a Siberian Husky (thick double coat, mask-like face), calm or playing, no harness pulling a person",
+   "queries": {
+    "commons": [
+     "incategory:Siberian_Husky",
+     "siberian husky"
+    ],
+    "serper": [
+     "siberian husky dog photo",
+     "siberian husky portrait"
+    ]
+   }
+  },
+  {
+   "id": "husky_sled",
+   "kind": "extra",
+   "cue": "Siberian Huskies pulling sleds",
+   "breed": "siberian husky",
+   "show": "a real photograph (historic or modern) of Siberian Huskies pulling a dog sled over snow; the dogs must clearly be Siberian Huskies",
+   "queries": {
+    "commons": [
+     "siberian husky sled",
+     "sled dogs Siberian Husky",
+     "incategory:Sled_dogs husky"
+    ],
+    "serper": [
+     "siberian husky sled team historic photograph",
+     "siberian huskies pulling sled snow"
+    ]
+   }
+  },
+  {
+   "id": "greyhound_extra",
+   "kind": "extra",
+   "cue": "more Greyhound photos",
+   "breed": "greyhound",
+   "show": "a real photograph of a Greyhound (tall, slim sighthound), standing, lying down, resting on a couch, or running in an open field; never chasing an animal",
+   "queries": {
+    "commons": [
+     "incategory:Greyhound",
+     "greyhound dog"
+    ],
+    "serper": [
+     "greyhound dog photo",
+     "retired greyhound sleeping"
+    ]
+   }
+  },
+  {
+   "id": "pitbull_extra",
+   "kind": "extra",
+   "cue": "more American Pit Bull Terrier photos",
+   "breed": "american pit bull terrier",
+   "show": "a real photograph of a calm or happy American Pit Bull Terrier; no fighting, chains, scars, cages or bared teeth",
+   "queries": {
+    "commons": [
+     "incategory:American_Pit_Bull_Terrier",
+     "american pit bull terrier"
+    ],
+    "serper": [
+     "american pit bull terrier dog photo happy",
+     "pit bull dog portrait"
+    ]
+   }
+  },
+  {
+   "id": "golden_extra",
+   "kind": "extra",
+   "cue": "more Golden Retriever photos",
+   "breed": "golden retriever",
+   "show": "a real photograph of a Golden Retriever (adult, senior or puppy), healthy and calm or playing",
+   "queries": {
+    "commons": [
+     "incategory:Golden_Retriever",
+     "golden retriever"
+    ],
+    "serper": [
+     "golden retriever dog photo",
+     "golden retriever puppy photo"
+    ]
+   }
+  },
+  {
+   "id": "chihuahua_extra",
+   "kind": "extra",
+   "cue": "more Chihuahua photos",
+   "breed": "chihuahua",
+   "show": "a real photograph of a Chihuahua (tiny dog, big ears, round eyes)",
+   "queries": {
+    "commons": [
+     "incategory:Chihuahua_(dog)",
+     "chihuahua dog"
+    ],
+    "serper": [
+     "chihuahua dog photo",
+     "chihuahua portrait"
+    ]
+   }
+  },
+  {
+   "id": "great_dane_extra",
+   "kind": "extra",
+   "cue": "more Great Dane photos",
+   "breed": "great dane",
+   "show": "a real photograph of a Great Dane (giant short-coated dog), healthy, standing or lying down",
+   "queries": {
+    "commons": [
+     "incategory:Great_Dane",
+     "great dane"
+    ],
+    "serper": [
+     "great dane dog photo",
+     "great dane lying on couch"
+    ]
+   }
+  },
+  {
+   "id": "sphynx_cat",
+   "kind": "extra",
+   "cue": "Sphynx cat photos",
+   "breed": "sphynx",
+   "show": "a real photograph of a Sphynx cat (hairless cat with wrinkled skin and large ears), healthy and calm",
+   "queries": {
+    "commons": [
+     "incategory:Sphynx_cat",
+     "sphynx cat"
+    ],
+    "serper": [
+     "sphynx cat photo",
+     "hairless sphynx cat portrait"
+    ]
+   }
+  },
+  {
+   "id": "siberian_cat",
+   "kind": "extra",
+   "cue": "Siberian cat photos",
+   "breed": "siberian",
+   "show": "a real photograph of a Siberian cat (large long-haired forest cat with a thick coat); not a Siberian Husky dog",
+   "queries": {
+    "commons": [
+     "incategory:Siberian_cat",
+     "siberian cat"
+    ],
+    "serper": [
+     "siberian forest cat photo",
+     "siberian cat portrait"
+    ]
+   }
+  },
+  {
+   "id": "border_collie_extra",
+   "kind": "extra",
+   "cue": "more Border Collie photos",
+   "breed": "border collie",
+   "show": "a real photograph of a Border Collie (black and white herding dog), herding sheep, running or resting; never near a child's legs",
+   "queries": {
+    "commons": [
+     "incategory:Border_Collie",
+     "border collie"
+    ],
+    "serper": [
+     "border collie herding sheep photo",
+     "border collie dog photo"
+    ]
+   }
+  },
+  {
+   "id": "bulldog_extra",
+   "kind": "extra",
+   "cue": "more Bulldog photos",
+   "breed": "bulldog",
+   "show": "a real photograph of an English Bulldog (stocky, wrinkled, pushed-in face), healthy, resting or walking",
+   "queries": {
+    "commons": [
+     "incategory:Bulldog",
+     "english bulldog"
+    ],
+    "serper": [
+     "english bulldog photo",
+     "english bulldog lying down"
+    ]
+   }
+  }
+ ]
+}

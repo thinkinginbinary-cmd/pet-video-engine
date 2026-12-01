@@ -84,6 +84,65 @@
       "subreddits": ["BlackRussianTerrier"],
       "commons": { "categories": ["Category:Black Russian Terrier"], "search": "black russian terrier" },
       "prompts": ["a photo of a Black Russian Terrier, a large black shaggy terrier"]
+    },
+    "siberian_husky": {
+      "name": "Siberian Husky",
+      "query": "siberian husky",
+      "subreddits": ["husky", "siberianhusky"],
+      "commons": { "categories": ["Category:Siberian Husky"], "search": "siberian husky" },
+      "prompts": ["a photo of a Siberian Husky, a medium-sized sled dog with a thick double coat and a mask-like face"]
+    },
+    "greyhound": {
+      "name": "Greyhound",
+      "query": "greyhound dog",
+      "subreddits": ["greyhounds"],
+      "commons": { "categories": ["Category:Greyhound"], "search": "greyhound dog" },
+      "prompts": ["a photo of a Greyhound, a tall slim sighthound with a deep chest and a long narrow head"]
+    },
+    "american_pit_bull_terrier": {
+      "name": "American Pit Bull Terrier",
+      "query": "pit bull dog",
+      "subreddits": ["pitbulls"],
+      "commons": { "categories": ["Category:American Pit Bull Terrier"], "search": "american pit bull terrier" },
+      "prompts": ["a photo of an American Pit Bull Terrier"],
+      "excludeContrast": ["a photo of an American Pit Bull Terrier", "a photo of an American Staffordshire Terrier", "a photo of a Staffordshire Bull Terrier"]
+    },
+    "golden_retriever": {
+      "name": "Golden Retriever",
+      "query": "golden retriever",
+      "subreddits": ["goldenretrievers"],
+      "commons": { "categories": ["Category:Golden Retriever"], "search": "golden retriever" },
+      "prompts": ["a photo of a Golden Retriever"],
+      "excludeContrast": ["a photo of a Golden Retriever"]
+    },
+    "chihuahua": {
+      "name": "Chihuahua",
+      "query": "chihuahua dog",
+      "subreddits": ["chihuahua"],
+      "commons": { "categories": ["Category:Chihuahua (dog)"], "search": "chihuahua dog" },
+      "prompts": ["a photo of a Chihuahua, a tiny dog with big ears and large round eyes"]
+    },
+    "great_dane": {
+      "name": "Great Dane",
+      "query": "great dane",
+      "subreddits": ["greatdanes"],
+      "commons": { "categories": ["Category:Great Dane"], "search": "great dane dog" },
+      "prompts": ["a photo of a Great Dane"],
+      "excludeContrast": ["a photo of a Great Dane"]
+    },
+    "border_collie": {
+      "name": "Border Collie",
+      "query": "border collie",
+      "subreddits": ["bordercollie"],
+      "commons": { "categories": ["Category:Border Collie"], "search": "border collie" },
+      "prompts": ["a photo of a Border Collie, a black and white herding dog"]
+    },
+    "english_bulldog": {
+      "name": "Bulldog",
+      "query": "english bulldog",
+      "subreddits": ["bulldogs", "EnglishBulldog"],
+      "commons": { "categories": ["Category:Bulldog"], "search": "english bulldog" },
+      "prompts": ["a photo of an English Bulldog, a stocky wrinkled dog with a pushed-in face"]
     }
   },
 
@@ -110,6 +169,13 @@
       "a photo of a Bouvier des Flandres",
       "a photo of a Shiba Inu",
       "a photo of a Dachshund",
+      "a photo of an Alaskan Malamute",
+      "a photo of a Whippet",
+      "a photo of an Italian Greyhound",
+      "a photo of an American Staffordshire Terrier",
+      "a photo of a Staffordshire Bull Terrier",
+      "a photo of a French Bulldog",
+      "a photo of an Australian Shepherd",
       "a photo of a mixed-breed dog"
     ],
     "gemini": {

@@ -1,0 +1,233 @@
+{
+ "_about": "Location and object B-roll (tools/broll/find.py): stock footage of the places and things the script names, cut in on the words that name them. No dogs ever (a dog in stock footage would be an unchecked breed), no cats, no on-screen text, no animal harm, no vets or surgery.",
+ "items": [
+  {
+   "id": "small_city",
+   "chapters": [
+    0,
+    6
+   ],
+   "show": "a small American city or town from above or a quiet residential street, Pacific Northwest look if possible",
+   "anchors": [
+    "Medford, Oregon",
+    "the Medford listing"
+   ],
+   "queries": [
+    "oregon town aerial",
+    "small town street usa",
+    "medford oregon"
+   ],
+   "period": false
+  },
+  {
+   "id": "phone_scroll",
+   "chapters": [
+    0,
+    6
+   ],
+   "show": "hands scrolling a smartphone screen (no readable text or logos on the screen)",
+   "anchors": [
+    "The listing says",
+    "listing again yesterday",
+    "saved on their phone"
+   ],
+   "queries": [
+    "scrolling phone hands",
+    "smartphone scrolling",
+    "phone in hand"
+   ],
+   "period": false
+  },
+  {
+   "id": "laptop_night",
+   "chapters": [
+    0
+   ],
+   "show": "a person typing on a laptop keyboard at night in a dark room, screen glow, no readable text",
+   "anchors": [
+    "at 2am",
+    "next to the keyboard",
+    "spent a weekend reading"
+   ],
+   "queries": [
+    "typing laptop night",
+    "keyboard at night",
+    "laptop dark room"
+   ],
+   "period": false
+  },
+  {
+   "id": "apartment_building",
+   "chapters": [
+    0,
+    1,
+    3
+   ],
+   "show": "an apartment building or a small apartment interior",
+   "anchors": [
+    "our apartment",
+    "a one-bedroom",
+    "live in apartments"
+   ],
+   "queries": [
+    "apartment building",
+    "small apartment interior",
+    "apartment block city"
+   ],
+   "period": false
+  },
+  {
+   "id": "laundromat",
+   "chapters": [
+    1
+   ],
+   "show": "a laundromat with rows of washing machines, no signs or text",
+   "anchors": [
+    "above a laundromat"
+   ],
+   "queries": [
+    "laundromat",
+    "washing machines laundromat"
+   ],
+   "period": false
+  },
+  {
+   "id": "chain_link_fence",
+   "chapters": [
+    1
+   ],
+   "show": "a chain-link fence close up",
+   "anchors": [
+    "chain-link fence"
+   ],
+   "queries": [
+    "chain link fence",
+    "wire fence close up"
+   ],
+   "period": false
+  },
+  {
+   "id": "trash_bag",
+   "chapters": [
+    1
+   ],
+   "show": "a full black or white kitchen trash bag",
+   "anchors": [
+    "kitchen trash bag"
+   ],
+   "queries": [
+    "trash bag",
+    "garbage bag kitchen"
+   ],
+   "period": false
+  },
+  {
+   "id": "umbrella_open",
+   "chapters": [
+    2
+   ],
+   "show": "an umbrella popping open",
+   "anchors": [
+    "an umbrella popping open"
+   ],
+   "queries": [
+    "umbrella opening",
+    "open umbrella slow motion"
+   ],
+   "period": false
+  },
+  {
+   "id": "staircase",
+   "chapters": [
+    3
+   ],
+   "show": "someone walking up indoor apartment stairs, or a staircase",
+   "anchors": [
+    "up the stairs",
+    "stairs are rough"
+   ],
+   "queries": [
+    "walking up stairs",
+    "apartment staircase"
+   ],
+   "period": false
+  },
+  {
+   "id": "elevator",
+   "chapters": [
+    3
+   ],
+   "show": "an elevator with doors opening or closing",
+   "anchors": [
+    "there's an elevator"
+   ],
+   "queries": [
+    "elevator doors",
+    "elevator opening"
+   ],
+   "period": false
+  },
+  {
+   "id": "bedsheets",
+   "chapters": [
+    4
+   ],
+   "show": "white bed sheets on a bed, close up",
+   "anchors": [
+    "on your sheets"
+   ],
+   "queries": [
+    "white bed sheets",
+    "bed linen close up"
+   ],
+   "period": false
+  },
+  {
+   "id": "closed_room",
+   "chapters": [
+    4
+   ],
+   "show": "a quiet living room with a closed door, nobody in it",
+   "anchors": [
+    "sit in a closed room"
+   ],
+   "queries": [
+    "empty living room",
+    "quiet room interior"
+   ],
+   "period": false
+  },
+  {
+   "id": "running_shoes",
+   "chapters": [
+    0,
+    6
+   ],
+   "show": "running shoes on a person jogging",
+   "anchors": [
+    "someone who runs",
+    "running shoes"
+   ],
+   "queries": [
+    "running shoes jogging",
+    "jogger feet"
+   ],
+   "period": false
+  },
+  {
+   "id": "big_yard",
+   "chapters": [
+    6
+   ],
+   "show": "a big green backyard lawn with a fence",
+   "anchors": [
+    "a big yard"
+   ],
+   "queries": [
+    "backyard lawn",
+    "green yard house"
+   ],
+   "period": false
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "_about": "Planner settings for this video (src/packs/breed-doc/plan/plan.py). Facts the script implies but doesn't spell out: breeds and their clip keys, which archive items belong to which chapter, which sentence names a living breed. The script has no [MAP:] cues, so no maps.",
+ "breeds": {
+  "siberian husky": {
+   "name": "Siberian Husky",
+   "accent": "#3F6275",
+   "clipKey": "siberian_husky"
+  },
+  "greyhound": {
+   "name": "Greyhound",
+   "accent": "#8A5A2B",
+   "clipKey": "greyhound"
+  },
+  "american pit bull terrier": {
+   "name": "American Pit Bull Terrier",
+   "accent": "#7A3B2E",
+   "clipKey": "american_pit_bull_terrier"
+  },
+  "golden retriever": {
+   "name": "Golden retriever",
+   "accent": "#A8782E",
+   "clipKey": "golden_retriever"
+  },
+  "chihuahua": {
+   "name": "Chihuahua",
+   "accent": "#8A5A2B",
+   "clipKey": "chihuahua"
+  },
+  "great dane": {
+   "name": "Great Dane",
+   "accent": "#3F6275",
+   "clipKey": "great_dane"
+  },
+  "border collie": {
+   "name": "Border collie",
+   "accent": "#2F6B63",
+   "clipKey": "border_collie"
+  },
+  "bulldog": {
+   "name": "Bulldog",
+   "accent": "#6A6052",
+   "clipKey": "english_bulldog"
+  },
+  "sphynx": {
+   "name": "Sphynx",
+   "accent": "#7A5A6E"
+  },
+  "siberian": {
+   "name": "Siberian",
+   "accent": "#5B4E7A"
+  }
+ },
+ "maps": {},
+ "chapterBreed": [
+  "siberian husky",
+  "siberian husky",
+  "american pit bull terrier",
+  "chihuahua",
+  "sphynx",
+  "border collie",
+  "siberian husky"
+ ],
+ "chapterItems": {
+  "0": [
+   "husky_snow_puppy",
+   "husky_extra"
+  ],
+  "1": [
+   "husky_sled",
+   "husky_extra",
+   "greyhound_extra"
+  ],
+  "2": [
+   "pitbull_extra",
+   "golden_extra"
+  ],
+  "3": [
+   "chihuahua_extra",
+   "great_dane_extra"
+  ],
+  "4": [
+   "sphynx_cat",
+   "siberian_cat"
+  ],
+  "5": [
+   "border_collie_extra",
+   "bulldog_extra"
+  ],
+  "6": [
+   "husky_snow_puppy",
+   "husky_extra"
+  ]
+ },
+ "_mentions": "Spans where a line is about one breed: its checked clips from the first word of 'from' to the last word of 'to' ('breed'), or that breed's checked photos ('item'). Sentences about places and things (laundromat, fence, umbrella, stairs, sheets) are left out so their B-roll can cut in.",
+ "mentions": [
+  {
+   "chapter": 0,
+   "from": "There's a husky listed",
+   "to": "all the way up.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 0,
+   "from": "Too much energy for",
+   "to": "someone who runs.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 0,
+   "from": "The photo on that listing",
+   "to": "eyes almost glowing.",
+   "item": "husky_snow_puppy"
+  },
+  {
+   "chapter": 0,
+   "from": "The husky has to go first,",
+   "to": "making this video.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "Siberian huskies were bred",
+   "to": "lives depended on it.",
+   "item": "husky_sled"
+  },
+  {
+   "chapter": 1,
+   "from": "A healthy adult husky",
+   "to": "barely counts.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "They howl,",
+   "to": "the difference fast.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "They dig.",
+   "to": "like a ladder.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "Twice a year they",
+   "to": "a couple of weeks.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "They're also friendly with strangers",
+   "to": "being bored, never.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 1,
+   "from": "next to the dog everyone assumes",
+   "to": "because racing.",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "Greyhounds are sprinters.",
+   "to": "45 miles an hour",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "Retired racers spend",
+   "to": "the first time you see it.",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "They shed lightly,",
+   "to": "most of them handle apartment life",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "Their prey drive is serious.",
+   "to": "that needs catching.",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "They also get cold fast",
+   "to": "anything smaller than itself.",
+   "breed": "greyhound"
+  },
+  {
+   "chapter": 1,
+   "from": "The husky owners in Medford",
+   "to": "afraid of the wrong things.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 2,
+   "from": "American Pit Bull Terriers pass",
+   "to": "87 percent.",
+   "breed": "american pit bull terrier"
+  },
+  {
+   "chapter": 2,
+   "from": "Golden retrievers pass",
+   "to": "86 percent.",
+   "breed": "golden retriever"
+  },
+  {
+   "chapter": 2,
+   "from": "That test has limits,",
+   "to": "quotes it like scripture,",
+   "breed": "american pit bull terrier"
+  },
+  {
+   "chapter": 2,
+   "from": "Some lines were bred",
+   "to": "a busy dog park.",
+   "breed": "american pit bull terrier"
+  },
+  {
+   "chapter": 2,
+   "from": "a golden retriever between eight",
+   "to": "the same age.",
+   "breed": "golden retriever"
+  },
+  {
+   "chapter": 2,
+   "from": "Golden puppies are land sharks.",
+   "to": "shed in drifts.",
+   "breed": "golden retriever"
+  },
+  {
+   "chapter": 2,
+   "from": "People pick goldens because",
+   "to": "heartbreaking last year.",
+   "breed": "golden retriever"
+  },
+  {
+   "chapter": 3,
+   "from": "Chihuahuas get handed",
+   "to": "They aren't.",
+   "breed": "chihuahua"
+  },
+  {
+   "chapter": 3,
+   "from": "Housetraining a Chihuahua",
+   "to": "when it's raining.",
+   "breed": "chihuahua"
+  },
+  {
+   "chapter": 3,
+   "from": "They bark at everything",
+   "to": "past the window.",
+   "breed": "chihuahua"
+  },
+  {
+   "chapter": 3,
+   "from": "And they live 14 to 16 years,",
+   "to": "sometimes past 18.",
+   "breed": "chihuahua"
+  },
+  {
+   "chapter": 3,
+   "from": "Great Danes run the other way.",
+   "to": "on the couch.",
+   "breed": "great dane"
+  },
+  {
+   "chapter": 3,
+   "from": "Lots of them live in apartments fine",
+   "to": "there's an elevator,",
+   "breed": "great dane"
+  },
+  {
+   "chapter": 3,
+   "from": "Their lifespan is the hard number:",
+   "to": "seven to ten years.",
+   "breed": "great dane"
+  },
+  {
+   "chapter": 3,
+   "from": "One older study put",
+   "to": "roughly 4 in 10.",
+   "breed": "great dane"
+  },
+  {
+   "chapter": 3,
+   "from": "If you get a Dane",
+   "to": "understand the decision.",
+   "breed": "great dane"
+  },
+  {
+   "chapter": 4,
+   "from": "A Sphynx has no fur",
+   "to": "on both parents.",
+   "item": "sphynx_cat"
+  },
+  {
+   "chapter": 4,
+   "from": "Siberians are the strange counterexample.",
+   "to": "being paid to.",
+   "item": "siberian_cat"
+  },
+  {
+   "chapter": 5,
+   "from": "Border collies get recommended",
+   "to": "nipping their ankles.",
+   "breed": "border collie"
+  },
+  {
+   "chapter": 5,
+   "from": "Bulldogs get picked as",
+   "to": "The energy part is true.",
+   "breed": "bulldog"
+  },
+  {
+   "chapter": 5,
+   "from": "If you want a lazy dog,",
+   "to": "you'll pay for it.",
+   "breed": "bulldog"
+  },
+  {
+   "chapter": 6,
+   "from": "Maybe she went to someone",
+   "to": "running shoes.",
+   "breed": "siberian husky"
+  },
+  {
+   "chapter": 6,
+   "from": "and that photo of her in the snow",
+   "to": "on their phone.",
+   "item": "husky_snow_puppy"
+  }
+ ],
+ "focusHints": {},
+ "shots": {
+  "_about": "Shot breakdown settings, checked by hand against the region sheets (tools/archive/regions.py).",
+  "dropRegions": {},
+  "labels": {},
+  "living": {}
+ },
+ "diagrams": []
+}
