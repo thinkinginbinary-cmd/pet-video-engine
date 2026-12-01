@@ -16,6 +16,10 @@ Each script cue becomes a visual anchored to the word where the cue sits:
   [STAT: ...] -> timeline (dates and words), stat_bars (shares), or size_compare by weight (huge gaps)
   [ARCHIVE: ...] -> archive_photo (2.5D, depth layers), held until the next cue
   [BREED: living breed] -> that breed's checked clips, only while the line names it (plan.config mentions)
+  [VERSUS: breed A | breed B] (optional 3rd part: a title in the script's words) -> versus_split, archive mode:
+                 the two breeds side by side on their own checked footage (phone clips fit a half frame well)
+  [ROUND WINNER: breed | round name] -> versus_split, power mode, for the chapter's latest VERSUS pair: the hit
+                 (winner punches in, loser drains to grey, tally stroke) lands on the word where the tag sits
 Time between cues is filled with more archive images of the chapter's own breed (never another breed).
 """
 from __future__ import annotations
@@ -147,6 +151,7 @@ class Planner:
         self.broll_sources: dict[str, dict] = {}
         self.seq = Sequencer(self, ROOT)
         self.card_chapter = 0
+        self.pairs: dict[int, dict] = {}  # chapter -> the latest [VERSUS:] pair and its round score
 
     # ------------------------------------------------------------ archive images
     def images(self, item_id: str) -> list[dict]:
@@ -243,7 +248,7 @@ class Planner:
         title = title[:1].upper() + title[1:]
         parsed = []
         for r in rows:
-            m = re.match(r"^(.*?)\s*(~?\d[\d.,]*(?:-\d[\d.,]*)?\s*(?:%|kg|cm)?)\s*(\(.*\))?$", r.strip())
+            m = re.match(r"^(.*?)\s*(~?\d[\d.,]*(?:\s*(?:-|–|to)\s*\d[\d.,]*)?\s*(?:%|[A-Za-z]+(?:\s[a-z]+)?)?)\s*(\(.*\))?$", r.strip())
             parsed.append((r, m))
         years = [re.match(r"^(\d{3,4})\s+(.+)$", r.strip()) for r in rows]
         if all(years):
@@ -269,7 +274,21 @@ class Planner:
                 self.judgement.append(f"'{title}' stat: weights differ {max(ws) / min(ws):.0f}x, so shown as silhouettes sized by weight "
                                       "(each grows with the cube root of its mid-range weight) instead of bars.")
                 return {"component": "size_compare", "scaleBy": "weight", "title": title, "figures": figs, **({"source": src} if src else {})}
-        raise SystemExit(f"STAT cue the planner can't draw: {cue['args']}")
+        if all(m for _, m in parsed):
+            # Any other figures (years, mph, pounds, hours): bars sized by the first number of each row, labelled
+            # exactly as the script writes them (a range bar uses its middle).
+            vals = []
+            for _, m in parsed:
+                nums = [float(x.replace(",", "")) for x in NUM_RE.findall(m.group(2).replace(",", ""))]
+                vals.append(sum(nums) / len(nums))
+            for _, m in parsed:
+                if m.group(3):
+                    self.judgement.append(f"'{title}' bars: the note {m.group(3)} is left off the bar label; the narration says it.")
+            return {"component": "stat_bars", "title": title, "max": max(vals) * 1.15, **({"source": src} if src else {}),
+                    "rows": [{"name": m.group(1).strip(), "value": v, "display": re.sub(r"(\d)\s*(?:to|–)\s*(\d)", r"\1-\2", m.group(2).strip()),
+                              "accent": "#B23A28" if i == 0 else "#6A6052"} for i, ((_, m), v) in enumerate(zip(parsed, vals))]}
+        raise SystemExit(f"STAT cue the planner can't draw: {cue['args']} (each row needs a name and a number, "
+                         f"e.g. 'Greyhound 45 mph')")
 
     def diagram(self, d: dict) -> dict:
         def panel(side: dict) -> dict:
@@ -297,6 +316,73 @@ class Planner:
         if not m:
             raise SystemExit(f"no map settings for '{place}' in plan.config.json")
         return {"component": "origin_map", "accent": "#B23A28", **m}
+
+    def breed_ref(self, name: str, frames: int, hero: bool = False) -> dict:
+        """A breed as versus_split shows it: its own checked clip (or photo), else its archive photo, else its name
+        on a plain plate. Never another breed."""
+        key = name.strip().lower()
+        b = self.cfg["breeds"].get(key)
+        if not b:
+            raise SystemExit(f"'{name}' in a VERSUS/ROUND WINNER tag is not in plan.config.json breeds")
+        ref = {"name": b["name"], "accent": b["accent"]}
+        media = None
+        if b.get("clipKey"):
+            media = self.p.group_media({"group": b["clipKey"], "prefer": "video", **({"hero": True} if hero else {})}, frames)
+        if not media:
+            media = self.breed_photo(key)
+            if media:
+                self.missing.append(f"versus: no checked clip of {b['name']} left, used its photo")
+            else:
+                self.missing.append(f"versus: no clip or photo of {b['name']}, its half shows the name only")
+        if media:
+            ref["media"] = media
+        return ref
+
+    def vs_word(self) -> str:
+        """The badge word as the script writes it ("vs" or "versus", e.g. in a chapter title); none: no badge."""
+        if not hasattr(self, "_vs"):
+            text = " ".join([ch["title"] for ch in self.doc["chapters"]] +
+                            [it["text"] for ch in self.doc["chapters"] for par in ch["paragraphs"] for it in par["items"] if it["kind"] == "text"])
+            m = re.search(r"\b(vs\.?|versus)\b", text, re.I)
+            self._vs = m.group(1).rstrip(".").lower() if m else ""
+            if not m:
+                self.judgement.append('The script never says "vs" or "versus", so the versus splits have no badge '
+                                      '(a chapter title like "Husky vs Greyhound" brings it back).')
+        return self._vs
+
+    def versus(self, cue: dict, ci: int) -> dict:
+        a, b = cue["args"][0], cue["args"][1]
+        self.pairs[ci] = {"left": a.strip().lower(), "right": b.strip().lower(), "score": [0, 0]}
+        v = {"component": "versus_split", "mode": "archive", "$left": a, "$right": b}
+        if len(cue["args"]) > 2 and cue["args"][2].strip():
+            v["title"] = cue["args"][2].strip()
+        return v
+
+    def round_winner(self, cue: dict, ci: int) -> dict:
+        pair = self.pairs.get(ci) or next((self.pairs[c] for c in sorted(self.pairs, reverse=True) if c < ci), None)
+        if not pair:
+            raise SystemExit(f"[ROUND WINNER: {' | '.join(cue['args'])}] has no [VERSUS: A | B] before it")
+        w = cue["args"][0].strip().lower()
+        if w not in (pair["left"], pair["right"]):
+            raise SystemExit(f"[ROUND WINNER: {cue['args'][0]}] is not one of the pair {pair['left']} / {pair['right']}")
+        side = "left" if w == pair["left"] else "right"
+        v = {"component": "versus_split", "mode": "power", "$left": pair["left"], "$right": pair["right"],
+             "scoreBefore": list(pair["score"]), "$winner": side}
+        pair["score"][0 if side == "left" else 1] += 1
+        if len(cue["args"]) > 1 and cue["args"][1].strip():
+            v["title"] = cue["args"][1].strip()
+        return v
+
+    def resolve_versus(self, v: dict, frames: int, hit_frame: int | None) -> dict:
+        """Fill in both halves' footage at layout time (so each beat takes fresh, unused clips of its length)."""
+        out = {k: x for k, x in v.items() if not k.startswith("$")}
+        out["vsText"] = self.vs_word()
+        win = v.get("$winner")
+        out["left"] = self.breed_ref(v["$left"], frames, hero=win == "left")
+        out["right"] = self.breed_ref(v["$right"], frames, hero=win == "right")
+        if win:
+            out["result"] = {"winner": win, "atFrame": max(6, min(frames - 24, hit_frame if hit_frame is not None else 24))}
+        return out
 
     # ------------------------------------------------------------ the plan
     def build(self) -> dict:
@@ -354,6 +440,14 @@ class Planner:
                     reqs.append({"t": at, "dur": 6.0, "chapter": ci, "kind": "stat", "why": why + (f" [SOURCE: {src}]" if src else ""), "visual": self.stat(c, src, ci)})
                 elif name == "ARCHIVE":
                     reqs.append({"t": at, "dur": None, "chapter": ci, "kind": "archive", "why": why, "cue": c["args"][0]})
+                elif name == "VERSUS":
+                    if len(c["args"]) < 2:
+                        raise SystemExit(f"{why}: a versus needs two breeds, e.g. [VERSUS: Siberian Husky | Greyhound]")
+                    reqs.append({"t": at, "dur": 4.5, "chapter": ci, "kind": "versus", "why": why, "visual": self.versus(c, ci)})
+                elif name == "ROUND WINNER":
+                    # The beat starts ~1 s before the tag's word so the hit lands on it.
+                    reqs.append({"t": max(0.0, at - 1.0), "hit": at, "dur": 3.6, "chapter": ci, "kind": "versus", "why": why,
+                                 "visual": self.round_winner(c, ci)})
                 elif name in ("BREED", "SOURCE"):
                     pass  # BREED: extinct breeds set the chapter's subject (plan.config chapterBreed); living ones go by mentions
                 else:
@@ -456,6 +550,16 @@ class Planner:
                     continue
                 if self.images(r["mention"]["item"]):
                     shots(cursor + frames, ci, r["why"], items=[r["mention"]["item"]], first_item=r["mention"]["item"])
+            elif r["kind"] == "versus":
+                frames = min(int(round(r["dur"] * FPS)), total_f - cursor, int(MAX_CLIP * FPS))
+                if frames < int(1.5 * FPS):
+                    self.judgement.append(f"{r['why']}: under 1.5 s left after the previous visual, so no versus there.")
+                    continue
+                hit = int(round(r["hit"] * FPS)) - cursor if r.get("hit") is not None else None
+                if hit is not None and not 6 <= hit <= frames - 24:
+                    self.judgement.append(f"{r['why']}: the previous visual ran long, so the round hit lands "
+                                          f"{abs(hit - max(6, min(frames - 24, hit))) / FPS:.1f} s off its word.")
+                add(self.resolve_versus(r["visual"], frames, hit), frames, r["why"], ci)
             else:
                 frames = min(int(round(r["dur"] * FPS)), total_f - cursor)
                 nk = reqs[i + 1]["kind"] if i + 1 < len(reqs) else None

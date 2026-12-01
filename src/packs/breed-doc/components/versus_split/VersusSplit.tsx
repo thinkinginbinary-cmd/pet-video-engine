@@ -103,7 +103,7 @@ const ArchiveVersus: React.FC<VersusSplitProps & { durationInFrames: number }> =
       <Half side="left" breed={left} ticks={sl} won={winL} lost={winR} resultK={resultK} durationInFrames={durationInFrames} hero={result?.winner === "left"} />
       <Half side="right" breed={right} ticks={sr} won={winR} lost={winL} resultK={resultK} durationInFrames={durationInFrames} hero={result?.winner === "right"} />
       {/* The paper tag pinned over the gutter, with the script's "vs" printed on it. */}
-      <div style={{ position: "absolute", left: width / 2, top: height / 2, translate: "-50% -50%" }}>
+      {vsText === "" ? null : <div style={{ position: "absolute", left: width / 2, top: height / 2, translate: "-50% -50%" }}>
         <DepthIn at={9}>
           <div style={{ width: 132, height: 132, position: "relative", rotate: "-2deg" }}>
             <Paper edge={0.3}>
@@ -113,7 +113,7 @@ const ArchiveVersus: React.FC<VersusSplitProps & { durationInFrames: number }> =
             </Paper>
           </div>
         </DepthIn>
-      </div>
+      </div>}
       {title ? (
         <div style={{ position: "absolute", top: 82, left: 0, width, display: "flex", justifyContent: "center" }}>
           <WipeIn at={18}>

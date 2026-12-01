@@ -20,8 +20,8 @@ export const versusSplitSchema = z.object({
   mode: z.enum(["archive", "power"]).optional(),
   left: breedRefSchema,
   right: breedRefSchema,
-  /** The script's "vs" word (shown in the badge). */
-  vsText: z.string().min(1).optional(),
+  /** The script's "vs" word (shown in the badge); "" hides the badge (the script never says "vs" or "versus"). */
+  vsText: z.string().optional(),
   title: z.string().optional(),
   result: z.object({ winner: z.enum(["left", "right"]), atFrame: z.number().int().nonnegative() }).optional(),
   /** Rounds won before this beat, drawn as ticks under each name. */

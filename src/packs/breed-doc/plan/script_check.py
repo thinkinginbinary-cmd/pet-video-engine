@@ -32,18 +32,16 @@ import story_rules as sr  # noqa: E402
 PACK = ROOT / "src" / "packs" / "breed-doc"
 
 # Tags the breed-doc planner turns into visuals today (plan.py), with the shape of their arguments.
-PLANNED = {"MAP", "CARD", "NEWSPAPER", "STAT", "ARCHIVE", "BREED", "SOURCE"}
+PLANNED = {"MAP", "CARD", "NEWSPAPER", "STAT", "ARCHIVE", "BREED", "SOURCE", "VERSUS", "ROUND WINNER"}
 # Tags the guide and the owner's cheat sheet name, whose components exist but whose planner hook doesn't yet.
 NOT_WIRED = {
     "RANK": "rank_reveal",
-    "ROUND WINNER": "versus_split (power mode)",
-    "VERSUS": "versus_split",
     "TIER": "tier_board",
     "CHECKLIST": "checklist_card",
     "FINAL": "final_board",
     "SIZE": "size_compare",
 }
-VISUAL_TAGS = {"MAP", "CARD", "NEWSPAPER", "STAT", "ARCHIVE", "BREED"} | set(NOT_WIRED)
+VISUAL_TAGS = {"MAP", "CARD", "NEWSPAPER", "STAT", "ARCHIVE", "BREED", "VERSUS", "ROUND WINNER"} | set(NOT_WIRED)
 DEFAULT_WPS = 2.7  # words per second when no past voiceover exists to measure (Miles, expressivity 1: extinct-breeds, 1,248 words in 8:05)
 
 
@@ -218,7 +216,7 @@ def check(script: Path) -> dict:
     if total - last_t > 45:
         deserts.append(f"{sr.fmt(last_t)}-{sr.fmt(total)} (end)")
     if deserts:
-        add("IMPROVE", "Stretches with no visual tag", "Over 45 s with no [ARCHIVE:], [MAP:], [BREED:], [STAT:], [CARD:] or [NEWSPAPER:]: "
+        add("IMPROVE", "Stretches with no visual tag", "Over 45 s with no [ARCHIVE:], [MAP:], [BREED:], [STAT:], [CARD:], [NEWSPAPER:] or [VERSUS:]: "
             + "; ".join(deserts[:6]),
             "The engine fills these with B-roll and crops, but a named image or map makes them stronger.")
 
@@ -276,6 +274,14 @@ def tag_problems(name: str, args: list[str]) -> list[tuple[str, str]]:
         fields = [a for a in args[1:] if ":" in a]
         if args[1:] and not fields:
             out.append(("card fields need `label: value`", "Format: `[CARD: breed | height: 60-70 cm | weight: 40-50 kg | origin: Italy]`."))
+    if name == "STAT" and len(args) >= 2:
+        for row in args[1:]:
+            if not re.search(r"\d", row):
+                out.append((f"stat row '{row.strip()}' has no number", "Each row is a name and a number: `Greyhound 45 mph`."))
+    if name == "VERSUS" and len([a for a in args if a.strip()]) < 2:
+        out.append(("a versus needs two breeds", "Format: `[VERSUS: Siberian Husky | Greyhound]`."))
+    if name == "ROUND WINNER" and not args:
+        out.append(("say who wins the round", "Format: `[ROUND WINNER: Greyhound | Apartment life]` (round name in words the script says)."))
     if name == "SOURCE" and not args:
         out.append(("empty source", "Say where the fact comes from: `[SOURCE: Canadian Encyclopedia]`."))
     return out

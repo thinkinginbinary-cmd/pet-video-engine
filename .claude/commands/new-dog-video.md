@@ -27,7 +27,9 @@ moving on.
    word, the breed it shows, what Gemini must see, queries per source), plus `extra` items per chapter subject.
 5. **Plan settings.** Write `projects/<name>/plan.config.json`: breeds (name as in the script, accent, clipKey for
    living breeds), map places (coordinates), chapter breed and chapter items, mentions (the sentence that names
-   each living breed or a specific subject), focus hints. Add any new living breed to
+   each living breed or a specific subject), focus hints. Every breed named in a `[VERSUS:]` or `[ROUND WINNER:]` tag needs a
+   `breeds` entry with its `clipKey` (both halves use that breed's own checked clips; the clip targets count each
+   versus beat's seconds for both breeds). Add any new living breed to
    `src/packs/breed-doc/clipfinder.json`.
 6. **First RUN-NEXT.bat** (heavy work, one run): archive search and downloads (`tools/archive/find.py`), depth layers
    (`tools/depth/depth.py`), WhisperX word timings (`align/align.py` in `align/.venv`), clips for the living breeds

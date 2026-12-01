@@ -14,7 +14,8 @@ const scale = Number(process.env.SCALE || "0.5");
 const inputProps = JSON.parse(fs.readFileSync(propsPath, "utf-8"));
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
-const browser = await openBrowser("chrome");
+const browserExecutable = process.env.REMOTION_BROWSER || null; // optional: a Chrome binary to use instead of Remotion's own
+const browser = await openBrowser("chrome", { browserExecutable });
 const composition = await selectComposition({ serveUrl, id: comp, inputProps, puppeteerInstance: browser });
 for (const f of frames) {
   const frame = Math.min(f, composition.durationInFrames - 1);
