@@ -34,6 +34,19 @@ CACHE_DIR = CACHE / "gemini"
 USAGE_FILE = CACHE_DIR / "usage.json"
 
 
+def google_day() -> dt.date:
+    """The day Google counts the free quota in: it resets at midnight Pacific time (1 PM in Pakistan in winter),
+    not at local midnight. Pacific = UTC-8, or UTC-7 in US summer time (second Sunday of March to first Sunday
+    of November, 2 AM). Computed by hand: Windows Python has no time zone database here."""
+    now = dt.datetime.now(dt.timezone.utc)
+    y = now.year
+    march = dt.datetime(y, 3, 8, 10, tzinfo=dt.timezone.utc)  # 2 AM PST = 10:00 UTC
+    start = march + dt.timedelta(days=(6 - march.weekday()) % 7)
+    nov = dt.datetime(y, 11, 1, 9, tzinfo=dt.timezone.utc)  # 2 AM PDT = 09:00 UTC
+    end = nov + dt.timedelta(days=(6 - nov.weekday()) % 7)
+    return (now - dt.timedelta(hours=7 if start <= now < end else 8)).date()
+
+
 class GeminiQuota(Exception):
     """The daily (or per-minute, after retries) quota is used up: stop for this run."""
 
@@ -108,14 +121,14 @@ class Gemini:
 
     # -------------------------------------------------------- usage counting
     def _today(self) -> str:
-        return dt.date.today().isoformat()
+        return google_day().isoformat()
 
     def used_today(self) -> int:
         return (read_json(USAGE_FILE, {}) or {}).get(self._today(), 0)
 
     def _count(self) -> None:
         u = read_json(USAGE_FILE, {}) or {}
-        u = {k: v for k, v in u.items() if k >= (dt.date.today() - dt.timedelta(days=7)).isoformat()}
+        u = {k: v for k, v in u.items() if k >= (google_day() - dt.timedelta(days=7)).isoformat()}
         u[self._today()] = u.get(self._today(), 0) + 1
         write_json(USAGE_FILE, u)
 

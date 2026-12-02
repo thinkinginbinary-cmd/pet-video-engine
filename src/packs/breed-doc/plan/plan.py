@@ -701,7 +701,7 @@ class Planner:
             return self.focus_cache[key]
         im = self.images(item)[0]
         sys.path.insert(0, str(ROOT / "tools"))
-        from clipfinder.gemini import Gemini
+        from clipfinder.gemini import Gemini, GeminiError, GeminiQuota
         import io
         from PIL import Image
 
@@ -713,8 +713,11 @@ class Planner:
         buf = io.BytesIO()
         pil.save(buf, "JPEG", quality=88)
         g = Gemini(sources.env("GEMINI_API_KEY"), ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], 8, 400)
-        ans = g.ask([buf.getvalue()], f"Where is the centre of the {target} in this image? Answer x and y as fractions of width and height (0..1).",
-                    {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}}, "required": ["x", "y"]}, cache_salt="focus-1")
+        try:
+            ans = g.ask([buf.getvalue()], f"Where is the centre of the {target} in this image? Answer x and y as fractions of width and height (0..1).",
+                        {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}}, "required": ["x", "y"]}, cache_salt="focus-1")
+        except (GeminiQuota, GeminiError):
+            return None  # Gemini's limit: the subject point from the archive check is used instead (not cached)
         f = [round(min(0.95, max(0.05, ans["x"])), 3), round(min(0.95, max(0.05, ans["y"])), 3)]
         self.focus_cache[key] = f
         (self.pdir / "focus.json").write_text(json.dumps(self.focus_cache, indent=1), encoding="utf-8")

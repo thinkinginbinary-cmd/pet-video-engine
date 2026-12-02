@@ -112,7 +112,13 @@
       "license_url": "",
       "query": "blue eyed siberian husky puppy in snow photo"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_2_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.445
     }
    ],
    "checked": 12,
@@ -154,7 +160,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Siberian_Husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_extra/husky_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_extra/husky_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.506
     },
     {
      "file": "library/archive/husky-greyhound/husky_extra/husky_extra_1.jpg",
@@ -186,7 +198,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Siberian_Husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_extra/husky_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_extra/husky_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.477
     },
     {
      "file": "library/archive/husky-greyhound/husky_extra/husky_extra_2.jpg",
@@ -218,7 +236,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Siberian_Husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_extra/husky_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_extra/husky_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.543
     },
     {
      "file": "library/archive/husky-greyhound/husky_extra/husky_extra_3.jpg",
@@ -250,7 +274,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.5",
       "query": "incategory:Siberian_Husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_extra/husky_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_extra/husky_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.603
     }
    ],
    "checked": 12,
@@ -292,7 +322,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_0_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.327
     },
     {
      "file": "library/archive/husky-greyhound/husky_sled/husky_sled_1.jpg",
@@ -324,7 +360,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_1_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.444
     },
     {
      "file": "library/archive/husky-greyhound/husky_sled/husky_sled_2.jpg",
@@ -356,7 +398,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_2_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.351
     },
     {
      "file": "library/archive/husky-greyhound/husky_sled/husky_sled_3.jpg",
@@ -388,7 +436,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_3_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.355
     },
     {
      "file": "library/archive/husky-greyhound/husky_sled/husky_sled_4.jpg",
@@ -420,7 +474,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_4_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.334
     },
     {
      "file": "library/archive/husky-greyhound/husky_sled/husky_sled_5.jpg",
@@ -452,7 +512,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Sled_dogs husky"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/husky_sled/husky_sled_5_far.jpg",
+      "near": "library/archive/husky-greyhound/husky_sled/husky_sled_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.229
     }
    ],
    "checked": 12,
@@ -494,7 +560,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Greyhound"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": false,
+     "depth_ok": false
     },
     {
      "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_1.jpg",
@@ -526,7 +594,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Greyhound"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.561
     },
     {
      "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2.jpg",
@@ -558,7 +632,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Greyhound"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.451
     },
     {
      "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3.jpg",
@@ -590,7 +670,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Greyhound"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.185
     },
     {
      "file": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5.jpg",
@@ -622,7 +708,13 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "query": "incategory:Greyhound"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.461
     }
    ],
    "checked": 12,
@@ -702,7 +794,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:American_Pit_Bull_Terrier"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.519
     },
     {
      "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_3.jpg",
@@ -734,7 +832,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:American_Pit_Bull_Terrier"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.382
     },
     {
      "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4.jpg",
@@ -766,7 +870,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:American_Pit_Bull_Terrier"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4_far.jpg",
+      "near": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.537
     },
     {
      "file": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5.jpg",
@@ -798,7 +908,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:American_Pit_Bull_Terrier"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.459
     }
    ],
    "checked": 12,
@@ -840,7 +956,13 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.52
     },
     {
      "file": "library/archive/husky-greyhound/golden_extra/golden_extra_1.jpg",
@@ -872,7 +994,13 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.534
     },
     {
      "file": "library/archive/husky-greyhound/golden_extra/golden_extra_2.jpg",
@@ -904,7 +1032,13 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.551
     },
     {
      "file": "library/archive/husky-greyhound/golden_extra/golden_extra_3.jpg",
@@ -936,7 +1070,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.464
     },
     {
      "file": "library/archive/husky-greyhound/golden_extra/golden_extra_4.jpg",
@@ -968,7 +1108,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_4_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.536
     },
     {
      "file": "library/archive/husky-greyhound/golden_extra/golden_extra_5.jpg",
@@ -1000,7 +1146,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Golden_Retriever"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/golden_extra/golden_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/golden_extra/golden_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.45
     }
    ],
    "checked": 12,
@@ -1042,7 +1194,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.355
     },
     {
      "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1.jpg",
@@ -1074,7 +1232,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.548
     },
     {
      "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2.jpg",
@@ -1106,7 +1270,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.603
     },
     {
      "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_3.jpg",
@@ -1138,7 +1308,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.475
     },
     {
      "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4.jpg",
@@ -1170,7 +1346,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.315
     },
     {
      "file": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5.jpg",
@@ -1202,7 +1384,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Chihuahua_(dog)"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.333
     }
    ],
    "checked": 12,
@@ -1244,7 +1432,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Great_Dane"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.49
     },
     {
      "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_1.jpg",
@@ -1276,7 +1470,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Great_Dane"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.56
     },
     {
      "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2.jpg",
@@ -1308,7 +1508,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Great_Dane"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.472
     },
     {
      "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_3.jpg",
@@ -1340,7 +1546,9 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Great_Dane"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": false,
+     "depth_ok": false
     },
     {
      "file": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5.jpg",
@@ -1372,7 +1580,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "query": "incategory:Great_Dane"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.546
     }
    ],
    "checked": 12,
@@ -1414,7 +1628,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_0_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.43
     },
     {
      "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1.jpg",
@@ -1446,7 +1666,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.331
     },
     {
      "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2.jpg",
@@ -1478,7 +1704,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.484
     },
     {
      "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3.jpg",
@@ -1510,7 +1742,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.588
     },
     {
      "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_4.jpg",
@@ -1542,7 +1780,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_4_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.555
     },
     {
      "file": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_5.jpg",
@@ -1574,7 +1818,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "sphynx cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_5_far.jpg",
+      "near": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.466
     }
    ],
    "checked": 12,
@@ -1616,7 +1866,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_0_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.302
     },
     {
      "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_1.jpg",
@@ -1648,7 +1904,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_1_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.357
     },
     {
      "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_2.jpg",
@@ -1680,7 +1942,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_2_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.583
     },
     {
      "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_3.jpg",
@@ -1712,7 +1980,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_3_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.514
     },
     {
      "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_4.jpg",
@@ -1744,7 +2018,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_4_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_4_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.245
     },
     {
      "file": "library/archive/husky-greyhound/siberian_cat/siberian_cat_5.jpg",
@@ -1776,7 +2056,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "siberian cat"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/siberian_cat/siberian_cat_5_far.jpg",
+      "near": "library/archive/husky-greyhound/siberian_cat/siberian_cat_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.121
     }
    ],
    "checked": 12,
@@ -1818,7 +2104,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.57
     },
     {
      "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1.jpg",
@@ -1850,7 +2142,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.437
     },
     {
      "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2.jpg",
@@ -1882,7 +2180,13 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.392
     },
     {
      "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3.jpg",
@@ -1914,7 +2218,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.281
     },
     {
      "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4.jpg",
@@ -1946,7 +2256,9 @@
       "license_url": "",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": false,
+     "depth_ok": false
     },
     {
      "file": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5.jpg",
@@ -1978,7 +2290,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Border_Collie"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.498
     }
    ],
    "checked": 12,
@@ -2020,7 +2338,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0_far.jpg",
+      "near": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.559
     },
     {
      "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1.jpg",
@@ -2052,7 +2376,13 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1_far.jpg",
+      "near": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.484
     },
     {
      "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2.jpg",
@@ -2084,7 +2414,13 @@
       "license_url": "",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2_far.jpg",
+      "near": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.579
     },
     {
      "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3.jpg",
@@ -2116,7 +2452,13 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3_far.jpg",
+      "near": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.595
     },
     {
      "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_4.jpg",
@@ -2148,7 +2490,9 @@
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": false,
+     "depth_ok": false
     },
     {
      "file": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5.jpg",
@@ -2180,7 +2524,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "query": "incategory:Bulldog"
      },
-     "found": "2026-12-02"
+     "found": "2026-12-02",
+     "layers": {
+      "far": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5_far.jpg",
+      "near": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5_near.png"
+     },
+     "depth_ok": true,
+     "near_fraction": 0.384
     }
    ],
    "checked": 12,

@@ -30,7 +30,24 @@ sys.path.insert(0, str(ROOT / "tools" / "archive"))
 sys.path.insert(0, str(ROOT / "tools" / "script"))
 import parse  # noqa: E402
 import sources as S  # noqa: E402
-from clipfinder.gemini import Gemini  # noqa: E402
+from clipfinder.gemini import Gemini, GeminiError, GeminiQuota  # noqa: E402
+
+
+def simple_regions(im: dict, w: int, h: int) -> list[dict]:
+    """Crops made without Gemini (used when its daily limit is reached): the subject, and a closer look at it,
+    centred on the subject point the archive check recorded (else the image centre). No phrases (no on-screen
+    words), so the planner only uses them as wide/detail framings. Replaced by Gemini's regions on the next run."""
+    g = im.get("gemini") or {}
+    cx, cy = g.get("subject_x", 0.5), g.get("subject_y", 0.45)
+    out = []
+    for what, k in (("the subject (simple crop)", 0.6), ("closer on the subject (simple crop)", 0.38)):
+        bw, bh = k, k * (w / h) * (9 / 16) if w and h else k
+        bw, bh = min(bw, 1.0), min(max(bh, 0.12), 1.0)
+        x0 = min(max(0.0, cx - bw / 2), 1 - bw)
+        y0 = min(max(0.0, cy - bh / 2), 1 - bh)
+        out.append({"what": what, "box": [round(x0, 4), round(y0, 4), round(x0 + bw, 4), round(y0 + bh, 4)],
+                    "phrase": "", "motion": "none", "interest": 2, "simple": True})
+    return out
 
 PROMPT_VERSION = "regions-3"
 SCHEMA = {
@@ -140,6 +157,8 @@ def main() -> int:
     gem = Gemini(S.env("GEMINI_API_KEY"), gcfg.get("models"), gcfg.get("requestsPerMinute", 8), daily_cap=400)
     out_file = pdir / "regions.json"
     out = json.loads(out_file.read_text(encoding="utf-8")) if out_file.exists() else {}
+    stopped = None  # set when Gemini's limit is reached: the rest get simple crops, the job carries on
+    n_simple = 0
     for item, it in picks.items():
         for im in it.get("images", []):
             f = ROOT / im["file"]
@@ -155,8 +174,20 @@ def main() -> int:
             small.save(buf, "JPEG", quality=88)
             what = (im.get("gemini") or {}).get("depicts") or it.get("cue") or item
             regs = []
+            prev = out.get(im["file"]) or {}
             for salt, ptxt in ((PROMPT_VERSION, prompt(text, what)), (DETAIL_VERSION, detail_prompt(text, what))):
-                ans = gem.ask([buf.getvalue()], ptxt, SCHEMA, cache_salt=salt)
+                if stopped and not stopped.startswith("daily cap"):
+                    break  # Gemini failing: don't wait on it again (past the daily cap, answers already cached still come back)
+                try:
+                    ans = gem.ask([buf.getvalue()], ptxt, SCHEMA, cache_salt=salt)
+                except (GeminiQuota, GeminiError) as e:
+                    regs = []
+                    if stopped:
+                        break
+                    stopped = str(e)
+                    print(f"STOPPED asking Gemini: {e}. Images left get simple crops; the job carries on "
+                          f"(run regions.py again after the limit resets for full breakdowns).", flush=True)
+                    break
                 for r in ans.get("regions", [])[:6]:
                     b = r.get("box_2d") or []
                     if len(b) != 4:
@@ -179,12 +210,19 @@ def main() -> int:
                         phrase = ""
                     regs.append({"what": r["what"], "box": box, "phrase": phrase, "motion": r.get("motion", "none"),
                                  "interest": int(r.get("interest", 3))})
+            if stopped and not regs:
+                # keep a full breakdown made on an earlier run; otherwise simple crops
+                regs = prev.get("regions") if prev.get("regions") and not prev.get("simple") else simple_regions(im, w, h)
+                if regs and regs[0].get("simple"):
+                    n_simple += 1
             hr = hires(f)
             out[im["file"]] = {"item": item, "width": w, "height": h, "hires": hr.relative_to(ROOT).as_posix() if hr else None,
-                               "regions": regs}
+                               "regions": regs, **({"simple": True} if regs and regs[0].get("simple") else {})}
             print(f"{im['file']}: {len(regs)} regions: " + "; ".join(f"{r['what'][:30]}" + (f" ['{r['phrase']}']" if r["phrase"] else "")
                                                                    + (f" <{r['motion']}>" if r["motion"] != "none" else "") for r in regs), flush=True)
             out_file.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    if stopped:
+        print(f"Done: {n_simple} image(s) got simple crops because Gemini stopped ({stopped}).", flush=True)
     return 0
 
 

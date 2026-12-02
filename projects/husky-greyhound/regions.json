@@ -8,86 +8,74 @@
    {
     "what": "The Siberian Husky puppy",
     "box": [
-     0.3,
+     0.303,
      0.18,
      0.738,
-     0.83
+     0.838
     ],
-    "phrase": "The husky",
+    "phrase": "a husky",
     "motion": "none",
     "interest": 5
    },
    {
-    "what": "The puppy's striking blue eyes",
+    "what": "The husky's striking blue eyes",
     "box": [
-     0.38,
-     0.339,
-     0.617,
-     0.459
+     0.414,
+     0.325,
+     0.55,
+     0.445
     ],
     "phrase": "blue eyes",
     "motion": "none",
     "interest": 5
    },
    {
-    "what": "The left ear of the puppy that never stood all the way up",
+    "what": "Snow behind the puppy",
     "box": [
-     0.537,
-     0.197,
-     0.681,
-     0.333
+     0,
+     0.312,
+     1.0,
+     0.886
     ],
-    "phrase": "her left ear",
+    "phrase": "Snow behind her",
     "motion": "none",
     "interest": 4
    },
    {
-    "what": "Snow behind the puppy",
+    "what": "the striking blue eyes of the husky puppy",
     "box": [
-     0,
-     0.297,
-     1.0,
-     0.872
+     0.381,
+     0.329,
+     0.638,
+     0.449
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the snow background behind the puppy",
+    "box": [
+     0.001,
+     0.316,
+     0.345,
+     0.866
     ],
     "phrase": "Snow behind her",
     "motion": "none",
     "interest": 3
    },
    {
-    "what": "eyes or face",
+    "what": "the puppy's front paws moving in the snow",
     "box": [
-     0.342,
-     0.217,
-     0.667,
-     0.55
-    ],
-    "phrase": "blue eyes",
-    "motion": "none",
-    "interest": 5
-   },
-   {
-    "what": "paws",
-    "box": [
-     0.317,
-     0.597,
-     0.5,
-     0.839
+     0.303,
+     0.576,
+     0.498,
+     0.853
     ],
     "phrase": "",
     "motion": "none",
     "interest": 4
-   },
-   {
-    "what": "coat texture",
-    "box": [
-     0.306,
-     0.397,
-     0.489,
-     0.683
-    ],
-    "phrase": "",
-    "motion": "none",
-    "interest": 3
    }
   ]
  },
@@ -98,64 +86,88 @@
   "hires": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_1_x2.jpg",
   "regions": [
    {
-    "what": "the fluffy husky puppy",
+    "what": "the left ear of the puppy",
     "box": [
-     0.085,
-     0.093,
-     1.0,
-     1.0
+     0.137,
+     0.108,
+     0.362,
+     0.47
     ],
-    "phrase": "the husky",
+    "phrase": "her left ear",
     "motion": "none",
-    "interest": 5
+    "interest": 4
    },
    {
-    "what": "the puppy's head with snow",
+    "what": "the husky puppy head with snow",
     "box": [
-     0.091,
-     0.094,
-     0.888,
-     0.558
+     0.089,
+     0.08,
+     1.0,
+     1.0
     ],
     "phrase": "",
     "motion": "none",
     "interest": 5
    },
    {
-    "what": "the puppy's blue eyes",
+    "what": "the puppy eyes",
     "box": [
-     0.287,
-     0.4975,
-     0.663,
-     0.6175
+     0.2835,
+     0.4845,
+     0.4035,
+     0.6045
+    ],
+    "phrase": "eyes almost glowing",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "snow behind the puppy",
+    "box": [
+     0,
+     0,
+     0.185,
+     0.467
+    ],
+    "phrase": "Snow behind her",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "right eye of the puppy",
+    "box": [
+     0.5585,
+     0.499,
+     0.6785,
+     0.619
     ],
     "phrase": "blue eyes",
     "motion": "none",
     "interest": 5
    },
    {
-    "what": "the puppy's left ear",
+    "what": "snow sprinkled on the puppy's head",
     "box": [
-     0.115,
-     0.094,
-     0.375,
-     0.451
+     0.355,
+     0.181,
+     0.68,
+     0.496
     ],
-    "phrase": "left ear",
+    "phrase": "",
     "motion": "none",
     "interest": 4
    },
    {
-    "what": "snow sprinkled on its head",
+    "what": "puppy's nose and muzzle",
     "box": [
-     0.342,
-     0.182,
-     0.69,
-     0.532
+     0.381,
+     0.693,
+     0.558,
+     0.831
     ],
-    "phrase": "snow",
+    "phrase": "puppy photo",
     "motion": "none",
-    "interest": 5
+    "interest": 4
    }
   ]
  },
@@ -226,5 +238,4351 @@
     "interest": 4
    }
   ]
+ },
+ "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_2.jpg": {
+  "item": "husky_snow_puppy",
+  "width": 1400,
+  "height": 700,
+  "hires": "library/archive/husky-greyhound/husky_snow_puppy/husky_snow_puppy_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The striking blue eyes of the husky",
+    "box": [
+     0.329,
+     0.396,
+     0.622,
+     0.563
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The left ear of the husky",
+    "box": [
+     0.56,
+     0,
+     0.725,
+     0.317
+    ],
+    "phrase": "her left ear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The snout and nose of the husky",
+    "box": [
+     0.379,
+     0.757,
+     0.499,
+     0.946
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Snow flakes falling around the husky",
+    "box": [
+     0.3275,
+     0.1445,
+     0.4475,
+     0.2645
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "snow flakes falling around the husky",
+    "box": [
+     0.252,
+     0.018,
+     0.626,
+     0.451
+    ],
+    "phrase": "snow",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_extra/husky_extra_0.jpg": {
+  "item": "husky_extra",
+  "width": 1920,
+  "height": 2560,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The white Siberian Husky",
+    "box": [
+     0.229,
+     0.055,
+     0.815,
+     0.852
+    ],
+    "phrase": "The husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The left ear of the husky",
+    "box": [
+     0.4105,
+     0.0455,
+     0.5305,
+     0.1655
+    ],
+    "phrase": "her left ear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The chain-link fence",
+    "box": [
+     0.001,
+     0,
+     1.0,
+     0.12
+    ],
+    "phrase": "chain-link fence",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "husky eyes and face",
+    "box": [
+     0.248,
+     0.055,
+     0.508,
+     0.342
+    ],
+    "phrase": "eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "husky paws",
+    "box": [
+     0.478,
+     0.725,
+     0.598,
+     0.845
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "husky tail",
+    "box": [
+     0.229,
+     0.535,
+     0.485,
+     0.684
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "husky coat texture",
+    "box": [
+     0.425,
+     0.268,
+     0.729,
+     0.542
+    ],
+    "phrase": "undercoat",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_extra/husky_extra_1.jpg": {
+  "item": "husky_extra",
+  "width": 1920,
+  "height": 2400,
+  "hires": null,
+  "regions": [
+   {
+    "what": "Siberian Husky resting in the shade",
+    "box": [
+     0.266,
+     0.326,
+     0.755,
+     0.715
+    ],
+    "phrase": "The husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Husky's left ear",
+    "box": [
+     0.2405,
+     0.309,
+     0.3605,
+     0.429
+    ],
+    "phrase": "her left ear",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Large vehicle tire",
+    "box": [
+     0.024,
+     0.337,
+     0.307,
+     0.584
+    ],
+    "phrase": "",
+    "motion": "rotate",
+    "interest": 3
+   },
+   {
+    "what": "Siberian Husky's eyes",
+    "box": [
+     0.329,
+     0.3475,
+     0.477,
+     0.4675
+    ],
+    "phrase": "with blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Large vehicle tire tread",
+    "box": [
+     0.831,
+     0,
+     0.999,
+     0.133
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Vehicle undercarriage details and rust",
+    "box": [
+     0,
+     0,
+     0.712,
+     0.362
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_extra/husky_extra_2.jpg": {
+  "item": "husky_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/husky_extra/husky_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The white Siberian Husky sleeping curled up",
+    "box": [
+     0.05,
+     0.188,
+     0.915,
+     0.9
+    ],
+    "phrase": "The husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The husky's head and face",
+    "box": [
+     0.482,
+     0.191,
+     0.91,
+     0.654
+    ],
+    "phrase": "The husky",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the curled tail and dense undercoat",
+    "box": [
+     0.052,
+     0.472,
+     0.697,
+     0.903
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the pattern on the blanket",
+    "box": [
+     0,
+     0.617,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the blue-striped blanket on the left",
+    "box": [
+     0,
+     0.042,
+     0.247,
+     0.456
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_extra/husky_extra_3.jpg": {
+  "item": "husky_extra",
+  "width": 1280,
+  "height": 586,
+  "hires": "library/archive/husky-greyhound/husky_extra/husky_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "The Husky's blue eye",
+    "box": [
+     0.1395,
+     0.479,
+     0.2595,
+     0.664
+    ],
+    "phrase": "with blue eyes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Husky's heterochromatic eyes",
+    "box": [
+     0.14,
+     0.377,
+     0.843,
+     0.681
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Husky's right brown eye",
+    "box": [
+     0.695,
+     0.392,
+     0.842,
+     0.66
+    ],
+    "phrase": "blue eyes",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The Husky's face",
+    "box": [
+     0,
+     0,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "brown and white forehead fur",
+    "box": [
+     0.485,
+     0,
+     0.998,
+     0.488
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "white muzzle fur texture",
+    "box": [
+     0.436,
+     0.757,
+     0.68,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_0.jpg": {
+  "item": "husky_sled",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_0_x2.jpg",
+  "regions": [
+   {
+    "what": "Siberian husky pulling a dog sled",
+    "box": [
+     0.388,
+     0.583,
+     0.649,
+     0.808
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Second Siberian husky pulling the sled",
+    "box": [
+     0.597,
+     0.58,
+     0.735,
+     0.818
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Group of Siberian huskies",
+    "box": [
+     0.3345,
+     0.52,
+     0.4545,
+     0.65
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Dog sled and handler",
+    "box": [
+     0.1845,
+     0.409,
+     0.3045,
+     0.584
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "lead husky pulling",
+    "box": [
+     0.2265,
+     0.499,
+     0.3465,
+     0.62
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_1.jpg": {
+  "item": "husky_sled",
+  "width": 960,
+  "height": 638,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_1_x2.jpg",
+  "regions": [
+   {
+    "what": "Siberian husky in the front right foreground",
+    "box": [
+     0.403,
+     0.253,
+     0.725,
+     1.0
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Siberian husky in the front left foreground",
+    "box": [
+     0.169,
+     0.27,
+     0.606,
+     1.0
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Siberian husky howling in the background",
+    "box": [
+     0.301,
+     0.174,
+     0.458,
+     0.483
+    ],
+    "phrase": "They howl",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Dog sled",
+    "box": [
+     0.086,
+     0.098,
+     0.246,
+     0.521
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "thick furry tail of the foreground husky",
+    "box": [
+     0.166,
+     0.267,
+     0.345,
+     0.526
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_2.jpg": {
+  "item": "husky_sled",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_2_x2.jpg",
+  "regions": [
+   {
+    "what": "A Siberian Husky pulling the sled in the foreground",
+    "box": [
+     0.427,
+     0.535,
+     0.715,
+     0.814
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Another husky running alongside the lead dog",
+    "box": [
+     0.642,
+     0.576,
+     0.827,
+     0.786
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "A husky in the middle of the team",
+    "box": [
+     0.316,
+     0.504,
+     0.436,
+     0.633
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "A white husky running with the team",
+    "box": [
+     0.3915,
+     0.501,
+     0.5115,
+     0.624
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "The person standing on the dog sled",
+    "box": [
+     0.138,
+     0.383,
+     0.258,
+     0.551
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog paws in snow",
+    "box": [
+     0.467,
+     0.681,
+     0.638,
+     0.815
+    ],
+    "phrase": "exercise",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "husky face and open mouth",
+    "box": [
+     0.642,
+     0.55,
+     0.827,
+     0.694
+    ],
+    "phrase": "howl",
+    "motion": "none",
+    "interest": 5
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_3.jpg": {
+  "item": "husky_sled",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_3_x2.jpg",
+  "regions": [
+   {
+    "what": "Siberian husky pulling sled",
+    "box": [
+     0.608,
+     0.386,
+     0.749,
+     0.641
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Siberian husky running",
+    "box": [
+     0.471,
+     0.379,
+     0.591,
+     0.555
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Siberian husky leading",
+    "box": [
+     0.2645,
+     0.353,
+     0.3845,
+     0.521
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "person driving the sled",
+    "box": [
+     0.131,
+     0.126,
+     0.251,
+     0.309
+    ],
+    "phrase": "for people",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Sled harness and rigging",
+    "box": [
+     0.147,
+     0.277,
+     0.281,
+     0.487
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Snowy landscape texture",
+    "box": [
+     0.335,
+     0.587,
+     0.998,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_4.jpg": {
+  "item": "husky_sled",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_4_x2.jpg",
+  "regions": [
+   {
+    "what": "A team of sled dogs pulling the dog sled",
+    "box": [
+     0.1875,
+     0.507,
+     0.3075,
+     0.729
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "A sled dog standing in the snow",
+    "box": [
+     0.419,
+     0.549,
+     0.694,
+     0.936
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "People standing near the dog sled",
+    "box": [
+     0.256,
+     0.31,
+     0.376,
+     0.521
+    ],
+    "phrase": "people",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "A young child in a red jacket standing by the sled",
+    "box": [
+     0.158,
+     0.398,
+     0.278,
+     0.639
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Another sled dog harnessed to the team",
+    "box": [
+     0.303,
+     0.538,
+     0.469,
+     0.804
+    ],
+    "phrase": "other dogs",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog paws",
+    "box": [
+     0.3985,
+     0.75,
+     0.5185,
+     0.902
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog tail",
+    "box": [
+     0.502,
+     0.568,
+     0.771,
+     0.9
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/husky_sled/husky_sled_5.jpg": {
+  "item": "husky_sled",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/husky_sled/husky_sled_5_x2.jpg",
+  "regions": [
+   {
+    "what": "dog pulling a sled",
+    "box": [
+     0.7555,
+     0.6775,
+     0.8755,
+     0.7975
+    ],
+    "phrase": "pull light loads",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "group of dogs pulling a sled",
+    "box": [
+     0.589,
+     0.6935,
+     0.836,
+     0.8135
+    ],
+    "phrase": "pull light loads",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "person on a sled",
+    "box": [
+     0.219,
+     0.483,
+     0.339,
+     0.888
+    ],
+    "phrase": "people",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the sled",
+    "box": [
+     0.31,
+     0.629,
+     0.521,
+     0.874
+    ],
+    "phrase": "pull light loads",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog pulling sled",
+    "box": [
+     0.567,
+     0.7,
+     0.687,
+     0.82
+    ],
+    "phrase": "pull light loads",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dogs in distance",
+    "box": [
+     0.6335,
+     0.69,
+     0.7535,
+     0.81
+    ],
+    "phrase": "Siberian huskies",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "snow texture on trail",
+    "box": [
+     0.629,
+     0.811,
+     0.999,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_0.jpg": {
+  "item": "greyhound_extra",
+  "width": 1920,
+  "height": 984,
+  "hires": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The greyhound's head resting in the bed",
+    "box": [
+     0.19,
+     0.247,
+     0.699,
+     0.686
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The greyhound resting in the dog bed",
+    "box": [
+     0.127,
+     0.033,
+     0.792,
+     0.683
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The dog bed",
+    "box": [
+     0.191,
+     0,
+     1.0,
+     0.963
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the greyhound's paws stretched up in the air",
+    "box": [
+     0.127,
+     0.098,
+     0.428,
+     0.312
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the textured fabric of the dog bed border",
+    "box": [
+     0.574,
+     0.011,
+     0.921,
+     0.396
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the patterned rug underneath the dog bed",
+    "box": [
+     0.137,
+     0.757,
+     0.595,
+     0.989
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_1.jpg": {
+  "item": "greyhound_extra",
+  "width": 1920,
+  "height": 2560,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The greyhound's head with its mouth open",
+    "box": [
+     0,
+     0.14,
+     0.936,
+     1.0
+    ],
+    "phrase": "Greyhounds are sprinters",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The greyhound's eyes",
+    "box": [
+     0.451,
+     0.182,
+     0.693,
+     0.303
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the greyhound's head and face with open mouth",
+    "box": [
+     0.422,
+     0.154,
+     0.737,
+     0.508
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the brindle coat texture on the body",
+    "box": [
+     0,
+     0.308,
+     0.439,
+     0.785
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the front paws crossed on the couch",
+    "box": [
+     0.159,
+     0.664,
+     0.477,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2.jpg": {
+  "item": "greyhound_extra",
+  "width": 1280,
+  "height": 1047,
+  "hires": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "greyhound's head",
+    "box": [
+     0,
+     0.143,
+     0.841,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the greyhound's eye",
+    "box": [
+     0.472,
+     0.2775,
+     0.592,
+     0.3975
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the pillow",
+    "box": [
+     0.677,
+     0,
+     1.0,
+     0.786
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the greyhound's collar and tag",
+    "box": [
+     0.544,
+     0.513,
+     0.731,
+     0.697
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3.jpg": {
+  "item": "greyhound_extra",
+  "width": 960,
+  "height": 720,
+  "hires": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "The Greyhound resting on the dog bed",
+    "box": [
+     0.011,
+     0.14,
+     0.685,
+     0.778
+    ],
+    "phrase": "Greyhounds are sprinters",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The greyhound's head and face",
+    "box": [
+     0.412,
+     0.415,
+     0.612,
+     0.778
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The wooden chair next to the dog bed",
+    "box": [
+     0.626,
+     0,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "front paw",
+    "box": [
+     0.5825,
+     0.516,
+     0.7025,
+     0.68
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog tail",
+    "box": [
+     0.014,
+     0.319,
+     0.203,
+     0.511
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.014,
+     0.141,
+     0.584,
+     0.509
+    ],
+    "phrase": "They shed lightly",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5.jpg": {
+  "item": "greyhound_extra",
+  "width": 1920,
+  "height": 1471,
+  "hires": "library/archive/husky-greyhound/greyhound_extra/greyhound_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the greyhound",
+    "box": [
+     0.148,
+     0.188,
+     0.739,
+     0.893
+    ],
+    "phrase": "Greyhounds are sprinters",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the greyhound's head",
+    "box": [
+     0.613,
+     0.188,
+     0.74,
+     0.381
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's tail",
+    "box": [
+     0.141,
+     0.435,
+     0.261,
+     0.592
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's coat texture on its back and side",
+    "box": [
+     0.361,
+     0.297,
+     0.574,
+     0.584
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's front paws",
+    "box": [
+     0.5195,
+     0.806,
+     0.6395,
+     0.926
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_1.jpg": {
+  "item": "pitbull_extra",
+  "width": 1920,
+  "height": 1275,
+  "hires": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "American Pit Bull Terrier standing",
+    "box": [
+     0.307,
+     0.174,
+     0.544,
+     0.842
+    ],
+    "phrase": "American Pit Bull Terriers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Golden retriever in the background",
+    "box": [
+     0.8315,
+     0.144,
+     0.9515,
+     0.306
+    ],
+    "phrase": "Golden retrievers",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Dog leash held by a person",
+    "box": [
+     0.458,
+     0,
+     0.578,
+     0.2
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Another dog walking in the background",
+    "box": [
+     0.1425,
+     0.187,
+     0.2625,
+     0.313
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "The front paws of the American Pit Bull Terrier",
+    "box": [
+     0.345,
+     0.556,
+     0.513,
+     0.846
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The collar worn by the American Pit Bull Terrier",
+    "box": [
+     0.401,
+     0.267,
+     0.523,
+     0.474
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_3.jpg": {
+  "item": "pitbull_extra",
+  "width": 1920,
+  "height": 2464,
+  "hires": null,
+  "regions": [
+   {
+    "what": "the dog's head",
+    "box": [
+     0.372,
+     0.211,
+     0.786,
+     0.617
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's right eye",
+    "box": [
+     0.4465,
+     0.356,
+     0.5665,
+     0.476
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's left eye",
+    "box": [
+     0.6135,
+     0.382,
+     0.7335,
+     0.502
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's nose",
+    "box": [
+     0.505,
+     0.4695,
+     0.625,
+     0.5895
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "wet rocks",
+    "box": [
+     0.5,
+     0.552,
+     0.87,
+     0.77
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paw",
+    "box": [
+     0.442,
+     0.8265,
+     0.6,
+     0.9465
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.155,
+     0.038,
+     0.681,
+     0.472
+    ],
+    "phrase": "American Pit Bull Terriers",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "wet rocks",
+    "box": [
+     0.138,
+     0.73,
+     0.638,
+     0.891
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4.jpg": {
+  "item": "pitbull_extra",
+  "width": 1920,
+  "height": 1555,
+  "hires": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "the brown American Pit Bull Terrier",
+    "box": [
+     0.075,
+     0.217,
+     0.898,
+     0.936
+    ],
+    "phrase": "American Pit Bull Terriers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "head of the American Pit Bull Terrier",
+    "box": [
+     0.655,
+     0.219,
+     0.898,
+     0.467
+    ],
+    "phrase": "the individual dog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "red collar of the dog",
+    "box": [
+     0.529,
+     0.316,
+     0.699,
+     0.513
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's paws",
+    "box": [
+     0.414,
+     0.629,
+     0.591,
+     0.933
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's tail",
+    "box": [
+     0.1205,
+     0.442,
+     0.2405,
+     0.562
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.182,
+     0.4,
+     0.425,
+     0.576
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5.jpg": {
+  "item": "pitbull_extra",
+  "width": 1920,
+  "height": 1920,
+  "hires": "library/archive/husky-greyhound/pitbull_extra/pitbull_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the dog's head",
+    "box": [
+     0.227,
+     0.226,
+     0.593,
+     0.595
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's eyes",
+    "box": [
+     0.308,
+     0.314,
+     0.498,
+     0.434
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the dog's mouth",
+    "box": [
+     0.321,
+     0.484,
+     0.467,
+     0.604
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the black American Pit Bull Terrier",
+    "box": [
+     0.225,
+     0.218,
+     0.715,
+     0.992
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's front left paw standing on grass",
+    "box": [
+     0.222,
+     0.647,
+     0.342,
+     0.951
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's front right paw standing on grass",
+    "box": [
+     0.545,
+     0.665,
+     0.672,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the short black coat texture on the dog's back",
+    "box": [
+     0.442,
+     0.219,
+     0.604,
+     0.461
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_0.jpg": {
+  "item": "golden_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The Golden Retriever lying on the grass",
+    "box": [
+     0.339,
+     0.246,
+     0.734,
+     0.819
+    ],
+    "phrase": "Golden retrievers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head of the Golden Retriever",
+    "box": [
+     0.423,
+     0.246,
+     0.617,
+     0.484
+    ],
+    "phrase": "goldens",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "front paw",
+    "box": [
+     0.321,
+     0.715,
+     0.441,
+     0.835
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog coat texture on body",
+    "box": [
+     0.608,
+     0.342,
+     0.731,
+     0.597
+    ],
+    "phrase": "golden retriever",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "grass in backyard",
+    "box": [
+     0,
+     0.188,
+     1.0,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_1.jpg": {
+  "item": "golden_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "The Golden Retriever standing on the path",
+    "box": [
+     0.276,
+     0.204,
+     0.729,
+     0.774
+    ],
+    "phrase": "a golden retriever",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Golden Retriever head",
+    "box": [
+     0.277,
+     0.204,
+     0.434,
+     0.363
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Fallen leaves on the forest ground",
+    "box": [
+     0.712,
+     0.201,
+     1.0,
+     0.597
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "Trees in the background woods",
+    "box": [
+     0.5055,
+     0,
+     0.6255,
+     0.169
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 1
+   },
+   {
+    "what": "front paws",
+    "box": [
+     0.3455,
+     0.538,
+     0.4655,
+     0.759
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog tail",
+    "box": [
+     0.6205,
+     0.447,
+     0.7405,
+     0.694
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "fallen leaves on the path",
+    "box": [
+     0.172,
+     0.756,
+     0.451,
+     0.995
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_2.jpg": {
+  "item": "golden_extra",
+  "width": 960,
+  "height": 638,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The golden retriever's head",
+    "box": [
+     0.172,
+     0.027,
+     1.0,
+     1.0
+    ],
+    "phrase": "a golden retriever",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The dog's left eye",
+    "box": [
+     0.42,
+     0.228,
+     0.54,
+     0.348
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The dog's nose",
+    "box": [
+     0.1635,
+     0.407,
+     0.2835,
+     0.527
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The dog's ear",
+    "box": [
+     0.68,
+     0.1,
+     0.843,
+     0.725
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "golden retriever nose and mouth",
+    "box": [
+     0.174,
+     0.396,
+     0.485,
+     0.718
+    ],
+    "phrase": "golden retriever",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "golden retriever neck coat",
+    "box": [
+     0.304,
+     0.57,
+     0.771,
+     1.0
+    ],
+    "phrase": "shed in drifts",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_3.jpg": {
+  "item": "golden_extra",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "Golden Retriever",
+    "box": [
+     0.362,
+     0.018,
+     0.715,
+     1.0
+    ],
+    "phrase": "Golden retrievers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Golden Retriever head",
+    "box": [
+     0.381,
+     0.018,
+     0.656,
+     0.401
+    ],
+    "phrase": "a golden retriever",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "fallen leaves",
+    "box": [
+     0.697,
+     0.746,
+     0.817,
+     0.866
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "coat texture on chest",
+    "box": [
+     0.381,
+     0.378,
+     0.617,
+     0.755
+    ],
+    "phrase": "they shed",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "fallen leaves on grass",
+    "box": [
+     0,
+     0.203,
+     0.12,
+     0.362
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "tail of the dog",
+    "box": [
+     0.396,
+     0.009,
+     0.521,
+     0.137
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_4.jpg": {
+  "item": "golden_extra",
+  "width": 960,
+  "height": 861,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "The Golden Retriever standing",
+    "box": [
+     0.04,
+     0.164,
+     0.956,
+     0.922
+    ],
+    "phrase": "Golden retrievers",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The head of the Golden Retriever",
+    "box": [
+     0.04,
+     0.163,
+     0.258,
+     0.318
+    ],
+    "phrase": "Golden retrievers",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "front paw",
+    "box": [
+     0.2075,
+     0.824,
+     0.3275,
+     0.944
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "tail",
+    "box": [
+     0.831,
+     0.49,
+     0.958,
+     0.61
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.318,
+     0.386,
+     0.836,
+     0.597
+    ],
+    "phrase": "shed",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/golden_extra/golden_extra_5.jpg": {
+  "item": "golden_extra",
+  "width": 1920,
+  "height": 1442,
+  "hires": "library/archive/husky-greyhound/golden_extra/golden_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "Golden Retriever drinking water",
+    "box": [
+     0.23,
+     0.461,
+     0.882,
+     1.0
+    ],
+    "phrase": "a golden retriever",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Person's hand operating the fountain",
+    "box": [
+     0,
+     0,
+     0.595,
+     0.401
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Water flowing from the fountain",
+    "box": [
+     0.501,
+     0.363,
+     0.621,
+     0.502
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Public fountain post",
+    "box": [
+     0.621,
+     0.199,
+     0.765,
+     0.693
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog drinking mouth",
+    "box": [
+     0.446,
+     0.452,
+     0.566,
+     0.572
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "fountain handle and hand",
+    "box": [
+     0.507,
+     0.296,
+     0.627,
+     0.416
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "background walking person",
+    "box": [
+     0.0305,
+     0.214,
+     0.1505,
+     0.382
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_0.jpg": {
+  "item": "chihuahua_extra",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The small tan Chihuahua resting indoors",
+    "box": [
+     0.17,
+     0.047,
+     1.0,
+     0.786
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Chihuahua's face",
+    "box": [
+     0.169,
+     0.051,
+     0.544,
+     0.753
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Chihuahua's ear",
+    "box": [
+     0.388,
+     0.051,
+     0.544,
+     0.367
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The Chihuahua's eye",
+    "box": [
+     0.4085,
+     0.42,
+     0.5285,
+     0.54
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The Chihuahua's nose",
+    "box": [
+     0.405,
+     0.609,
+     0.525,
+     0.753
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "eyes and face",
+    "box": [
+     0.29,
+     0.386,
+     0.574,
+     0.775
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "front paws",
+    "box": [
+     0.488,
+     0.6445,
+     0.608,
+     0.7645
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.608,
+     0.272,
+     0.999,
+     0.65
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1.jpg": {
+  "item": "chihuahua_extra",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "the long-haired chihuahua dog",
+    "box": [
+     0.037,
+     0.138,
+     0.761,
+     0.882
+    ],
+    "phrase": "a Chihuahua",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's head",
+    "box": [
+     0.503,
+     0.138,
+     0.761,
+     0.503
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the person's leg and shoe",
+    "box": [
+     0.747,
+     0,
+     0.918,
+     0.778
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's tail",
+    "box": [
+     0.034,
+     0.433,
+     0.329,
+     0.82
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's long coat texture",
+    "box": [
+     0.444,
+     0.18,
+     0.638,
+     0.532
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the grass texture on the ground",
+    "box": [
+     0,
+     0.759,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2.jpg": {
+  "item": "chihuahua_extra",
+  "width": 1920,
+  "height": 1532,
+  "hires": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The Chihuahua",
+    "box": [
+     0.252,
+     0.02,
+     0.989,
+     1.0
+    ],
+    "phrase": "a Chihuahua",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Chihuahua's face",
+    "box": [
+     0.258,
+     0.036,
+     0.822,
+     0.542
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The Chihuahua's teeth and jaw",
+    "box": [
+     0.362,
+     0.355,
+     0.532,
+     0.532
+    ],
+    "phrase": "in that tiny jaw",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Chihuahua's leopard-print outfit",
+    "box": [
+     0.138,
+     0.55,
+     0.988,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Chihuahua's left eye",
+    "box": [
+     0.4765,
+     0.2895,
+     0.5965,
+     0.4095
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Chihuahua's ear",
+    "box": [
+     0.257,
+     0.027,
+     0.399,
+     0.257
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_3.jpg": {
+  "item": "chihuahua_extra",
+  "width": 1920,
+  "height": 2880,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The small Chihuahua dog",
+    "box": [
+     0,
+     0.129,
+     0.878,
+     0.91
+    ],
+    "phrase": "a Chihuahua",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The dog's head",
+    "box": [
+     0.457,
+     0.129,
+     0.878,
+     0.471
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The dog's jaw and teeth area",
+    "box": [
+     0.717,
+     0.3355,
+     0.878,
+     0.4555
+    ],
+    "phrase": "in that tiny jaw",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paws",
+    "box": [
+     0.335,
+     0.649,
+     0.521,
+     0.911
+    ],
+    "phrase": "small",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "coat texture",
+    "box": [
+     0.381,
+     0.39,
+     0.563,
+     0.53
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "bed surface",
+    "box": [
+     0,
+     0.517,
+     1.0,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4.jpg": {
+  "item": "chihuahua_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "The Chihuahua",
+    "box": [
+     0.015,
+     0.084,
+     0.367,
+     0.673
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The dog's food bowl",
+    "box": [
+     0.119,
+     0.658,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Chihuahua's face",
+    "box": [
+     0.153,
+     0.082,
+     0.367,
+     0.342
+    ],
+    "phrase": "Chihuahuas",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's front paws",
+    "box": [
+     0.1555,
+     0.462,
+     0.2755,
+     0.677
+    ],
+    "phrase": "Chihuahuas",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the wooden cabinet doors",
+    "box": [
+     0.333,
+     0.065,
+     0.597,
+     0.552
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5.jpg": {
+  "item": "chihuahua_extra",
+  "width": 960,
+  "height": 1392,
+  "hires": "library/archive/husky-greyhound/chihuahua_extra/chihuahua_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the Chihuahua's face",
+    "box": [
+     0.207,
+     0.16,
+     0.588,
+     0.457
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the toy in the Chihuahua's mouth",
+    "box": [
+     0.289,
+     0.418,
+     0.749,
+     0.711
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Chihuahua's teeth",
+    "box": [
+     0.356,
+     0.403,
+     0.476,
+     0.523
+    ],
+    "phrase": "Their teeth",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog's paws",
+    "box": [
+     0.225,
+     0.631,
+     0.786,
+     0.893
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "wall background with leaf pattern",
+    "box": [
+     0,
+     0,
+     1.0,
+     0.608
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_0.jpg": {
+  "item": "great_dane_extra",
+  "width": 1920,
+  "height": 1284,
+  "hires": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The harlequin Great Dane being held",
+    "box": [
+     0.513,
+     0.134,
+     0.846,
+     0.96
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The man holding the Great Dane",
+    "box": [
+     0.142,
+     0.146,
+     0.792,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "A person in the crowd looking at the dog",
+    "box": [
+     0.531,
+     0.247,
+     0.651,
+     0.608
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "A man in a suit standing behind the handler",
+    "box": [
+     0.412,
+     0.059,
+     0.574,
+     0.597
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "young woman's face on the left",
+    "box": [
+     0,
+     0.29,
+     0.174,
+     0.65
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_1.jpg": {
+  "item": "great_dane_extra",
+  "width": 1920,
+  "height": 2897,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The man hugging the dog",
+    "box": [
+     0.276,
+     0.238,
+     0.816,
+     0.989
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The harlequin Great Dane standing on its hind legs",
+    "box": [
+     0.479,
+     0.292,
+     1.0,
+     0.936
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The woman standing on the left side holding papers",
+    "box": [
+     0.059,
+     0.232,
+     0.42,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's head and face",
+    "box": [
+     0.48,
+     0.3,
+     0.64,
+     0.425
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "man's hands hugging the dog",
+    "box": [
+     0.551,
+     0.318,
+     0.711,
+     0.438
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's coat texture",
+    "box": [
+     0.68,
+     0.43,
+     0.864,
+     0.653
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's hind paws",
+    "box": [
+     0.8575,
+     0.831,
+     0.9775,
+     0.951
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2.jpg": {
+  "item": "great_dane_extra",
+  "width": 1920,
+  "height": 1037,
+  "hires": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "the blue Great Dane",
+    "box": [
+     0.028,
+     0.229,
+     0.815,
+     0.867
+    ],
+    "phrase": "Great Danes",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's head",
+    "box": [
+     0.416,
+     0.228,
+     0.617,
+     0.5
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the airplane landing gear",
+    "box": [
+     0,
+     0,
+     1.0,
+     0.669
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog coat texture",
+    "box": [
+     0.067,
+     0.468,
+     0.617,
+     0.856
+    ],
+    "phrase": "140 pounds",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "airplane landing gear wheel",
+    "box": [
+     0.5345,
+     0.471,
+     0.6545,
+     0.671
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_3.jpg": {
+  "item": "great_dane_extra",
+  "width": 1920,
+  "height": 1279,
+  "hires": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "The harlequin Great Dane standing on the gravel path",
+    "box": [
+     0.169,
+     0.194,
+     0.796,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The party hat worn by the Great Dane",
+    "box": [
+     0.644,
+     0.1795,
+     0.764,
+     0.2995
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "The Great Dane's head and face",
+    "box": [
+     0.574,
+     0.262,
+     0.796,
+     0.51
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The gravel path",
+    "box": [
+     0,
+     0.046,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "dog legs and gravel path",
+    "box": [
+     0.452,
+     0.602,
+     0.629,
+     0.996
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog coat texture",
+    "box": [
+     0.187,
+     0.287,
+     0.584,
+     0.609
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog paws",
+    "box": [
+     0.203,
+     0.804,
+     0.383,
+     0.924
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5.jpg": {
+  "item": "great_dane_extra",
+  "width": 960,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/great_dane_extra/great_dane_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the Great Dane's head",
+    "box": [
+     0.214,
+     0,
+     0.936,
+     0.423
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the Great Dane's eye",
+    "box": [
+     0.5315,
+     0.052,
+     0.6515,
+     0.172
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Great Dane's nose and snout",
+    "box": [
+     0.215,
+     0.121,
+     0.532,
+     0.394
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the Great Dane's collar",
+    "box": [
+     0.426,
+     0.516,
+     0.878,
+     0.649
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the Great Dane's leash",
+    "box": [
+     0,
+     0.57,
+     0.452,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the dog's coat texture on chest",
+    "box": [
+     0.493,
+     0.801,
+     0.663,
+     1.0
+    ],
+    "phrase": "giant dog",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_0.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 1519,
+  "hires": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_0_x2.jpg",
+  "regions": [
+   {
+    "what": "The adult Sphynx cat",
+    "box": [
+     0.014,
+     0.043,
+     0.959,
+     0.638
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "One of the hairless kittens",
+    "box": [
+     0.303,
+     0.454,
+     0.685,
+     0.996
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Another hairless kitten nursing",
+    "box": [
+     0.431,
+     0.121,
+     0.621,
+     0.582
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Sphynx cat face",
+    "box": [
+     0.755,
+     0.042,
+     0.96,
+     0.334
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "white blanket texture",
+    "box": [
+     0.545,
+     0.712,
+     0.999,
+     0.999
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "kitten paws and leg",
+    "box": [
+     0.271,
+     0.365,
+     0.421,
+     0.485
+    ],
+    "phrase": "Sphynx",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 1304,
+  "hires": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_1_x2.jpg",
+  "regions": [
+   {
+    "what": "Sphynx cat",
+    "box": [
+     0.036,
+     0.018,
+     1.0,
+     0.979
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Cat face",
+    "box": [
+     0.036,
+     0.36,
+     0.638,
+     0.979
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Cat eyes",
+    "box": [
+     0.303,
+     0.632,
+     0.618,
+     0.786
+    ],
+    "phrase": "If your eyes",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Sphynx cat front paws",
+    "box": [
+     0.18,
+     0.066,
+     0.48,
+     0.271
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Sphynx cat tail detail",
+    "box": [
+     0.835,
+     0.14,
+     0.955,
+     0.273
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "Sphynx cat hairless skin texture",
+    "box": [
+     0.396,
+     0.203,
+     0.934,
+     0.618
+    ],
+    "phrase": "skin glands",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 1336,
+  "hires": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_2_x2.jpg",
+  "regions": [
+   {
+    "what": "the cat's head with wrinkled skin and large ears",
+    "box": [
+     0.322,
+     0.055,
+     0.794,
+     0.712
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the cat's eye",
+    "box": [
+     0.5415,
+     0.413,
+     0.6615,
+     0.533
+    ],
+    "phrase": "your eyes",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the cat's large ear",
+    "box": [
+     0.674,
+     0.057,
+     0.794,
+     0.312
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Wrinkled skin texture on head",
+    "box": [
+     0.452,
+     0.185,
+     0.731,
+     0.45
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Wrinkled front leg skin",
+    "box": [
+     0.0705,
+     0.579,
+     0.1905,
+     0.876
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 1342,
+  "hires": "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_3_x2.jpg",
+  "regions": [
+   {
+    "what": "Sphynx kitten",
+    "box": [
+     0.059,
+     0.018,
+     0.927,
+     0.946
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "kitten face",
+    "box": [
+     0.555,
+     0.02,
+     0.927,
+     0.52
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "wrinkled skin on back",
+    "box": [
+     0.175,
+     0.146,
+     0.563,
+     0.584
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "kitten eyes",
+    "box": [
+     0.614,
+     0.3005,
+     0.794,
+     0.4205
+    ],
+    "phrase": "your eyes",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the tail of the kitten",
+    "box": [
+     0.057,
+     0.471,
+     0.237,
+     0.758
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paw area standing on fluffy blanket",
+    "box": [
+     0.497,
+     0.588,
+     0.701,
+     0.966
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_4.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 2226,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The Sphynx cat's face showing its wrinkled skin and features",
+    "box": [
+     0.057,
+     0.064,
+     0.961,
+     0.999
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The cat's large left ear",
+    "box": [
+     0.059,
+     0.057,
+     0.329,
+     0.513
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The cat's large right ear",
+    "box": [
+     0.658,
+     0.138,
+     0.959,
+     0.503
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The cat's wrinkled forehead skin",
+    "box": [
+     0.286,
+     0.256,
+     0.664,
+     0.455
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "cat eyes",
+    "box": [
+     0.237,
+     0.4835,
+     0.706,
+     0.6035
+    ],
+    "phrase": "If your eyes hold up",
+    "motion": "none",
+    "interest": 5
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/sphynx_cat/sphynx_cat_5.jpg": {
+  "item": "sphynx_cat",
+  "width": 1920,
+  "height": 2829,
+  "hires": null,
+  "regions": [
+   {
+    "what": "The cat's face showing skin wrinkles",
+    "box": [
+     0.122,
+     0.066,
+     0.909,
+     0.574
+    ],
+    "phrase": "A Sphynx",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The cat's eyes",
+    "box": [
+     0.273,
+     0.3035,
+     0.401,
+     0.4235
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The cat's nose",
+    "box": [
+     0.403,
+     0.4245,
+     0.523,
+     0.5445
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The cat's skin folds on the chest",
+    "box": [
+     0.303,
+     0.785,
+     0.689,
+     1.0
+    ],
+    "phrase": "the skin oil",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Cat skin texture and wrinkles on head",
+    "box": [
+     0.298,
+     0.178,
+     0.727,
+     0.381
+    ],
+    "phrase": "skin",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Cat left ear",
+    "box": [
+     0.12,
+     0.066,
+     0.374,
+     0.29
+    ],
+    "phrase": "cat",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "Cat chest skin folds",
+    "box": [
+     0.321,
+     0.566,
+     0.608,
+     0.999
+    ],
+    "phrase": "skin",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_0.jpg": {
+  "item": "siberian_cat",
+  "width": 1280,
+  "height": 1707,
+  "hires": "library/archive/husky-greyhound/siberian_cat/siberian_cat_0_x2.jpg",
+  "regions": [
+   {
+    "what": "Siberian cat",
+    "box": [
+     0.229,
+     0.068,
+     0.783,
+     0.834
+    ],
+    "phrase": "Siberians are the strange counterexample",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Cat's face",
+    "box": [
+     0.5,
+     0.073,
+     0.761,
+     0.256
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Cat's fluffy tail",
+    "box": [
+     0.229,
+     0.506,
+     0.553,
+     0.833
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "Wooden fence",
+    "box": [
+     0,
+     0.4985,
+     1.0,
+     0.6185
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "cat coat texture",
+    "box": [
+     0.269,
+     0.201,
+     0.553,
+     0.558
+    ],
+    "phrase": "Fur",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_1.jpg": {
+  "item": "siberian_cat",
+  "width": 960,
+  "height": 1259,
+  "hires": "library/archive/husky-greyhound/siberian_cat/siberian_cat_1_x2.jpg",
+  "regions": [
+   {
+    "what": "the cat's face and eyes",
+    "box": [
+     0.47,
+     0.056,
+     0.804,
+     0.273
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the long-haired Siberian cat sitting on the rail",
+    "box": [
+     0.161,
+     0.056,
+     0.824,
+     0.989
+    ],
+    "phrase": "that specific cat",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the cat's furry coat",
+    "box": [
+     0.203,
+     0.203,
+     0.77,
+     0.67
+    ],
+    "phrase": "Fur only spreads",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the long furry tail",
+    "box": [
+     0.159,
+     0.586,
+     0.574,
+     0.992
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "wooden rail",
+    "box": [
+     0,
+     0.5965,
+     0.999,
+     0.7165
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_2.jpg": {
+  "item": "siberian_cat",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/siberian_cat/siberian_cat_2_x2.jpg",
+  "regions": [
+   {
+    "what": "The cat's face",
+    "box": [
+     0.142,
+     0.031,
+     0.65,
+     0.69
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The cat's left eye",
+    "box": [
+     0.392,
+     0.4155,
+     0.512,
+     0.5355
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The cat's right eye",
+    "box": [
+     0.2505,
+     0.4,
+     0.3705,
+     0.52
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The cat's fur",
+    "box": [
+     0.161,
+     0.034,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "cat nose and muzzle",
+    "box": [
+     0.3205,
+     0.544,
+     0.4405,
+     0.664
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "cat left ear",
+    "box": [
+     0.178,
+     0.027,
+     0.36,
+     0.439
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "cat coat texture on body",
+    "box": [
+     0.617,
+     0.336,
+     0.89,
+     0.693
+    ],
+    "phrase": "Fur",
+    "motion": "none",
+    "interest": 5
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_3.jpg": {
+  "item": "siberian_cat",
+  "width": 1920,
+  "height": 1023,
+  "hires": "library/archive/husky-greyhound/siberian_cat/siberian_cat_3_x2.jpg",
+  "regions": [
+   {
+    "what": "the sleeping cat",
+    "box": [
+     0.048,
+     0,
+     0.936,
+     0.939
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "cat face",
+    "box": [
+     0.549,
+     0.389,
+     0.856,
+     0.977
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "patterned cushion",
+    "box": [
+     0.263,
+     0.635,
+     0.999,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "cat paws",
+    "box": [
+     0.114,
+     0.447,
+     0.487,
+     0.824
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "front white paws",
+    "box": [
+     0.321,
+     0.492,
+     0.497,
+     0.759
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "long fur coat texture",
+    "box": [
+     0.085,
+     0,
+     0.773,
+     0.458
+    ],
+    "phrase": "Fur",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_4.jpg": {
+  "item": "siberian_cat",
+  "width": 1920,
+  "height": 2560,
+  "hires": null,
+  "regions": [
+   {
+    "what": "the cat",
+    "box": [
+     0.35,
+     0.272,
+     0.715,
+     0.785
+    ],
+    "phrase": "that specific cat",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "eyes of the cat",
+    "box": [
+     0.508,
+     0.3455,
+     0.649,
+     0.4655
+    ],
+    "phrase": "your eyes hold up",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "face and eyes of the tabby cat",
+    "box": [
+     0.431,
+     0.273,
+     0.706,
+     0.461
+    ],
+    "phrase": "Siberians",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "tabby cat tail",
+    "box": [
+     0.35,
+     0.621,
+     0.674,
+     0.786
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paws of the cat",
+    "box": [
+     0.483,
+     0.564,
+     0.63,
+     0.714
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/siberian_cat/siberian_cat_5.jpg": {
+  "item": "siberian_cat",
+  "width": 1920,
+  "height": 2880,
+  "hires": null,
+  "regions": [
+   {
+    "what": "the fluffy long-haired kitten",
+    "box": [
+     0.1,
+     0.034,
+     0.994,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the kitten's head",
+    "box": [
+     0.381,
+     0.034,
+     0.994,
+     0.477
+    ],
+    "phrase": "that specific cat",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the shoe",
+    "box": [
+     0,
+     0.756,
+     0.831,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "fluffy coat texture",
+    "box": [
+     0.245,
+     0.468,
+     0.903,
+     0.876
+    ],
+    "phrase": "Fur",
+    "motion": "none",
+    "interest": 4
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_0.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "the border collie",
+    "box": [
+     0.191,
+     0.103,
+     0.737,
+     0.922
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog head and face",
+    "box": [
+     0.51,
+     0.132,
+     0.737,
+     0.552
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog tongue",
+    "box": [
+     0.5665,
+     0.404,
+     0.6865,
+     0.552
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "border collie front paws",
+    "box": [
+     0.365,
+     0.568,
+     0.642,
+     0.922
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "border collie coat texture",
+    "box": [
+     0.192,
+     0.103,
+     0.521,
+     0.624
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "sandy beach texture",
+    "box": [
+     0.822,
+     0.783,
+     0.981,
+     0.903
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "The Border Collie running",
+    "box": [
+     0.217,
+     0.344,
+     0.76,
+     0.731
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the border collie's head and face",
+    "box": [
+     0.599,
+     0.372,
+     0.758,
+     0.584
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the front right paw of the collie",
+    "box": [
+     0.606,
+     0.542,
+     0.756,
+     0.73
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the fluffy tail of the dog",
+    "box": [
+     0.218,
+     0.433,
+     0.372,
+     0.683
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the metal fence bars in the background",
+    "box": [
+     0,
+     0,
+     1.0,
+     0.242
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   }
+  ]
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1282,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.23,
+     0.2973,
+     0.83,
+     0.8027
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.34,
+     0.3899,
+     0.72,
+     0.7101
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.05,
+     0.325,
+     0.65,
+     0.775
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.16,
+     0.4075,
+     0.54,
+     0.6925
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1280,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.15,
+     0.2469,
+     0.75,
+     0.7531
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.26,
+     0.3397,
+     0.64,
+     0.6603
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5.jpg": {
+  "item": "border_collie_extra",
+  "width": 1920,
+  "height": 1535,
+  "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.22,
+     0.2389,
+     0.82,
+     0.6611
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.33,
+     0.3163,
+     0.71,
+     0.5837
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0.jpg": {
+  "item": "bulldog_extra",
+  "width": 1920,
+  "height": 1621,
+  "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.14,
+     0.2901,
+     0.74,
+     0.6899
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.25,
+     0.3634,
+     0.63,
+     0.6166
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1.jpg": {
+  "item": "bulldog_extra",
+  "width": 1280,
+  "height": 931,
+  "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.15,
+     0.288,
+     0.75,
+     0.752
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.26,
+     0.3731,
+     0.64,
+     0.6669
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2.jpg": {
+  "item": "bulldog_extra",
+  "width": 1280,
+  "height": 1699,
+  "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.14,
+     0.3229,
+     0.74,
+     0.5771
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.25,
+     0.3695,
+     0.63,
+     0.5305
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3.jpg": {
+  "item": "bulldog_extra",
+  "width": 1920,
+  "height": 1440,
+  "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.19,
+     0.195,
+     0.79,
+     0.645
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.3,
+     0.2775,
+     0.68,
+     0.5625
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_4.jpg": {
+  "item": "bulldog_extra",
+  "width": 1920,
+  "height": 2560,
+  "hires": null,
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.2,
+     0.3734,
+     0.8,
+     0.6266
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.31,
+     0.4198,
+     0.69,
+     0.5802
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
+ },
+ "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5.jpg": {
+  "item": "bulldog_extra",
+  "width": 1280,
+  "height": 854,
+  "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5_x2.jpg",
+  "regions": [
+   {
+    "what": "the subject (simple crop)",
+    "box": [
+     0.13,
+     0.4941,
+     0.73,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   },
+   {
+    "what": "closer on the subject (simple crop)",
+    "box": [
+     0.24,
+     0.6498,
+     0.62,
+     0.9702
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2,
+    "simple": true
+   }
+  ],
+  "simple": true
  }
 }
