@@ -139,40 +139,6 @@
    }
   },
   {
-   "id": "sphynx_cat",
-   "kind": "extra",
-   "cue": "Sphynx cat photos",
-   "breed": "sphynx",
-   "show": "a real photograph of a Sphynx cat (hairless cat with wrinkled skin and large ears), healthy and calm",
-   "queries": {
-    "commons": [
-     "incategory:Sphynx_cat",
-     "sphynx cat"
-    ],
-    "serper": [
-     "sphynx cat photo",
-     "hairless sphynx cat portrait"
-    ]
-   }
-  },
-  {
-   "id": "siberian_cat",
-   "kind": "extra",
-   "cue": "Siberian cat photos",
-   "breed": "siberian",
-   "show": "a real photograph of a Siberian cat (large long-haired forest cat with a thick coat); not a Siberian Husky dog",
-   "queries": {
-    "commons": [
-     "incategory:Siberian_cat",
-     "siberian cat"
-    ],
-    "serper": [
-     "siberian forest cat photo",
-     "siberian cat portrait"
-    ]
-   }
-  },
-  {
    "id": "border_collie_extra",
    "kind": "extra",
    "cue": "more Border Collie photos",

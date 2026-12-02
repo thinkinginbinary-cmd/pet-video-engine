@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, numberStyle, titleStyle } from "../../theme";
+import { fitTitle } from "../shared/motion";
 import type { SizeCompareProps } from "./schema";
 
 /** Generic large dog, side view, facing right. Box 210 x 160; floor at y=160, shoulder (withers) at y=40. */
@@ -31,6 +32,16 @@ export const SizeCompare: React.FC<SizeCompareProps> = (props) =>
   props.scaleBy === "weight" ? <WeightCompare {...props} /> : <HeightCompare {...props} />;
 
 /** Silhouettes sized by the cube root of their weight, on a paper sheet. */
+/** The card title, fitted to the width (shrinks, then wraps) so it never runs into what sits under it. */
+const Title: React.FC<{ text: string; color?: string; max: number; w: number }> = ({ text, color, max, w }) => {
+  const T = fitTitle(text, w - 240, max, Math.min(84, max));
+  return (
+    <div style={{ position: "absolute", left: 120, top: 70, ...titleStyle(T.size, color), whiteSpace: "nowrap" }}>
+      {T.lines.map((ln, i) => <div key={i}>{ln}</div>)}
+    </div>
+  );
+};
+
 const WeightCompare: React.FC<SizeCompareProps> = ({ figures, title, source }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -49,8 +60,8 @@ const WeightCompare: React.FC<SizeCompareProps> = ({ figures, title, source }) =
   return (
     <AbsoluteFill style={{ backgroundColor: doc.paper }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 70% at 50% 48%, rgba(255,255,255,0) 55%, rgba(120,92,60,0.25) 100%)" }} />
-      {title ? <div style={{ position: "absolute", left: 120, top: 70, ...titleStyle(96, doc.paperInk) }}>{title}</div> : null}
-      {source ? <div style={{ position: "absolute", left: 124, top: 196, ...labelStyle(30, doc.paperMuted) }}>Source: {source}</div> : null}
+      {title ? <Title text={title} color={doc.paperInk} max={96} w={width} /> : null}
+      {source ? <div style={{ position: "absolute", left: 124, top: Math.max(196, 70 + (title ? fitTitle(title, width - 240, 96).height : 0) + 30), ...labelStyle(30, doc.paperMuted) }}>Source: {source}</div> : null}
       <div style={{ position: "absolute", left: 100, right: 100, top: floorY, height: 4, backgroundColor: doc.paperInk, opacity: 0.6 }} />
       {figures.map((f, i) => {
         const sz = sizes[i];
@@ -111,7 +122,7 @@ const HeightCompare: React.FC<SizeCompareProps> = ({ figures: figs, title }) => 
           backgroundPosition: `0 ${floorY % (pxPerCm * 25)}px`,
         }}
       />
-      {title ? <div style={{ position: "absolute", left: 120, top: 70, ...titleStyle(90) }}>{title}</div> : null}
+      {title ? <Title text={title} max={90} w={width} /> : null}
       <div style={{ position: "absolute", left: 80, right: 80, top: floorY, height: 6, backgroundColor: doc.panelLine }} />
       {figures.map((f, i) => {
         const sz = sizes[i];

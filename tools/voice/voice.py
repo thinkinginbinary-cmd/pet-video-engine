@@ -11,6 +11,13 @@ lines.json (each line's text, cues, start and end in the joined file). Word timi
 
 A "line" is a paragraph, or the part of it between two [PAUSE] marks. Keys come from .env and are never
 printed or logged.
+
+  tools/.venv/Scripts/python -I tools/voice/voice.py --project <p> --reuse-only
+
+--reuse-only rebuilds the voiceover after lines or whole sentences were deleted from the script, without new
+voice: every line comes from the cache, and a line that lost sentences is cut out of its old take at the old
+word timings (voiceover.words.json), each cut in the middle of the pause between sentences. Nothing is sent to
+Deepgram; if any line would need new voice (new or reworded text), it stops and changes nothing.
 """
 from __future__ import annotations
 
@@ -201,8 +208,67 @@ def loudnorm(src: Path, dst: Path, L: dict, sr: int):
     return json.loads(m.group(0)) if m else {}
 
 
-def build(lines: list[dict], vc: dict, overrides: dict, out_dir: Path, name: str, log=print) -> dict:
-    key = env_key(KEY_NAMES[vc["provider"]])
+SENT = re.compile(r"(?<=[.?!])\s+")
+
+
+def cut_take(text: str, params: dict, vc: dict, old: dict, sr: int) -> tuple[np.ndarray, str] | None:
+    """A line whose text is an old line with whole sentences deleted: its old take with those sentences cut out.
+
+    old = {"lines": old lines.json lines, "words": old words.json lines}. Cuts fall in the middle of the pause
+    between the last kept word and the first removed one (and back), so the kept speech is untouched."""
+    want = SENT.split(text.strip())
+    for ol, ow in zip(old["lines"], old["words"]):
+        sents = SENT.split(ol["text"].strip())
+        if len(sents) <= len(want):
+            continue
+        keep, j = [], 0
+        for i, snt in enumerate(sents):
+            if j < len(want) and snt == want[j]:
+                keep.append(i)
+                j += 1
+        if j != len(want):
+            continue
+        wav = cache_path(vc, params, ol["text"])
+        if not wav.exists():
+            continue
+        a, wsr = read_wav(wav)
+        a = trim(a, sr, vc["trimSilenceDb"])  # the same samples the old voiceover used for this line
+        words = ow["words"]
+        bounds, w0 = [], 0  # (first word, last word) per sentence
+        for snt in sents:
+            n = len(snt.split())
+            bounds.append((w0, w0 + n - 1))
+            w0 += n
+        if w0 != len(words):
+            continue
+        rel = lambda t: int(round((t - ol["start"]) * sr))
+        cut = lambda end_w, start_w: (rel(words[end_w]["end"]) + rel(words[start_w]["start"])) // 2  # mid-pause
+        pieces = []
+        for run_start, run in _runs(keep):
+            first, last = bounds[run_start][0], bounds[run][1]
+            s0 = 0 if first == 0 else cut(first - 1, first)
+            s1 = len(a) if last == len(words) - 1 else cut(last, last + 1)
+            pieces.append(a[max(0, s0):min(len(a), s1)])
+        out = trim(np.concatenate(pieces), sr, vc["trimSilenceDb"])
+        dropped = [sents[i] for i in range(len(sents)) if i not in keep]
+        return out, f"cut from old line {ol['index'] + 1}, removed: {' '.join(dropped)[:120]}"
+    return None
+
+
+def _runs(idx: list[int]):
+    """Consecutive runs in a sorted index list, as (first, last)."""
+    out = []
+    for i in idx:
+        if out and out[-1][1] == i - 1:
+            out[-1] = (out[-1][0], i)
+        else:
+            out.append((i, i))
+    return out
+
+
+def build(lines: list[dict], vc: dict, overrides: dict, out_dir: Path, name: str, log=print, old: dict | None = None) -> dict:
+    """old: reuse only (see --reuse-only); no request is ever sent."""
+    key = None if old is not None else env_key(KEY_NAMES[vc["provider"]])
     params = _params(vc, overrides)
     sr = vc["audio"]["sample_rate"]
     gaps = {"start": 0.3, "pause": vc["pauseSeconds"], "paragraph": vc["paragraphGapSeconds"], "chapter": vc["chapterGapSeconds"]}
@@ -210,21 +276,33 @@ def build(lines: list[dict], vc: dict, overrides: dict, out_dir: Path, name: str
     t = 0.0
     made = reused = 0
     timeline = []
+    if old is not None:
+        missing = [ln["text"][:80] for ln in lines
+                   if not cache_path(vc, params, ln["text"]).exists() and cut_take(ln["text"], params, vc, old, sr) is None]
+        if missing:
+            raise SystemExit("--reuse-only: these lines would need new voice, nothing was changed:\n  " + "\n  ".join(missing))
     for i, ln in enumerate(lines):
-        wav, new = synth(vc, params, ln["text"], key)
+        how = None
+        if old is not None and not cache_path(vc, params, ln["text"]).exists():
+            a, how = cut_take(ln["text"], params, vc, old, sr)
+            wav, new = cache_path(vc, params, "(cut)"), False
+            log(f"  line {i + 1}/{len(lines)} {how}")
+        else:
+            wav, new = synth(vc, params, ln["text"], key)
+            a, wsr = read_wav(wav)
+            if wsr != sr:
+                raise SystemExit(f"Deepgram returned {wsr} Hz, expected {sr}")
+            a = trim(a, sr, vc["trimSilenceDb"])
         made += new
         reused += not new
-        a, wsr = read_wav(wav)
-        if wsr != sr:
-            raise SystemExit(f"Deepgram returned {wsr} Hz, expected {sr}")
-        a = trim(a, sr, vc["trimSilenceDb"])
         g = gaps[ln["gapBefore"]]
         parts.append(np.zeros(int(round(g * sr)), dtype=np.float32))
         t += g
         start = t
         parts.append(a)
         t += len(a) / sr
-        timeline.append({**ln, "index": i, "start": round(start, 3), "end": round(t, 3), "cacheFile": wav.name})
+        timeline.append({**ln, "index": i, "start": round(start, 3), "end": round(t, 3), "cacheFile": wav.name if not how else None,
+                         **({"cutFromOldTake": how} if how else {})})
         if new:
             log(f"  line {i + 1}/{len(lines)} generated ({len(a) / sr:.1f} s): {ln['text'][:60]}")
     parts.append(np.zeros(int(0.5 * sr), dtype=np.float32))
@@ -248,6 +326,7 @@ def build(lines: list[dict], vc: dict, overrides: dict, out_dir: Path, name: str
 
 
 def fmt(sec: float) -> str:
+    sec = round(sec, 1)  # 299.97 s is 5:00.0, not 4:60.0
     return f"{int(sec // 60)}:{sec % 60:04.1f}"
 
 
@@ -256,6 +335,7 @@ def main() -> int:
     ap.add_argument("--project", required=True)
     ap.add_argument("--sample", help="chapter:paragraphs, e.g. 0:1 = the first paragraph of the first chapter")
     ap.add_argument("--expressivity", help="sample only: comma-separated values to compare")
+    ap.add_argument("--reuse-only", action="store_true", help="no new voice: cached lines, and old takes with deleted sentences cut out")
     a = ap.parse_args()
     pdir, pc = project_cfg(a.project)
     vc = voice_cfg(pc["pack"])
@@ -281,7 +361,17 @@ def main() -> int:
     if vc.get("params", {}).get("expressivity", 0) is None:
         raise SystemExit("Pick the expressivity first (voice.json params.expressivity is null).")
     print(f"Voiceover: {len(lines)} lines in {len(doc['chapters'])} chapters, voice {vc['model']}")
-    m = build(lines, vc, {}, out, "voiceover")
+    old = None
+    if a.reuse_only:
+        lj, wj = out / "voiceover.lines.json", out / "voiceover.words.json"
+        if not (lj.exists() and wj.exists()):
+            raise SystemExit("--reuse-only needs the old voiceover.lines.json and voiceover.words.json")
+        ol = json.loads(lj.read_text(encoding="utf-8"))["lines"]
+        ow = json.loads(wj.read_text(encoding="utf-8"))["lines"]
+        if [x["text"] for x in ol] != [x["text"] for x in ow]:
+            raise SystemExit("--reuse-only: the old word timings don't belong to the old voiceover")
+        old = {"lines": ol, "words": ow}
+    m = build(lines, vc, {}, out, "voiceover", old=old)
     print(f"done: {fmt(m['durationSeconds'])} ({m['linesGenerated']} lines generated, {m['linesFromCache']} from cache), "
           f"loudness {m['loudness']['integratedLufs']} LUFS")
     for c in m["chapters"]:

@@ -15,7 +15,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remo
 import { z } from "zod";
 import { doc, labelStyle, numberStyle, titleStyle } from "../../theme";
 import { Sheet } from "../shared/finish";
-import { drift, EASE, LineReveal, NumberLock, prog, Rule, splitLines, WipeIn } from "../shared/motion";
+import { drift, EASE, fitTitle, LineReveal, NumberLock, prog, Rule, splitLines, WipeIn } from "../shared/motion";
 
 export const timelineSchema = z.object({
   title: z.string().min(1),
@@ -43,16 +43,17 @@ export const Timeline: React.FC<TimelineProps> = ({ title, steps, source, markLa
   const lineEnd = stepFrames(steps.length)[steps.length - 1];
   const penX = interpolate(frame, [LINE_AT, lineEnd], [x0, x1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const [sx, sy] = drift(title, frame, fps, 0.5);
+  const T = fitTitle(title, width - 2 * 128 - 220, 110); // long titles fit; the source line sits under them
   const follow = -0.04 * (penX - (x0 + x1) / 2);
   const last = markLast !== false;
   return (
     <Sheet drift={[sx + follow, sy]} inset={128} tilt={-0.4}>
       <AbsoluteFill>
         <div style={{ position: "absolute", left: 110, top: 80 }}>
-          <LineReveal lines={splitLines(title, 28)} at={2} style={titleStyle(110, doc.paperInk)} />
+          <LineReveal lines={T.lines} at={2} style={{ ...titleStyle(T.size, doc.paperInk), whiteSpace: "nowrap" }} />
         </div>
         {source ? (
-          <WipeIn at={8} style={{ position: "absolute", left: 114, top: 230 }}>
+          <WipeIn at={8} style={{ position: "absolute", left: 114, top: Math.max(230, 80 + T.height + 30) }}>
             <div style={labelStyle(30, doc.paperMuted)}>Source: {source}</div>
           </WipeIn>
         ) : null}

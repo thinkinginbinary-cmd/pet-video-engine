@@ -5,7 +5,7 @@
    "id": "small_city",
    "chapters": [
     0,
-    6
+    5
    ],
    "show": "a small American city or town from above or a quiet residential street, Pacific Northwest look if possible",
    "anchors": [
@@ -23,7 +23,7 @@
    "id": "phone_scroll",
    "chapters": [
     0,
-    6
+    5
    ],
    "show": "hands scrolling a smartphone screen (no readable text or logos on the screen)",
    "anchors": [
@@ -168,40 +168,10 @@
    "period": false
   },
   {
-   "id": "bedsheets",
-   "chapters": [
-    4
-   ],
-   "show": "white bed sheets on a bed, close up",
-   "anchors": [
-    "on your sheets"
-   ],
-   "queries": [
-    "white bed sheets",
-    "bed linen close up"
-   ],
-   "period": false
-  },
-  {
-   "id": "closed_room",
-   "chapters": [
-    4
-   ],
-   "show": "a quiet living room with a closed door, nobody in it",
-   "anchors": [
-    "sit in a closed room"
-   ],
-   "queries": [
-    "empty living room",
-    "quiet room interior"
-   ],
-   "period": false
-  },
-  {
    "id": "running_shoes",
    "chapters": [
     0,
-    6
+    5
    ],
    "show": "running shoes on a person jogging",
    "anchors": [
@@ -217,7 +187,7 @@
   {
    "id": "big_yard",
    "chapters": [
-    6
+    5
    ],
    "show": "a big green backyard lawn with a fence",
    "anchors": [

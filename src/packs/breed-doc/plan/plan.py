@@ -14,7 +14,7 @@ Each script cue becomes a visual anchored to the word where the cue sits:
                  number is shown only if a [SOURCE:] in the same chapter backs the same number
   [NEWSPAPER: ...] -> newspaper_clip with the verified wording (projects/<p>/quotes.json)
   [STAT: ...] -> timeline (dates and words), stat_bars (shares), or size_compare by weight (huge gaps)
-  [ARCHIVE: ...] -> archive_photo (2.5D, depth layers), held until the next cue
+  [ARCHIVE: ...] -> archive_photo (the whole flat photo, a clean camera move), held until the next cue
   [BREED: living breed] -> that breed's checked clips, only while the line names it (plan.config mentions)
   [VERSUS: breed A | breed B] (optional 3rd part: a title in the script's words) -> versus_split, archive mode:
                  the two breeds side by side on their own checked footage (phone clips fit a half frame well)
@@ -166,9 +166,6 @@ class Planner:
         im = ims[variant % len(ims)]
         name = Path(im["file"]).name
         image = {"src": self.p.copy(ROOT / im["file"], "archive", name), "width": im["width"], "height": im["height"]}
-        layers = None
-        if im.get("layers"):
-            layers = {k: self.p.copy(ROOT / v, "archive", Path(v).name) for k, v in im["layers"].items()}
         g = im.get("gemini") or {}
         f = focus or [min(0.9, max(0.1, g.get("subject_x", 0.5))), min(0.9, max(0.1, g.get("subject_y", 0.45)))]
         # Alternate moves on repeats: the subject push, then a wider drift across the other side.
@@ -181,9 +178,7 @@ class Planner:
         mono = g.get("image_kind") in ("photograph", "engraving_or_print", "drawing") and self._is_mono(ROOT / im["file"])
         v = {"component": "archive_photo", "image": image, "focus": [round(f[0], 3), round(f[1], 3)],
              "push": push or ([1.0, 1.12] if n % 2 == 0 else [1.1, 1.02]), "framing": framing, "archiveId": item_id, "mono": mono}
-        if layers and framing == "full":
-            v["layers"] = layers
-        return v
+        return v  # never depth layers: the whole flat photo, clean camera move
 
     @staticmethod
     def _is_mono(path: Path) -> bool:

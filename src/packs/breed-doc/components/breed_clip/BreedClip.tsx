@@ -7,8 +7,8 @@
  * breed check for this breed are ever placed here (tools/render/prepare.py).
  * At most 5 seconds of a clip (CLAUDE.md).
  *
- * photo_motion — the same for a photo: a slow push towards the dog's head with
- * handheld drift, so a still feels like footage (first step when a breed has too few clips).
+ * photo_motion — the same for a photo: the whole flat photo with a slow push and pan
+ * toward the dog's head (first step when a breed has too few clips). No depth cut-out.
  *
  * Example payloads:
  *   { component: "breed_clip", shot: {...}, breed: { name: "Rottweiler", accent: "#E8A33D" }, punchAtFrame: 30 }

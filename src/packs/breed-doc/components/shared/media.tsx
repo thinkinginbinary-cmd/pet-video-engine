@@ -6,7 +6,7 @@
  * that passed the breed check for that breed are ever used.
  *
  * No media: a dark graded plate with the breed's name set huge and faint (never a
- * different breed). Photos get 2.5D motion (Photo25D).
+ * different breed). Photos get a clean camera move on the whole flat photo (PhotoMove).
  */
 import { Video } from "@remotion/media";
 import React, { createContext, useContext } from "react";
@@ -144,7 +144,7 @@ export const CoverMedia: React.FC<{
   if (soft) filter = [filter, "blur(18px) brightness(0.55) saturate(0.85)"].filter(Boolean).join(" ");
   if (!media) return <NamePlate name={name} accent={accent} w={w} h={h} />;
   if (media.kind === "photo") {
-    return <Photo25D still={media.still} head={media.head} w={w} h={h} durationInFrames={durationInFrames ?? 4 * fps} filter={filter} />;
+    return <PhotoMove still={media.still} head={media.head} w={w} h={h} durationInFrames={durationInFrames ?? 4 * fps} filter={filter} push={push} />;
   }
   const sw = media.shot.width;
   const sh = media.shot.height;
@@ -185,37 +185,40 @@ export const CoverMedia: React.FC<{
 };
 
 /**
- * 2.5D photo motion: the photo split into two depth layers. Far: the whole photo,
- * softened, moving little. Near: the sharp region around the dog's head (feathered
- * mask), pushing in and travelling more. The difference reads as parallax, so a
- * still photo feels like a camera move.
+ * A photo with a clean camera move: the whole flat photo, sharp, pushing in slowly while it pans toward the
+ * dog's head, eased in and out like a dolly. One image, one layer: no depth cut-outs, no blurred copy behind
+ * (owner, 2 Dec: the old 2.5D cut-out left a smeared halo around the dog). Grade on the photo; grain and
+ * vignette come from the frame-wide finish.
  */
-export const Photo25D: React.FC<{
+export const PhotoMove: React.FC<{
   still: z.infer<typeof stillSchema>;
   head: [number, number];
   w: number;
   h: number;
   durationInFrames: number;
   filter?: string;
-}> = ({ still, head, w, h, durationInFrames, filter }) => {
+  /** Zoom at the start and end of the beat (default 1.02 -> 1.12). */
+  push?: [number, number];
+}> = ({ still, head, w, h, durationInFrames, filter, push }) => {
   const frame = useCurrentFrame();
   const k = interpolate(frame, [0, durationInFrames], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const base = Math.max(w / still.width, h / still.height);
-  const layer = (scale: number, shiftX: number, extra: React.CSSProperties): React.CSSProperties => {
-    const dw = still.width * base * scale;
-    const dh = still.height * base * scale;
-    const left = Math.min(0, Math.max(w - dw, w * 0.5 - head[0] * dw)) + shiftX;
-    const top = Math.min(0, Math.max(h - dh, h * 0.44 - head[1] * dh));
-    return { position: "absolute", left, top, width: dw, height: dh, objectFit: "fill", ...extra };
-  };
-  const g = [GRADE_FILTER, filter].filter(Boolean).join(" ");
-  const mask = `radial-gradient(ellipse 34% 46% at ${head[0] * 100}% ${head[1] * 100 + 6}%, #000 55%, transparent 100%)`;
+  const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+  const m = 0.35 * k + 0.65 * e; // gentle start, no snap at the cut
+  const [z0, z1] = push ?? [1.02, 1.12];
+  const s = Math.max(w / still.width, h / still.height) * (z0 + (z1 - z0) * m);
+  const dw = still.width * s;
+  const dh = still.height * s;
+  // From the photo's centre toward the head (head ends a little above centre), never showing an edge.
+  const pan = 0.25 + 0.75 * m;
+  const fx = 0.5 + (head[0] - 0.5) * pan;
+  const fy = 0.5 + (head[1] - 0.5) * pan;
+  const left = Math.min(0, Math.max(w - dw, w * 0.5 - fx * dw));
+  const top = Math.min(0, Math.max(h - dh, h * 0.46 - fy * dh));
   return (
-    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000", perspective: 1800 }}>
-      <Img src={staticFile(still.src)} style={layer(1.1 + 0.03 * k, 18 - 36 * k, { filter: `${g} blur(3px) brightness(0.9)` })} />
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000" }}>
       <Img
         src={staticFile(still.src)}
-        style={layer(1.12 + 0.1 * k, 34 - 80 * k, { filter: g, WebkitMaskImage: mask, maskImage: mask, transform: `rotateY(${1.5 - 3 * k}deg)` })}
+        style={{ position: "absolute", left, top, width: dw, height: dh, objectFit: "fill", filter: [GRADE_FILTER, filter].filter(Boolean).join(" ") }}
       />
       <GradeLayers />
     </AbsoluteFill>

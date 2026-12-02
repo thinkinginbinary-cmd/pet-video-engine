@@ -14,8 +14,8 @@ timeouts are 120 s.
 1. Bundles the video code once for this run (cache/render-bundle).
 2. Shrinks any image or photo that is more than 2x the size it is shown at (copies in public/media/<p>/slim/;
    the props are not changed, a render copy is: out/<p>/plan/props.render.json).
-3. Pre-renders every archive photo's 2.5D move once to its own clip (public/media/<p>/moves/, kept between runs):
-   the main render then plays the clip instead of computing depth layers, grade, blur and shadows every frame.
+3. Pre-renders every archive photo's camera move once to its own clip (public/media/<p>/moves/, kept between runs):
+   the main render then plays the clip instead of computing grade, blur and shadows every frame.
    Beats that lie wholly inside already-rendered pieces are skipped.
 4. Renders the picture in pieces of --chunk frames (no sound). A piece already on disk with the right frame count
    is kept (seg_<start>_<end>.mp4; the older 1-minute chunk_000.mp4 is taken over as frames 0-1799), so a render
@@ -45,7 +45,7 @@ RENDER = str(ROOT / "tools" / "render" / "render.mjs")
 RETRIES = 3
 PARALLEL = 1  # set from --parallel
 W, H = 1920, 1080
-CLIP_VERSION = "archive-move-v1"
+CLIP_VERSION = "archive-move-v2"  # v2: flat photo, no depth layers or focus pull (2 Dec)
 
 
 def run_all(tasks: list) -> None:
@@ -129,9 +129,6 @@ def slim_images(props: dict, project: str) -> int:
                     v["src"], v["width"], v["height"] = got
                     n += 1
                     log(f"  shrank {Path(got[0]).name}: {w0}x{h0} -> {got[1]}x{got[2]}")
-            if isinstance(v.get("layers"), dict) and isinstance(v.get("image"), dict):
-                # depth layers are the same size as the original image
-                pass
             for x in v.values():
                 walk(x)
         elif isinstance(v, list):
@@ -139,16 +136,7 @@ def slim_images(props: dict, project: str) -> int:
                 walk(x)
 
     for b in props["beats"]:
-        vis = b["visual"]
-        if vis.get("component") == "archive_photo" and vis.get("layers"):
-            im = vis["image"]
-            f = limit(im["width"], im["height"])
-            if f < 1.0:
-                for k, src in list(vis["layers"].items()):
-                    got = shrink(src, im["width"], im["height"])
-                    if got:
-                        vis["layers"][k] = got[0]
-        walk(vis)
+        walk(b["visual"])
     return n
 
 

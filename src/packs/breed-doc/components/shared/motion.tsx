@@ -76,6 +76,19 @@ export const splitLines = (text: string, maxChars: number): string[] => {
   return out;
 };
 
+/**
+ * A card title that always fits its width: one line, shrunk from `max` down to `min` px if needed; past that it
+ * wraps at `min` px. Callers place what sits under the title from its returned bottom, so nothing overlaps it.
+ * Width per character is a safe estimate for Newsreader at titleStyle's tracking (checked on rendered stills).
+ */
+export const fitTitle = (title: string, width: number, max = 124, min = 84) => {
+  const ADV = 0.5;
+  const one = Math.floor(width / (Math.max(1, title.length) * ADV));
+  if (one >= min) return { size: Math.min(max, one), lines: [title], height: Math.min(max, one) * 0.95 };
+  const lines = splitLines(title, Math.floor(width / (min * ADV)));
+  return { size: min, lines, height: lines.length * min * 0.95 };
+};
+
 /** Bigger type travels further, so it takes longer: 10 frames for small type up to 18 for hero type. */
 export const lineFrames = (fontSize: number) => Math.round(Math.min(18, Math.max(10, 8 + fontSize / 25)));
 

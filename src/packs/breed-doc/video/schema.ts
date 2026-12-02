@@ -44,7 +44,7 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   finalBoardSchema.extend({ component: z.literal("final_board") }),
   // Cinematic fallback: bold type over blurred footage of the breed.
   typePlateSchema.extend({ component: z.literal("type_plate") }),
-  // Archive layer (BUILD_GUIDE section 14): 2.5D archive stills, press clippings, dated timelines.
+  // Archive layer (BUILD_GUIDE section 14): archive stills (whole flat photo, clean camera move), press clippings, dated timelines.
   archivePhotoSchema.extend({ component: z.literal("archive_photo") }),
   newspaperClipSchema.extend({ component: z.literal("newspaper_clip") }),
   timelineSchema.extend({ component: z.literal("timeline") }),
@@ -53,7 +53,7 @@ export const docVisualSchema = z.discriminatedUnion("component", [
   quoteCardSchema.extend({ component: z.literal("quote_card") }),
   compareDiagramSchema.extend({ component: z.literal("compare_diagram") }),
   // Reused from talking-dog (BUILD_GUIDE section 13). cartoon_dog and icon_scene are not used in
-  // breed-doc: fallbacks are photo_motion (2.5D photo) or type_plate (type over blurred footage).
+  // breed-doc: fallbacks are photo_motion (flat photo, clean camera move) or type_plate (type over blurred footage).
   // media: darkened slow-motion footage behind the doc-style card (a breed the video is about).
   chapterCardSchema.extend({ component: z.literal("chapter_card"), media: breedMediaSchema.optional() }),
   bigTypeSchema.extend({ component: z.literal("big_type") }),

@@ -4,12 +4,11 @@
  * The planner (src/packs/breed-doc/plan/shots.py) gives each shot a `camera` (the part of the image in view at the
  * start and at the end, as fractions of the image, already 16:9 on screen and never magnified past the image's
  * limit), so one still makes several different shots: the wide, then details (eyes, hands, the flowers, the
- * wheel), each a slow move. Optional:
- *  - rack: a focus pull, the sharp area travelling from one region to another while the rest stays soft;
+ * wheel), each a slow move. The photo is always shown whole and flat: no depth cut-outs, no focus pulls
+ * (a cut-out moving over the photo left a smeared halo around the subject). Optional:
  *  - annotations: a hand-drawn ring (or arrow) drawing onto a region, with a label in the script's own words,
  *    timed to the word that names it;
  *  - living: the fire inside its SAM2 mask flickers, and soft smoke rises from above it.
- * Depth layers (near/far), when present, give parallax: the near layer travels a little further and grows.
  */
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -22,7 +21,6 @@ const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 export type Box = z.infer<typeof box>;
 
 export const cameraSchema = z.object({ from: box, to: box });
-export const rackSchema = z.object({ from: box, to: box });
 export const annotationSchema = z.object({
   kind: z.enum(["circle", "arrow", "tag"]),
   /** The region, as fractions of the image. */
@@ -199,12 +197,10 @@ const Smoke: React.FC<{ from: [number, number]; image: Img_; seed: string }> = (
   );
 };
 
-/** One archive shot in a w x h frame (the still, its layers, its living parts), camera-driven. */
+/** One archive shot in a w x h frame (the whole flat still and its living parts), camera-driven. */
 export const CameraStill: React.FC<{
   image: Img_;
-  layers?: { far: string; near: string };
   camera: { from: Box; to: Box };
-  rack?: { from: Box; to: Box };
   living?: z.infer<typeof livingSchema>;
   mono?: boolean;
   /** Print framing: a paper border and shadow around the image (the camera may show the table around it). */
@@ -213,7 +209,7 @@ export const CameraStill: React.FC<{
   h: number;
   dur: number;
   children?: (place: ReturnType<typeof placeFor>) => React.ReactNode;
-}> = ({ image, layers, camera, rack, living, mono, print, w, h, dur, children }) => {
+}> = ({ image, camera, living, mono, print, w, h, dur, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const k = ease(interpolate(frame, [0, dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
@@ -226,25 +222,7 @@ export const CameraStill: React.FC<{
   const at = (q: ReturnType<typeof placeFor>, extra?: React.CSSProperties): React.CSSProperties => ({
     position: "absolute", left: q.left + jx, top: q.top + jy, width: q.dw, height: q.dh, objectFit: "fill", ...extra,
   });
-  // near layer: travels a bit further along the move and sits slightly closer
-  let pn = p;
-  if (layers) {
-    const vn = lerpBox(camera.from, camera.to, Math.min(1, k * 1.12));
-    const cx = (vn[0] + vn[2]) / 2;
-    const cy = (vn[1] + vn[3]) / 2;
-    const z = 1 + 0.03 * k;
-    pn = placeFor([cx - (vn[2] - vn[0]) / 2 / z, cy - (vn[3] - vn[1]) / 2 / z, cx + (vn[2] - vn[0]) / 2 / z, cy + (vn[3] - vn[1]) / 2 / z], image, w);
-  }
-  const base = layers ? layers.far : image.src;
-  // focus pull: sharp inside a soft-edged ellipse that travels between two regions
-  let rackMask: string | undefined;
-  if (rack) {
-    const rb = lerpBox(rack.from, rack.to, ease(interpolate(frame, [dur * 0.25, dur * 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
-    const r = toScreen(rb, p);
-    const rx = Math.max(160, (r.x1 - r.x0) * 0.75);
-    const ry = Math.max(140, (r.y1 - r.y0) * 0.8);
-    rackMask = `radial-gradient(ellipse ${rx.toFixed(0)}px ${ry.toFixed(0)}px at ${((r.x0 + r.x1) / 2).toFixed(0)}px ${((r.y0 + r.y1) / 2).toFixed(0)}px, #000 55%, transparent 100%)`;
-  }
+  const base = image.src;
   const flick = 1 + 0.16 * smoothNoise(image.src + "fire", 4, t * 6) + 0.08 * smoothNoise(image.src + "fire", 5, t * 13);
   const border = print ? Math.max(image.width, image.height) * 0.028 : 0;
   return (
@@ -262,8 +240,7 @@ export const CameraStill: React.FC<{
           }}
         />
       ) : null}
-      <Img src={staticFile(base)} style={at(p, { filter: [grade, rack ? "blur(7px)" : ""].filter(Boolean).join(" ") })} />
-      {rack ? <Img src={staticFile(base)} style={at(p, { filter: grade, WebkitMaskImage: rackMask, maskImage: rackMask })} /> : null}
+      <Img src={staticFile(base)} style={at(p, { filter: grade })} />
       {living?.fireMask ? (
         <Img
           src={staticFile(base)}
@@ -282,7 +259,6 @@ export const CameraStill: React.FC<{
           <Smoke from={living.smokeFrom} image={image} seed={image.src} />
         </div>
       ) : null}
-      {layers ? <Img src={staticFile(layers.near)} style={at(pn, { filter: grade })} /> : null}
       {children ? children(p) : null}
     </AbsoluteFill>
   );

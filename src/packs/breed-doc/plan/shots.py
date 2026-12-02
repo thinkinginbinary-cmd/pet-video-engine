@@ -237,7 +237,7 @@ class Sequencer:
         return [c for c in (self.broll.get(bid) or {}).get("clips", []) if (self.root / c["file"]).exists() and c["sourceId"] not in self.blocked]
 
     # ------------------------------------------------------------ visuals
-    def archive_visual(self, s: Still, camera: dict, annotations=None, rack=None) -> dict:
+    def archive_visual(self, s: Still, camera: dict, annotations=None, rack=None) -> dict:  # rack: ignored
         reg = s.reg
         living = reg.get("living") or {}
         src = self.root / (reg.get("hires") or s.file)
@@ -248,12 +248,8 @@ class Sequencer:
         image = {"src": self.pl.p.copy(src, "archive", src.name), "width": iw, "height": ih}
         v = {"component": "archive_photo", "image": image, "focus": [round(s.subject[0], 3), round(s.subject[1], 3)],
              "framing": s.framing, "archiveId": s.item, "mono": s.mono, "camera": camera}
-        lay = living.get("layers")
-        if lay and not rack:
-            v["layers"] = {"far": self.pl.p.copy(self.root / lay["far"], "archive", Path(lay["far"]).name),
-                           "near": self.pl.p.copy(self.root / lay["near"], "archive", Path(lay["near"]).name)}
-        elif s.im.get("layers") and s.framing == "full" and not rack:
-            v["layers"] = {k: self.pl.p.copy(self.root / p, "archive", Path(p).name) for k, p in s.im["layers"].items()}
+        # No depth layers and no focus pull (owner, 2 Dec): a cut-out moving over the photo left a smeared halo
+        # around the dog. Every photo is shown whole and flat, with a clean camera move.
         liv = {}
         if living.get("fireMask"):
             liv["fireMask"] = self.fire_mask_rgba(living["fireMask"])
@@ -263,8 +259,6 @@ class Sequencer:
             v["living"] = liv
         if annotations:
             v["annotations"] = annotations
-        if rack:
-            v["rack"] = rack
         return v
 
     def fire_mask_rgba(self, rel: str) -> str:
@@ -600,9 +594,10 @@ class Sequencer:
         if run is not None and len(run["views"]) < 3:
             nv = self.next_view(ci, run["still"], run["views"])
             if nv:
-                v, rack = nv
+                v, _ = nv  # a focus-pull view becomes a plain detail move (no fake depth on a flat photo)
+                rack = None
                 st = run["still"]
-                cam = {"from": self._grow(st, v, 1.06), "to": v} if not rack else {"from": v, "to": Still.shrink(v, 0.96)}
+                cam = {"from": self._grow(st, v, 1.06), "to": v}
                 run["views"].append(cam["to"])
                 self._add_view(ci, st, cam["to"])
                 return self.archive_visual(st, cam, rack=rack), f"{st.item}: {'focus pull' if rack else 'detail'} ({why[:50]})", run, k_broll

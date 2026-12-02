@@ -415,6 +415,7 @@ Most dog channels show only modern pet clips. These videos also show where each 
 
 - **Archive layer:** public-domain paintings, engravings, old kennel-club books, historical photos and maps (Wikimedia Commons, Library of Congress, Internet Archive, museum open-access collections). Shown with the military pack's archival look: paper texture, slow push, credit line. Example: a Cane Corso chapter opens on a Roman mosaic, a Kangal chapter on old Anatolian shepherd photos.
 - **2.5D cinematic photos:** still photos get depth from Depth Anything V2 (use the Small model, Apache license) and move like a camera dolly with parallax, so photos feel like footage. This also solves breeds with few clips.
+  *Replaced 2 Dec 2026 (owner): the depth cut-out left a smeared halo around the dog. Photos are now shown whole and flat with a clean camera move (slow push or pan toward the dog), grade and grain; no depth layers, no focus pulls.*
 - **Modern layer:** the breed clips from the clip finder, graded to one consistent cinematic look per video.
 - **Maps:** a signature animated world map style for every origin story, the same look across the channel.
 

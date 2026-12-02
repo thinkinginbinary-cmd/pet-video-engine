@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { doc, labelStyle, numberStyle, splitUnit, titleStyle } from "../../theme";
 import { Sheet } from "../shared/finish";
 import { CoverMedia } from "../shared/media";
-import { drift, EASE, Highlight, LineReveal, NumberLock, prog, Rule, splitLines, WipeIn } from "../shared/motion";
+import { drift, EASE, fitTitle, Highlight, LineReveal, NumberLock, prog, Rule, WipeIn } from "../shared/motion";
 import type { StatBarsProps } from "./schema";
 
 const GROW = 24; // frames a bar takes to grow
@@ -38,8 +38,31 @@ export const StatBars: React.FC<StatBarsProps & { durationInFrames?: number }> =
   const { width, height, fps } = useVideoConfig();
   const top = max ?? Math.max(...rows.map((r) => r.value)) * 1.12;
   const best = Math.max(...rows.map((r) => r.value));
-  const S = SIZES(rows.length);
-  const rowsTop = rows.length <= 2 ? 330 : 300;
+  const inset = backdrop ? INSET : 64;
+  // The title's own block: the source line, rule and rows sit under it, never on it.
+  const T = fitTitle(title, width - 2 * inset - 200);
+  const titleBottom = 76 + T.height;
+  const sourceTop = Math.max(222, titleBottom + 30);
+  const ruleTop = sourceTop + 60;
+  const rowsTop = ruleTop + (rows.length <= 2 ? 48 : 18);
+  // Rows shrink only if a wrapped title leaves less room than the card has.
+  const base = SIZES(rows.length);
+  const room = height - 2 * inset - 40 - rowsTop;
+  const f = Math.min(1, room / (rows.length * base.rowH));
+  const S0 = f < 1 ? { ...base, rowH: base.rowH * f, barH: base.barH * f, num: base.num * f } : base;
+  // Values fit inside the card: the widest figure plus its unit must end before the card's right edge.
+  // First the figures get smaller (down to 65%), then the bars get shorter. Widths are safe estimates:
+  // Newsreader figures ~0.56 em each, Plex Mono units 0.6 em + 0.14 em tracking, plus the highlighter's pad.
+  const figW = (num: number) =>
+    Math.max(...rows.map((r) => {
+      const [fg, un] = splitUnit(r.display);
+      return fg.length * 0.56 * num + (un ? 18 + un.length * 0.74 * S0.unit : 0) + 24;
+    }));
+  const valueRoom = (track: number) => width - 2 * inset - 100 - track - 56 - 60;
+  let num = S0.num;
+  if (figW(num) > valueRoom(S0.track)) num = Math.max(S0.num * 0.65, S0.num * (valueRoom(S0.track) / figW(S0.num)));
+  const track = Math.min(S0.track, width - 2 * inset - 100 - 56 - 60 - figW(num));
+  const S = { ...S0, num, track };
   const [sx, sy] = drift(title, frame, fps, 0.5);
   const lastLand = 14 + (rows.length - 1) * GAP + GROW;
 
@@ -59,17 +82,17 @@ export const StatBars: React.FC<StatBarsProps & { durationInFrames?: number }> =
   ) : undefined;
 
   return (
-    <Sheet drift={[sx, sy]} inset={backdrop ? INSET : 64} tilt={backdrop ? -0.6 : -0.35} backdrop={behind} slideIn={backdrop ? SLIDE : 0}>
+    <Sheet drift={[sx, sy]} inset={inset} tilt={backdrop ? -0.6 : -0.35} backdrop={behind} slideIn={backdrop ? SLIDE : 0}>
       <AbsoluteFill>
         <div style={{ position: "absolute", left: 100, top: 76 }}>
-          <LineReveal lines={splitLines(title, 22)} at={2} style={titleStyle(124, doc.paperInk)} />
+          <LineReveal lines={T.lines} at={2} style={{ ...titleStyle(T.size, doc.paperInk), whiteSpace: "nowrap" }} />
         </div>
         {source ? (
-          <WipeIn at={8} style={{ position: "absolute", left: 104, top: 222, maxWidth: 1300 }}>
+          <WipeIn at={8} style={{ position: "absolute", left: 104, top: sourceTop, maxWidth: 1300 }}>
             <div style={labelStyle(30, doc.paperMuted)}>Source: {source}</div>
           </WipeIn>
         ) : null}
-        <div style={{ position: "absolute", left: 100, top: 282, right: 100 }}>
+        <div style={{ position: "absolute", left: 100, top: ruleTop, right: 100 }}>
           <Rule at={4} width="100%" height={1} color={doc.paperLine} />
         </div>
         <div style={{ position: "absolute", left: 100, top: rowsTop, display: "flex", flexDirection: "column" }}>

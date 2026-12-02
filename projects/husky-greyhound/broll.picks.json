@@ -71,7 +71,7 @@
    "show": "a small American city or town from above or a quiet residential street, Pacific Northwest look if possible",
    "chapters": [
     0,
-    6
+    5
    ],
    "anchors": [
     "Medford, Oregon",
@@ -206,7 +206,7 @@
    "show": "hands scrolling a smartphone screen (no readable text or logos on the screen)",
    "chapters": [
     0,
-    6
+    5
    ],
    "anchors": [
     "The listing says",
@@ -1125,161 +1125,6 @@
    ],
    "status": "found"
   },
-  "bedsheets": {
-   "clips": [],
-   "judged": {
-    "pixabay_111179": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-111179/",
-     "seen": "White fluffy cumulus clouds against a bright blue sky."
-    },
-    "pixabay_9638": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-9638/",
-     "seen": "A close-up shot of yellow black-eyed Susan flowers growing amongst green grass and foliage."
-    },
-    "pixabay_9639": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-9639/",
-     "seen": "These frames show a close-up of bright yellow flowers blooming amidst lush green grass and foliage."
-    },
-    "pixabay_9636": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-9636/",
-     "seen": "These frames show large pink hollyhock flowers in the foreground with an apartment building and a garden in the background."
-    },
-    "pixabay_9637": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-9637/",
-     "seen": "Close up footage of wild daisies and green grass outdoors."
-    },
-    "pixabay_204803": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-204803/",
-     "seen": "The footage shows a close-up of white peony flower petals instead of bed sheets."
-    },
-    "pixabay_21285": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-21285/",
-     "seen": "These frames show a close-up time-lapse or movement of billowing white cumulus clouds in a dark sky."
-    },
-    "pixabay_9634": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-9634/",
-     "seen": "These frames show a close-up view of orange daylilies blooming in a garden."
-    }
-   },
-   "show": "white bed sheets on a bed, close up",
-   "chapters": [
-    4
-   ],
-   "anchors": [
-    "on your sheets"
-   ],
-   "status": "missing"
-  },
-  "closed_room": {
-   "clips": [],
-   "judged": {
-    "pixabay_37417": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-37417/",
-     "seen": "An empty playground swing sways back and forth outdoors."
-    },
-    "pixabay_20269": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-20269/",
-     "seen": "These frames show a ruined, derelict room filled with debris and overgrown with vegetation."
-    },
-    "pixabay_846": {
-     "ok": false,
-     "why": [
-      "does not show the subject",
-      "text on screen (library classification codes on book shelves)"
-     ],
-     "url": "https://pixabay.com/videos/id-846/",
-     "seen": "A camera pans along a bright modern library hallway filled with bookshelves and large windows."
-    },
-    "pixabay_186535": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-186535/",
-     "seen": "A woman wearing a Santa hat and plaid shirt uses her smartphone in front of a lit Christmas tree."
-    },
-    "pixabay_63749": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-63749/",
-     "seen": "An abandoned, overgrown brick courtyard viewed behind a chain-link fence."
-    },
-    "pixabay_138495": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-138495/",
-     "seen": "The footage shows a long, dimly lit indoor hallway or corridor with tiled floors and glass storefronts."
-    },
-    "pixabay_20267": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-20267/",
-     "seen": "The footage shows an abandoned and ruined interior of a room overgrown with vines and filled with debris."
-    },
-    "pixabay_186537": {
-     "ok": false,
-     "why": [
-      "does not show the subject"
-     ],
-     "url": "https://pixabay.com/videos/id-186537/",
-     "seen": "A woman wearing a Santa hat opens a glowing Christmas present in a living room."
-    }
-   },
-   "show": "a quiet living room with a closed door, nobody in it",
-   "chapters": [
-    4
-   ],
-   "anchors": [
-    "sit in a closed room"
-   ],
-   "status": "missing"
-  },
   "running_shoes": {
    "clips": [
     {
@@ -1402,7 +1247,7 @@
    "show": "running shoes on a person jogging",
    "chapters": [
     0,
-    6
+    5
    ],
    "anchors": [
     "someone who runs",
@@ -1448,7 +1293,7 @@
    },
    "show": "a big green backyard lawn with a fence",
    "chapters": [
-    6
+    5
    ],
    "anchors": [
     "a big yard"

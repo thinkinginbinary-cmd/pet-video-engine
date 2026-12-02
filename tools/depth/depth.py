@@ -1,4 +1,7 @@
-"""2.5D layers for archive stills with Depth Anything V2 Small (Apache-2.0).
+"""NOT USED since 2 Dec 2026 (owner): depth cut-outs left a smeared halo around the dog, so the planner and the
+components show every photo whole and flat. Kept only for reference; RUN-NEXT jobs no longer run it.
+
+2.5D layers for archive stills with Depth Anything V2 Small (Apache-2.0).
 
   tools/.venv/Scripts/python -I tools/depth/depth.py --project extinct-breeds
 
