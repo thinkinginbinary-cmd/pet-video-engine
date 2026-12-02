@@ -34,3 +34,4 @@
   - Stock searches use several names per breed (for example "pitbull", "pit bull dog", "american pit bull terrier"), with the same video found twice kept only once. Pexels is set to go first for Great Dane, Pit Bull, Husky and Bulldog, but this needs a PEXELS_API_KEY in .env, and there isn't one yet. Until then those breeds start on Pixabay. A test found 36 different Great Dane videos and 44 Pit Bull videos on Pixabay alone.
   - Variety: at most 3 shots from any one video are kept, counted toward a breed's target, or used in the video. The 5 husky shots from one video now count as 3, so the search keeps looking for others.
   - Breed order: Great Dane, Pit Bull, Bulldog, Greyhound, Husky, Chihuahua, Golden Retriever. Border Collie has enough (12 counted against a target of 8).
+  - Pexels key added to .env on 2 Dec and tested (a "great dane dog" search returned 15 videos). Pexels now goes first for Great Dane, Pit Bull, Husky and Bulldog.
