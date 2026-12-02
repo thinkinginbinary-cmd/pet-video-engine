@@ -138,13 +138,20 @@ def main() -> int:
     L += ["- No bite-force figures in this video."]
 
     credits = ["Archive images:"]
+    seen = set()  # each source page is credited once, even when it is also used as a clip
     for k, it in picks.items():
         for im in it.get("images", []):
-            if Path(im["file"]).name in used:
+            if Path(im["file"]).name in used and im["source"]["page"] not in seen:
                 s = im["source"]
+                seen.add(s["page"])
                 credits.append(f"- {s['title']} ({s.get('creator') or 'creator not stated'}; {s.get('license') or 'licence not stated'}) {s['page']}")
-    credits += ["", "Clips:"] + [f"- {s.get('creator_name') or s.get('creator_handle')} ({s['platform']}) {s['url']}" for s in (jud.get("clipSources") or {}).values()]
-    credits += ["", "Quotes: " + "; ".join(f"{q['onScreen']['outlet']} {q['url']}" for q in quotes)]
+    credits += ["", "Clips:"]
+    for s in (jud.get("clipSources") or {}).values():
+        if s["url"] not in seen:
+            seen.add(s["url"])
+            credits.append(f"- {s.get('creator_name') or s.get('creator_handle')} ({s['platform']}) {s['url']}")
+    if quotes:
+        credits += ["", "Quotes: " + "; ".join(f"{q['onScreen']['outlet']} {q['url']}" for q in quotes)]
     (odir / "credits.txt").write_text("\n".join(credits) + "\n", encoding="utf-8")
     L += ["", "## Credits for the description", "", "See `credits.txt` next to this report.", ""]
     (odir / "report.md").write_text("\n".join(L), encoding="utf-8")
