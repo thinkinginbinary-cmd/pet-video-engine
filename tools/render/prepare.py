@@ -70,6 +70,7 @@ class Prep:
         self.missing: list[str] = []
         self.notes: list[str] = []
         self.used_shots: set[str] = set()
+        self.used_per_source: dict[str, int] = {}
         self.group_field: str | None = None
         self.media_visuals: dict[str, dict] = {}
         self.current_beat = ""
@@ -180,7 +181,8 @@ class Prep:
         group, prefer, tags = ref["group"], ref.get("prefer", "any"), ref.get("tags") or []
         need = min(beat_frames / FPS, MAX_CLIP_SECONDS)
         pool = [m for m in self.catalog.values() if m.get(self.group_field) == group and m["kind"] == "subject"
-                and not m.get("duplicate_of") and m["shot_id"] not in self.used_shots]
+                and not m.get("duplicate_of") and m["shot_id"] not in self.used_shots
+                and self.used_per_source.get(m.get("source_id", ""), 0) < ref.get("perSource", 10**6)]
 
         def score(m):
             # Tags first, then the breed check, then sharpness (sharp clips win ties, CLAUDE.md hero rule).
@@ -197,6 +199,7 @@ class Prep:
             return None
         m = order[0]
         self.used_shots.add(m["shot_id"])
+        self.used_per_source[m.get("source_id", "")] = self.used_per_source.get(m.get("source_id", ""), 0) + 1
         if m.get("media") == "photo":
             self.meta(m["shot_id"])
             rows = (m.get("track") or {}).get("frames") or [[0.5, 0.35]]

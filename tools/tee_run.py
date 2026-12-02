@@ -19,6 +19,13 @@ import threading
 import time
 
 sys.stdout.reconfigure(errors="replace")  # a character the window can't show becomes "?", never a crash
+if os.name == "nt":
+    # Keep the laptop awake while a step runs (owner, 2026-12-02: a job slept for 5 hours). Windows lets the
+    # computer sleep again by itself when this process ends; steps follow each other within a second, so the job
+    # stays awake from start to end. The screen may still turn off; closing the lid still sleeps.
+    import ctypes
+    ES_CONTINUOUS, ES_SYSTEM_REQUIRED, ES_AWAYMODE_REQUIRED = 0x80000000, 0x00000001, 0x00000040
+    ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 args = sys.argv[1:]
 search = args and args[0] == "--search"
 if search:

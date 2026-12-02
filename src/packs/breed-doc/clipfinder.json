@@ -90,6 +90,8 @@
       "query": "siberian husky",
       "subreddits": ["husky", "siberianhusky"],
       "commons": { "categories": ["Category:Siberian Husky"], "search": "siberian husky" },
+      "stockQueries": ["siberian husky", "husky dog", "husky", "husky puppy"],
+      "stockFirst": "pexels",
       "prompts": ["a photo of a Siberian Husky, a medium-sized sled dog with a thick double coat and a mask-like face"],
       "geminiOnlyContrast": ["a photo of an Alaskan Malamute"]
     },
@@ -98,6 +100,7 @@
       "query": "greyhound dog",
       "subreddits": ["greyhounds"],
       "commons": { "categories": ["Category:Greyhound"], "search": "greyhound dog" },
+      "stockQueries": ["greyhound", "greyhound dog", "greyhound running", "sighthound"],
       "prompts": ["a photo of a Greyhound, a tall slim sighthound with a deep chest and a long narrow head"],
       "geminiOnlyContrast": ["a photo of a Whippet", "a photo of an Italian Greyhound"]
     },
@@ -106,6 +109,8 @@
       "query": "pit bull dog",
       "subreddits": ["pitbulls"],
       "commons": { "categories": ["Category:American Pit Bull Terrier"], "search": "american pit bull terrier" },
+      "stockQueries": ["pitbull", "pit bull dog", "american pit bull terrier", "pitbull dog", "pitbull puppy"],
+      "stockFirst": "pexels",
       "prompts": ["a photo of an American Pit Bull Terrier"],
       "excludeContrast": ["a photo of an American Pit Bull Terrier"],
       "geminiOnlyContrast": ["a photo of an American Staffordshire Terrier", "a photo of a Staffordshire Bull Terrier"]
@@ -115,6 +120,7 @@
       "query": "golden retriever",
       "subreddits": ["goldenretrievers"],
       "commons": { "categories": ["Category:Golden Retriever"], "search": "golden retriever" },
+      "stockQueries": ["golden retriever", "golden retriever dog", "golden retriever puppy"],
       "prompts": ["a photo of a Golden Retriever"],
       "excludeContrast": ["a photo of a Golden Retriever"]
     },
@@ -123,6 +129,7 @@
       "query": "chihuahua dog",
       "subreddits": ["chihuahua"],
       "commons": { "categories": ["Category:Chihuahua (dog)"], "search": "chihuahua dog" },
+      "stockQueries": ["chihuahua", "chihuahua dog", "chihuahua puppy"],
       "prompts": ["a photo of a Chihuahua, a tiny dog with big ears and large round eyes"]
     },
     "great_dane": {
@@ -130,6 +137,8 @@
       "query": "great dane",
       "subreddits": ["greatdanes"],
       "commons": { "categories": ["Category:Great Dane"], "search": "great dane dog" },
+      "stockQueries": ["great dane", "great dane dog", "great dane puppy", "harlequin great dane"],
+      "stockFirst": "pexels",
       "prompts": ["a photo of a Great Dane"],
       "excludeContrast": ["a photo of a Great Dane"]
     },
@@ -145,6 +154,8 @@
       "query": "english bulldog",
       "subreddits": ["bulldogs", "EnglishBulldog"],
       "commons": { "categories": ["Category:Bulldog"], "search": "english bulldog" },
+      "stockQueries": ["english bulldog", "bulldog dog", "british bulldog", "bulldog puppy"],
+      "stockFirst": "pexels",
       "prompts": ["a photo of an English Bulldog, a stocky wrinkled dog with a pushed-in face"]
     }
   },
@@ -213,7 +224,7 @@
   "vimeo": { "query": "{subject} {query}" },
 
   "stockSubject": {
-    "_about": "Free stock video searches for breed footage (Pexels when PEXELS_API_KEY is set, Pixabay, Coverr), searched and downloaded before any other source.",
+    "_about": "Free stock video searches for breed footage (Pexels when PEXELS_API_KEY is set, Pixabay, Coverr), searched and downloaded before any other source. Each breed's stockQueries (the names people use) come first, then these templates on its main name; stockFirst names a stock site to use up before the others.",
     "queries": ["{subject}", "{subject} dog", "{subject} running", "{subject} portrait", "{subject} puppy", "{subject} walking", "{subject} playing"]
   },
 

@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shots import Sequencer  # noqa: E402
 
 MAX_CLIP = 5.0
+PER_SOURCE = 3  # owner (2026-12-02): at most 3 shots from any one source video, so a breed never comes from one video
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -327,7 +328,7 @@ class Planner:
         ref = {"name": b["name"], "accent": b["accent"]}
         media = None
         if b.get("clipKey"):
-            media = self.p.group_media({"group": b["clipKey"], "prefer": "video", **({"hero": True} if hero else {})}, frames)
+            media = self.p.group_media({"group": b["clipKey"], "prefer": "video", "perSource": PER_SOURCE, **({"hero": True} if hero else {})}, frames)
         if not media:
             media = self.breed_photo(key)
             if media:
@@ -594,7 +595,7 @@ class Planner:
             n = min(left, int(MAX_CLIP * FPS))
             if left - n < int(1.2 * FPS) and left > n:
                 n = left // 2
-            got = self.p.group_media({"group": b["clipKey"], "prefer": "video"}, n)
+            got = self.p.group_media({"group": b["clipKey"], "prefer": "video", "perSource": PER_SOURCE}, n)
             if not got:
                 # Fallback ladder (never another breed): an archive photo of this same breed with the 2.5D move,
                 # else a breed card with the breed's name only (its name is in the line).

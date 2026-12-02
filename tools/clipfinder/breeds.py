@@ -134,9 +134,13 @@ def commons_search(breed_key: str, breed: dict, run: Run, limit: int = 60) -> li
 # ---------------------------------------------------------------- stock and Serper, per breed
 def stock_breed_candidates(pack: dict, breed_key: str, breed: dict, env: dict, run: Run) -> list[dict]:
     out = []
-    for tmpl in pack.get("stockSubject", {}).get("queries", ["{subject}"]):
-        q = tmpl.format(subject=breed["query"])
-        for name, fn in (("pexels", lanes.pexels_search), ("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search)):
+    # The breed's own search words (several names people use), then the pack's templates on the main name.
+    qs = list(breed.get("stockQueries") or [])
+    qs += [t.format(subject=breed["query"]) for t in pack.get("stockSubject", {}).get("queries", ["{subject}"])]
+    qs = list(dict.fromkeys(q.strip() for q in qs))
+    sites = (("pexels", lanes.pexels_search), ("pixabay", lanes.pixabay_search), ("coverr", lanes.coverr_search))
+    for q in qs:
+        for name, fn in sites:
             if name in run.stopped or (name == "pexels" and not env.get("PEXELS_API_KEY")):
                 continue
             try:
@@ -147,6 +151,8 @@ def stock_breed_candidates(pack: dict, breed_key: str, breed: dict, env: dict, r
             for c in found:
                 if (c["extra"].get("duration") or 0) > 60:
                     continue
+                if any(o["platform"] == c["platform"] and o["platform_id"] == c["platform_id"] for o in out):
+                    continue  # the same video found by another search word
                 c.update(breed=breed_key, why=f"{name} search '{q}' for {breed['name']}")
                 out.append(c)
     return out
@@ -165,14 +171,24 @@ def serper_breed_candidates(pack: dict, breed_key: str, breed: dict, env: dict, 
 
 
 # ---------------------------------------------------------------- the run
+PER_SOURCE = 3  # shots kept / counted per source video in breed runs
 MIN_SHORT_SIDE = 720  # the final's quality gate (no clip under 720p): smaller shots don't count toward a target
 
 
 def breed_shots(breed_key: str) -> list[dict]:
     """Library shots that passed the breed check for this breed and are usable sharp in the final (720p or better;
     rejected and removed ones left out). Smaller ones stay in the library for blurred backgrounds only."""
-    return [m for m in library.load_catalog() if m.get("breed") == breed_key and m["kind"] == "subject"
-            and (m.get("media") == "photo" or min(m.get("width", 0), m.get("height", 0)) >= MIN_SHORT_SIDE)]
+    ok = [m for m in library.load_catalog() if m.get("breed") == breed_key and m["kind"] == "subject"
+          and (m.get("media") == "photo" or min(m.get("width", 0), m.get("height", 0)) >= MIN_SHORT_SIDE)]
+    # Variety (owner, 2026-12-02): at most PER_SOURCE shots of one source video count toward a target, so a
+    # breed with five shots from one video keeps searching for others.
+    per: Counter = Counter()
+    out = []
+    for m in ok:
+        if per[m["source_id"]] < PER_SOURCE:
+            per[m["source_id"]] += 1
+            out.append(m)
+    return out
 
 
 def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings, *, target: int,
@@ -183,6 +199,7 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
     waits on another; when a share runs out the run moves on with what it has (owner rule, 2026-11-27)."""
     t_end = time.time() + budget_min * 60
     targets = targets or {}
+    s.max_segments_per_source = min(s.max_segments_per_source, PER_SOURCE)  # variety: 3 shots per source video
     pack = load_pack(pack_name)
     env = load_env()
     never = NeverUse()
@@ -266,7 +283,11 @@ def find_breeds(pack_name: str, breed_keys: list[str], run_id: str, s: Settings,
             # Owner rule (2026-12-02): free stock sites first for every breed (HD, no logos or text, so few are
             # rejected); the other platforms take turns only once the stock candidates are used up. Every clip
             # still goes through the same checks, Gemini's breed check included.
-            stock_left = [p for p in STOCK if pools.get(p) and p not in run.stopped]
+            first = breed.get("stockFirst") or STOCK[0]
+            order = [first] + [p for p in STOCK if p != first]
+            stock_left = [p for p in order if pools.get(p) and p not in run.stopped]
+            if breed.get("stockFirst") and stock_left and stock_left[0] == breed["stockFirst"]:
+                stock_left = stock_left[:1]  # this breed's best stock site is used up before the other stock sites
             for plat in (stock_left or list(pools)):
                 q = pools[plat]
                 if not q or (plat not in ("youtube", *STOCK) and downloads >= max_downloads) or plat in run.stopped:
