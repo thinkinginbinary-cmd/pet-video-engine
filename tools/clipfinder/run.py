@@ -511,21 +511,26 @@ def recheck(pack_name: str, lanes_sel: list[str], run_id: str) -> Run:
     return run
 
 
-def recheck_rejected(pack_name: str, from_runs: list[str], reason: str, run_id: str) -> Run:
+def recheck_rejected(pack_name: str, from_runs: list[str], reason: str, run_id: str,
+                     lanes_sel: list[str] | None = None) -> Run:
     """Re-runs every check on just the shots that earlier runs rejected for `reason` (for example 'safety'
-    after the safety rule changed). No downloads; shots kept earlier stay as they are."""
+    after the safety rule changed). No downloads; shots kept earlier stay as they are. lanes_sel: only
+    sources from these platforms (e.g. pexels pixabay coverr)."""
     import re
 
     from .process import cut_source
 
     pack = load_pack(pack_name)
     run = Run(run_id, Settings())
+    if pack.get("breeds"):
+        from .breeds import PER_SOURCE
+        run.settings.max_segments_per_source = min(run.settings.max_segments_per_source, PER_SOURCE)
     pat = re.compile(r"\s(\S+_\d\d): rejected \(" + re.escape(reason))
     shots: dict[str, set[str]] = {}
     for r in from_runs:
         for line in (OUT / "clipfinder" / r / "run.log").read_text(encoding="utf-8").splitlines():
             m = pat.search(line)
-            if m:
+            if m and (not lanes_sel or m[1].split("-", 1)[0] in lanes_sel):
                 shots.setdefault(m[1].rsplit("_", 1)[0], set()).add(m[1])
     run.log(f"Recheck: {sum(map(len, shots.values()))} shots rejected for '{reason}' in {', '.join(from_runs)} "
             f"({len(shots)} sources); no downloads")

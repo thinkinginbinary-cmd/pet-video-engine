@@ -153,7 +153,7 @@ def main(argv=None):
         if a.rejected_for:
             from .run import recheck_rejected
 
-            recheck_rejected(a.pack, a.from_run, a.rejected_for, a.run)
+            recheck_rejected(a.pack, a.from_run, a.rejected_for, a.run, a.lanes)
         else:
             recheck(a.pack, a.lanes, a.run)
         print("Report:", build_report(a.run, a.pack, Settings()))

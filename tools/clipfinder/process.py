@@ -14,6 +14,7 @@ candidates that already have its result, so a crashed run resumes where it stopp
 """
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -178,7 +179,13 @@ def _stage_clip(cand: dict, cdir: Path, pack: dict, log) -> None:
         if cand.get("breed"):
             why = _breed_check(cand, emb, pack)
             if why:
-                return _reject(cand, cdir, why, log)
+                # CLIP mixes up some breeds on clean stock footage (Pexels' "great dane in lush outdoor farm
+                # setting" scored as a Presa Canario). When a stock site's own title names the breed, Gemini
+                # makes the breed call instead; a shot Gemini doesn't confirm is still rejected (2026-12-02).
+                if _stock_title_names_breed(cand, pack) and _gemini_will_check(cand, pack, log):
+                    cand["breed_check"]["flag_only"] = True
+                else:
+                    return _reject(cand, cdir, why, log)
         tags = vision.tag_scores(emb, {t: v["prompts"] for t, v in pack["tags"].items()})
         cand["tags"] = tags
         cand["top_tags"] = sorted(tags, key=tags.get, reverse=True)[:3]
@@ -333,6 +340,27 @@ def _stage_appear(cand: dict, cdir: Path, pack: dict, log) -> None:
 
 
 _GEMINI: dict[str, Gemini] = {}
+
+
+STOCK_LANES = ("pexels", "pixabay", "coverr")
+
+
+def _squash(t: str) -> str:
+    return re.sub(r"[^a-z]", "", (t or "").lower())
+
+
+def _stock_title_names_breed(cand: dict, pack: dict) -> bool:
+    """A stock clip whose own title or tags name the breed (breed name or its stock search words, without
+    'dog'/'puppy'), e.g. 'great dane in lush outdoor farm setting' or Pixabay tags 'dog, pitbull, pet'."""
+    rec = load_source(cand["source_id"]) or {}
+    if rec.get("lane") not in STOCK_LANES:
+        return False
+    breed = pack["breeds"].get(cand["breed"]) or {}
+    words = [breed.get("name", "")] + list(breed.get("stockQueries") or [])
+    names = {_squash(re.sub(r"\b(dogs?|puppy|puppies|running)\b", "", w.lower())) for w in words}
+    names = {n for n in names if len(n) >= 4}
+    title = _squash(f"{rec.get('title', '')} {rec.get('description') or ''}")
+    return any(n in title for n in names)
 
 
 def _gemini_will_check(cand: dict, pack: dict, log) -> bool:
