@@ -4242,33 +4242,78 @@
   "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_2_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "The Border collie dog",
     "box": [
-     0.23,
-     0.2973,
-     0.83,
-     0.8027
+     0.701,
+     0.48,
+     0.821,
+     0.686
     ],
-    "phrase": "",
+    "phrase": "Border collies",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "A sheep herd member on the left",
     "box": [
-     0.34,
-     0.3899,
-     0.72,
-     0.7101
+     0.231,
+     0.39,
+     0.351,
+     0.792
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 3
+   },
+   {
+    "what": "A dark sheep in the middle",
+    "box": [
+     0.319,
+     0.368,
+     0.582,
+     0.804
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "A light sheep on the right",
+    "box": [
+     0.552,
+     0.355,
+     0.73,
+     0.786
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "the horns of the rightmost sheep",
+    "box": [
+     0.5385,
+     0.327,
+     0.6585,
+     0.447
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "grassy field in the foreground",
+    "box": [
+     0,
+     0.68,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3.jpg": {
   "item": "border_collie_extra",
@@ -4277,33 +4322,78 @@
   "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_3_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "the border collie",
     "box": [
-     0.05,
-     0.325,
-     0.65,
-     0.775
+     0.226,
+     0.243,
+     0.48,
+     0.881
     ],
-    "phrase": "",
+    "phrase": "Border collies",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "the dog's head",
     "box": [
-     0.16,
-     0.4075,
-     0.54,
-     0.6925
+     0.264,
+     0.243,
+     0.422,
+     0.421
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "the bow tie",
+    "box": [
+     0.274,
+     0.372,
+     0.394,
+     0.492
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front paws",
+    "box": [
+     0.265,
+     0.503,
+     0.385,
+     0.667
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog chest fur",
+    "box": [
+     0.263,
+     0.383,
+     0.414,
+     0.596
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "hedge leaves",
+    "box": [
+     0.4,
+     0,
+     0.6,
+     0.2
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4.jpg": {
   "item": "border_collie_extra",
@@ -4312,33 +4402,66 @@
   "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_4_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "the border collie's head and face",
     "box": [
-     0.15,
-     0.2469,
-     0.75,
-     0.7531
+     0,
+     0,
+     0.76,
+     0.992
     ],
-    "phrase": "",
+    "phrase": "Border collies",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "the border collie's right eye",
     "box": [
-     0.26,
-     0.3397,
-     0.64,
-     0.6603
+     0.32,
+     0.37,
+     0.44,
+     0.49
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "the border collie's nose covered in snow",
+    "box": [
+     0.456,
+     0.638,
+     0.576,
+     0.781
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog's left ear",
+    "box": [
+     0.563,
+     0,
+     0.762,
+     0.245
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog's coat texture on the forehead",
+    "box": [
+     0.301,
+     0.108,
+     0.613,
+     0.396
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 3
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5.jpg": {
   "item": "border_collie_extra",
@@ -4347,33 +4470,66 @@
   "hires": "library/archive/husky-greyhound/border_collie_extra/border_collie_extra_5_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "The Border Collie standing in the grass",
     "box": [
-     0.22,
-     0.2389,
-     0.82,
-     0.6611
+     0.073,
+     0.026,
+     0.891,
+     0.955
     ],
-    "phrase": "",
+    "phrase": "Border collies",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "the dog's head with open mouth and tongue out",
     "box": [
-     0.33,
-     0.3163,
-     0.71,
-     0.5837
+     0.617,
+     0.024,
+     0.895,
+     0.344
+    ],
+    "phrase": "Border collies",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's brown and white coat texture on the back",
+    "box": [
+     0.074,
+     0.291,
+     0.686,
+     0.94
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "the dog's front white legs standing in grass",
+    "box": [
+     0.461,
+     0.669,
+     0.68,
+     0.96
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "the grassy ground at the bottom",
+    "box": [
+     0.002,
+     0.611,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0.jpg": {
   "item": "bulldog_extra",
@@ -4382,33 +4538,78 @@
   "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_0_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "English bulldog sitting on the floor",
     "box": [
-     0.14,
-     0.2901,
-     0.74,
-     0.6899
+     0.081,
+     0.053,
+     0.715,
+     0.947
     ],
-    "phrase": "",
+    "phrase": "Bulldogs get picked",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "Bulldog's head and face showing wrinkles and breathing features",
     "box": [
-     0.25,
-     0.3634,
-     0.63,
-     0.6166
+     0.246,
+     0.053,
+     0.622,
+     0.429
+    ],
+    "phrase": "breathing problems",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Leash attached to the bulldog's collar",
+    "box": [
+     0,
+     0,
+     0.349,
+     0.461
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 3
+   },
+   {
+    "what": "Handler's legs and shoes standing next to the dog",
+    "box": [
+     0.359,
+     0,
+     1.0,
+     0.659
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "front paw of the bulldog",
+    "box": [
+     0.428,
+     0.757,
+     0.574,
+     0.946
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "handler's shoe",
+    "box": [
+     0.706,
+     0.492,
+     1.0,
+     0.654
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1.jpg": {
   "item": "bulldog_extra",
@@ -4417,33 +4618,78 @@
   "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_1_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "the bulldog",
     "box": [
-     0.15,
-     0.288,
-     0.75,
-     0.752
+     0.113,
+     0.224,
+     0.666,
+     0.916
     ],
-    "phrase": "",
+    "phrase": "the bulldog",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "the bulldog's head",
     "box": [
-     0.26,
-     0.3731,
-     0.64,
-     0.6669
+     0.462,
+     0.224,
+     0.665,
+     0.508
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "the green grass",
+    "box": [
+     0,
+     0.731,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "front paws",
+    "box": [
+     0.392,
+     0.609,
+     0.633,
+     0.913
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "tail and rear section",
+    "box": [
+     0.1225,
+     0.226,
+     0.2425,
+     0.346
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 2
+   },
+   {
+    "what": "coat texture and skin folds",
+    "box": [
+     0.219,
+     0.268,
+     0.463,
+     0.711
+    ],
+    "phrase": "skin fold infections",
+    "motion": "none",
+    "interest": 4
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2.jpg": {
   "item": "bulldog_extra",
@@ -4452,33 +4698,78 @@
   "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_2_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "The bulldog's head",
     "box": [
-     0.14,
-     0.3229,
-     0.74,
-     0.5771
+     0.153,
+     0.18,
+     0.715,
+     0.518
     ],
-    "phrase": "",
+    "phrase": "the puppies' heads",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "The bulldog's face and snout",
     "box": [
-     0.25,
-     0.3695,
-     0.63,
-     0.5305
+     0.153,
+     0.299,
+     0.344,
+     0.484
+    ],
+    "phrase": "breathing problems",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "The bulldog's ear and skin folds",
+    "box": [
+     0.551,
+     0.229,
+     0.716,
+     0.367
+    ],
+    "phrase": "skin fold infections",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "The bulldog",
+    "box": [
+     0.152,
+     0.179,
+     0.834,
+     0.786
+    ],
+    "phrase": "the bulldog",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "dog's eye and wrinkles",
+    "box": [
+     0.198,
+     0.257,
+     0.424,
+     0.377
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "dog's shoulder and neck folds",
+    "box": [
+     0.29,
+     0.341,
+     0.747,
+     0.786
+    ],
+    "phrase": "Bulldogs",
+    "motion": "none",
+    "interest": 4
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3.jpg": {
   "item": "bulldog_extra",
@@ -4487,33 +4778,78 @@
   "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_3_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "the bulldog",
     "box": [
-     0.19,
-     0.195,
-     0.79,
-     0.645
+     0.143,
+     0.072,
+     0.839,
+     0.903
     ],
-    "phrase": "",
+    "phrase": "Bulldogs get picked",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "the bulldog's head",
     "box": [
-     0.3,
-     0.2775,
-     0.68,
-     0.5625
+     0.599,
+     0.072,
+     0.839,
+     0.36
+    ],
+    "phrase": "puppies' heads are",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "the dog's skin folds",
+    "box": [
+     0.502,
+     0.188,
+     0.689,
+     0.396
+    ],
+    "phrase": "skin fold infections",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "dog collar",
+    "box": [
+     0.493,
+     0.233,
+     0.627,
+     0.426
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 3
+   },
+   {
+    "what": "front paw on sand",
+    "box": [
+     0.419,
+     0.51,
+     0.539,
+     0.905
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "sea foam and water edge",
+    "box": [
+     0,
+     0,
+     0.999,
+     0.314
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_4.jpg": {
   "item": "bulldog_extra",
@@ -4522,33 +4858,90 @@
   "hires": null,
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "The bulldog's face with wrinkles",
     "box": [
-     0.2,
-     0.3734,
-     0.8,
-     0.6266
+     0.279,
+     0.289,
+     0.618,
+     0.611
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 5
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "The English Bulldog",
     "box": [
-     0.31,
-     0.4198,
-     0.69,
-     0.5802
+     0.279,
+     0.288,
+     0.861,
+     0.882
+    ],
+    "phrase": "Bulldogs get picked",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "The stone wall background",
+    "box": [
+     0,
+     0,
+     0.688,
+     0.345
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 2
+   },
+   {
+    "what": "The stone patio ground",
+    "box": [
+     0,
+     0.57,
+     1.0,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "front left paw",
+    "box": [
+     0.566,
+     0.539,
+     0.697,
+     0.864
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
+   },
+   {
+    "what": "stone patio texture",
+    "box": [
+     0.342,
+     0.734,
+     0.642,
+     1.0
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "stone wall texture",
+    "box": [
+     0.343,
+     0.11,
+     0.485,
+     0.268
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
    }
-  ],
-  "simple": true
+  ]
  },
  "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5.jpg": {
   "item": "bulldog_extra",
@@ -4557,32 +4950,65 @@
   "hires": "library/archive/husky-greyhound/bulldog_extra/bulldog_extra_5_x2.jpg",
   "regions": [
    {
-    "what": "the subject (simple crop)",
+    "what": "English bulldog resting in the passenger seat",
     "box": [
-     0.13,
-     0.4941,
-     0.73,
+     0.276,
+     0.702,
+     0.563,
+     0.915
+    ],
+    "phrase": "Bulldogs get picked",
+    "motion": "none",
+    "interest": 5
+   },
+   {
+    "what": "Red vintage convertible car",
+    "box": [
+     0,
+     0.321,
+     1.0,
      1.0
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
    },
    {
-    "what": "closer on the subject (simple crop)",
+    "what": "red convertible car body detail",
     "box": [
-     0.24,
-     0.6498,
-     0.62,
-     0.9702
+     0.513,
+     0.326,
+     1.0,
+     1.0
     ],
     "phrase": "",
     "motion": "none",
-    "interest": 2,
-    "simple": true
+    "interest": 4
+   },
+   {
+    "what": "woman's hands petting the bulldog",
+    "box": [
+     0.455,
+     0.653,
+     0.575,
+     0.773
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 3
+   },
+   {
+    "what": "dog collar and leash strap",
+    "box": [
+     0.065,
+     0.712,
+     0.452,
+     0.915
+    ],
+    "phrase": "",
+    "motion": "none",
+    "interest": 4
    }
-  ],
-  "simple": true
+  ]
  }
 }
