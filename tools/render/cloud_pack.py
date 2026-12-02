@@ -14,6 +14,9 @@ folder only what the render needs, so nothing is downloaded again in the cloud:
                                  resumes from the pieces already there)
 Then open colab/render_on_colab.ipynb in Colab (it is also copied to the Drive folder) and press Run.
 
+  --kaggle   instead of Drive: one zip with the same layout (out/<p>/kaggle/<p>-render.zip, on D:) to upload as a
+             private Kaggle dataset; colab/render_on_kaggle.ipynb renders it (send-to-kaggle.bat does all this)
+
 Drive folder: --drive, else the folder in cloud-target.txt (remembered from the last run), else "dog-render" next to
 the backup folder that backup-media.bat uses, else "<drive letter>:\\My Drive\\dog-render" if Google Drive for
 desktop is found. CLAUDE.md (C: is nearly full): refuses to copy if Drive for desktop keeps its file cache on C:.
@@ -114,17 +117,53 @@ def code_zip(dst: Path) -> int:
     return n
 
 
+def kaggle_zip(project: str, props_file: Path) -> int:
+    """Everything the render needs in one zip, laid out like the Drive folder. Media is stored as is (already
+    compressed), so making the zip is quick."""
+    out = ROOT / "out" / project / "kaggle"
+    out.mkdir(parents=True, exist_ok=True)
+    tmp_code = out / "code.zip"
+    log(f"Packing '{project}' for Kaggle")
+    log("1. code")
+    n = code_zip(tmp_code)
+    log(f"   {n} files")
+    props = json.loads(props_file.read_text(encoding="utf-8"))
+    files = sorted(media_files(props))
+    size = sum((ROOT / "public" / f).stat().st_size for f in files)
+    log(f"2. media this video uses: {len(files)} files, {size / 1e6:.0f} MB")
+    dst = out / f"{project}-render.zip"
+    part = dst.with_suffix(".part")
+    with zipfile.ZipFile(part, "w", zipfile.ZIP_STORED) as z:
+        z.write(tmp_code, "code.zip")
+        z.write(props_file, f"projects/{project}/props.json")
+        z.writestr("NEXT.txt", project + "\n")
+        for f in files:
+            z.write(ROOT / "public" / f, f"public/{f}")
+    part.replace(dst)
+    tmp_code.unlink()
+    shutil.copy2(ROOT / "colab" / "render_on_kaggle.ipynb", out / "render_on_kaggle.ipynb")
+    log("")
+    log(f"Done: {dst}  ({dst.stat().st_size / 1e6:.0f} MB)")
+    log(f"Notebook: {out / 'render_on_kaggle.ipynb'}")
+    if os.name == "nt":
+        subprocess.run(["explorer", str(out)])
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", help="default: the most recently planned video")
     ap.add_argument("--drive", help='Drive folder, e.g. "G:\\My Drive\\dog-render"')
+    ap.add_argument("--kaggle", action="store_true", help="make one zip to upload to Kaggle instead of using Drive")
     a = ap.parse_args()
 
     project = a.project or newest_project()
     props_file = ROOT / "out" / project / "plan" / "props.json"
     if not props_file.exists():
         raise SystemExit(f"{props_file.relative_to(ROOT)} not found: plan the video first.")
+    if a.kaggle:
+        return kaggle_zip(project, props_file)
     cache = drive_cache_on_c()
     if cache:
         raise SystemExit("Google Drive for desktop keeps its file copies on C: (" + cache + "), which is nearly full.\n"
